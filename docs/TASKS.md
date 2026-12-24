@@ -1,0 +1,121 @@
+# Daftar tugas: AkunVault
+Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per satu.
+
+## T-01: Setup proyek, CI, dan uji batas CPU
+- Status: review
+- User story: dasar
+- Kriteria penerimaan:
+  - [x] Lint, type-check, test, dan build berjalan lokal
+  - [x] `.env.example`, README, dan pipeline CI (lint, test, build, audit) tersedia
+  - [x] Halaman katalog dengan 100 akun contoh diukur; keputusan bentuk snapshot dicatat di ARSITEKTUR.md
+- Catatan: Hasil ukur baru dari komputer lokal; ukur ulang di staging Cloudflare sebelum T-06. CI belum pernah berjalan karena repo belum ada di GitHub.
+
+## T-02: Skema database dan migrasi
+- Status: todo
+- User story: US-09, US-13
+- Kriteria penerimaan:
+  - [ ] Semua tabel di ARSITEKTUR bagian 4 dibuat lewat migrasi Neon dan D1
+  - [ ] Aturan harga, status, kode unik, dan satu sampul dijaga oleh database
+  - [ ] Data awal dua game bisa dimasukkan ulang tanpa duplikat
+- Catatan: Butuh proyek Neon dan namespace Cloudflare milik pemilik.
+
+## T-03: Login admin
+- Status: todo
+- User story: US-08
+- Kriteria penerimaan:
+  - [ ] Route `/admin` tanpa sesi selalu ditolak, dibuktikan test
+  - [ ] 5 kali gagal dibatasi 15 menit
+  - [ ] Keluar menghapus sesi; sesi berakhir setelah 12 jam
+- Catatan: Password dibuat pemilik lewat `skrip/buat-admin`.
+
+## T-04: Kelola game dan pengaturan
+- Status: todo
+- User story: US-13, US-14
+- Kriteria penerimaan:
+  - [ ] Game, rank, atribut, dan jenis login bisa diubah
+  - [ ] Game yang punya akun tidak bisa dihapus
+  - [ ] Nomor 08… tersimpan sebagai 628…
+
+## T-05: Kelola akun dan status
+- Status: todo
+- User story: US-09, US-10
+- Kriteria penerimaan:
+  - [ ] Tambah, ubah, arsip, pulihkan, hapus dengan konfirmasi
+  - [ ] Status bisa diubah dari daftar
+  - [ ] Isian berpola email ditolak
+
+## T-06: Snapshot publik
+- Status: todo
+- User story: US-10
+- Kriteria penerimaan:
+  - [ ] Snapshot tersusun ulang setiap ada perubahan
+  - [ ] Test membuktikan tidak ada draf, arsip, atau kunci foto asli di dalamnya
+  - [ ] Kegagalan KV terlihat dan bisa dicoba lagi
+
+## T-07: Unggah foto
+- Status: todo
+- User story: US-11
+- Kriteria penerimaan:
+  - [ ] 20 foto sekaligus dengan kemajuan dan ulang per foto
+  - [ ] Jenis, ukuran, dimensi, dan metadata diperiksa di server
+  - [ ] Foto asli tidak bisa dibuka tanpa sesi
+- Catatan: Uji di HP sungguhan.
+
+## T-08: Blur, pemeriksaan, urutan, dan sampul
+- Status: todo
+- User story: US-11, US-12
+- Kriteria penerimaan:
+  - [ ] Beberapa area bisa ditutup dengan sentuhan dan mouse
+  - [ ] Akun tidak bisa terbit sebelum semua foto diperiksa
+  - [ ] Mengubah blur menghapus versi publik lama
+
+## T-09: Tampilan dasar dan beranda
+- Status: todo
+- User story: US-01
+- Kriteria penerimaan:
+  - [ ] Token dan komponen sesuai DESAIN.md
+  - [ ] Beranda sesuai preview, termasuk keadaan tanpa akun unggulan
+- Catatan: E2E dan axe dipasang di tugas ini, termasuk ke CI.
+
+## T-10: Katalog
+- Status: todo
+- User story: US-02
+- Kriteria penerimaan:
+  - [ ] Semua filter, pencarian, dan urutan tersimpan di URL
+  - [ ] Tabel banding dan daftar ringkas sesuai preview
+  - [ ] Hasil kosong menyebut filter aktif
+  - [ ] Halaman ukur sementara `src/routes/uji-cpu` dihapus
+
+## T-11: Detail akun, galeri, dan WhatsApp
+- Status: todo
+- User story: US-03, US-04, US-05
+- Kriteria penerimaan:
+  - [ ] Geser, zoom, dan keyboard berfungsi
+  - [ ] Pesan WhatsApp memuat kode, nama, cara transaksi, dan tautan
+  - [ ] Akun Terjual tanpa tombol tanya
+
+## T-12: Pratinjau tautan, Cara beli, privasi, dan sitemap
+- Status: todo
+- User story: US-06, US-07
+- Kriteria penerimaan:
+  - [ ] Pratinjau tautan memakai foto yang sudah diblur
+  - [ ] Risiko ketentuan game dijelaskan
+  - [ ] `/admin` tidak diindeks
+- Catatan: Butuh isi garansi dan rekber dari pemilik.
+
+## T-13: Hitungan, kapasitas, dan cadangan
+- Status: todo
+- User story: KPI
+- Kriteria penerimaan:
+  - [ ] Kunjungan dan klik dihitung tanpa data pengunjung
+  - [ ] Peringatan muncul saat kapasitas 80%
+  - [ ] Cadangan bisa dipulihkan, dibuktikan sekali
+
+## T-14: Review, staging, dan rilis
+- Status: todo
+- User story: semua
+- Kriteria penerimaan:
+  - [ ] Skill review-standar-website dijalankan dan temuannya diselesaikan
+  - [ ] UAT oleh pemilik di HP
+  - [ ] Deploy produksi hanya setelah persetujuan
+- Catatan: Butuh domain, garansi, dan rekber.

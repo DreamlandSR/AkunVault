@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Preview desain: AkunVault</title>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=schibsted-grotesk:400,600,700,800">
+<link rel="stylesheet" href="desain.css">
+<style>
+    /*
+      Gaya DOKUMEN preview (bukan desain proyek). Sengaja polos dan netral
+      supaya perhatian tertuju pada desainnya. Jangan dijadikan acuan desain.
+    */
+    .doc { font: 15px/1.5 system-ui, sans-serif; color: #222; background: #e9e9e9; margin: 0; }
+    .doc-wrap { max-width: 1520px; margin: 0 auto; padding: 32px 24px 80px; }
+    .doc h1.doc-h { font-size: 22px; margin: 0 0 4px; }
+    .doc h2.doc-h { font-size: 17px; margin: 48px 0 12px; }
+    .doc-meta { color: #555; margin: 0 0 24px; }
+    .doc-ringkasan { background: #fff; padding: 16px 20px; max-width: 760px; }
+    .doc-ringkasan dt { font-weight: 600; }
+    .doc-ringkasan dd { margin: 0 0 8px; }
+    .doc-bingkai { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .doc-layar { background: #fff; box-shadow: 0 0 0 1px #c9c9c9; }
+    .doc-layar figcaption { font-size: 13px; color: #555; padding: 6px 0; }
+    .doc-desktop { width: 1008px; height: 672px; overflow: hidden; }
+    .doc-desktop iframe { width: 1440px; height: 960px; border: 0; transform: scale(0.7); transform-origin: 0 0; }
+    .doc-mobile iframe { width: 390px; height: 844px; border: 0; display: block; }
+    .doc-panel { background: #fff; padding: 24px; }
+    .doc-tabel { border-collapse: collapse; background: #fff; }
+    .doc-tabel th, .doc-tabel td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; vertical-align: middle; }
+    .doc-swatch { width: 48px; height: 32px; box-shadow: 0 0 0 1px #0002; }
+      .doc-baris { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 24px; }
+    .doc-kolom { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 32px; }
+    .doc-panel h3 { font: 600 14px system-ui; margin: 0 0 10px; color: #444; }
+  </style></head>
+<body class="doc"><div class="doc-wrap">
+<h1 class="doc-h">Preview desain: AkunVault</h1>
+<p class="doc-meta">Label Etalase dengan katalog Meja Banding. Versi 1, 24 Desember 2026. Semua gambar, nama, harga, dan angka akun adalah contoh.</p>
+<dl class="doc-ringkasan"><dt>Gagasan inti</dt><dd>Akun dipajang seperti barang di etalase; semua fakta pentingnya ada di label harga yang menggantung di foto.</dd><dt>Tipografi</dt><dd>Schibsted Grotesk (OFL), satu keluarga. Tegas seperti cetakan label dan terbaca pada ukuran kecil.</dd><dt>Layout</dt><dd>Beranda satu akun besar lalu ukuran beragam; katalog berupa tabel banding di desktop dan daftar ringkas di HP. Teks rata kiri, harga di tabel rata kanan.</dd><dt>Yang sengaja dihindari</dt><dd>Hitam-emas, krem dengan serif, kisi kartu seragam, warna kelangkaan yang ramai.</dd><dt>Keputusan terbuka</dt><dd>Foto dan data akun asli, ketentuan garansi, penyedia rekber, logo.</dd></dl>
+<h2 class="doc-h">Beranda</h2><div class="doc-bingkai"><figure class="doc-layar doc-desktop" style="margin:0"><iframe src="halaman.html" title="Beranda, desktop 1440 px"></iframe></figure><figure class="doc-layar doc-mobile" style="margin:0"><iframe src="halaman.html" title="Beranda, HP 390 px"></iframe></figure></div><p class="doc-meta"><a href="halaman.html">Buka halaman.html</a> untuk ukuran asli.</p><h2 class="doc-h">Katalog</h2><div class="doc-bingkai"><figure class="doc-layar doc-desktop" style="margin:0"><iframe src="katalog.html" title="Katalog, desktop 1440 px"></iframe></figure><figure class="doc-layar doc-mobile" style="margin:0"><iframe src="katalog.html" title="Katalog, HP 390 px"></iframe></figure></div><p class="doc-meta"><a href="katalog.html">Buka katalog.html</a> untuk ukuran asli.</p><h2 class="doc-h">Detail akun</h2><div class="doc-bingkai"><figure class="doc-layar doc-desktop" style="margin:0"><iframe src="detail.html" title="Detail akun, desktop 1440 px"></iframe></figure><figure class="doc-layar doc-mobile" style="margin:0"><iframe src="detail.html" title="Detail akun, HP 390 px"></iframe></figure></div><p class="doc-meta"><a href="detail.html">Buka detail.html</a> untuk ukuran asli.</p>
+<h2 class="doc-h">Komponen</h2>
+<div class="doc-panel tema" style="background:var(--warna-latar)">
+<h3>Tombol: normal, disorot, fokus, kedua, nonaktif</h3><div class="doc-baris"><button class="tombol" type="button">Tanya akun ini</button><button class="tombol contoh-sorot" type="button">Tanya akun ini</button><button class="tombol contoh-fokus" type="button">Tanya akun ini</button><button class="tombol tombol--kedua" type="button">Tanya ketersediaan</button><button class="tombol" type="button" disabled>Menyimpan…</button></div>
+<div class="doc-kolom">
+<div><h3>Isian dan pesan error</h3><div class="isian"><label for="x1">Nama akun</label><input id="x1" type="text" value="Akun contoh satu"></div><div class="isian isian--error" style="margin-top:16px"><label for="x2">Harga (Rp)</label><input id="x2" type="text" value="0" aria-invalid="true" aria-describedby="e2"><p class="pesan-error" id="e2">Harga harus lebih dari 0. Tulis angka saja, misalnya 1250000.</p></div><div style="margin-top:16px"><fieldset class="pilihan"><legend>Cara transaksi</legend><label><input type="radio" name="cara9" checked> Langsung</label><label><input type="radio" name="cara9"> Rekber</label></fieldset></div></div>
+<div><h3>Label: Dipesan</h3><div class="label">
+  <div class="label__atas"><span>ML-0002</span><span class="status status--dipesan">Dipesan</span></div>
+  <h4 class="label__nama"><a href="detail.html">Akun contoh tiga</a></h4>
+  <p class="harga">Rp 475.000</p>
+  <ul class="label__unggul"><li>Rank Legend</li><li>64 skin</li><li>71 hero</li></ul>
+</div><h3 style="margin-top:24px">Label: Terjual, tanpa tombol tanya</h3><div class="label">
+  <div class="label__atas"><span>ML-0003</span><span class="status status--terjual">Terjual</span></div>
+  <h4 class="label__nama"><a href="detail.html">Akun contoh empat</a></h4>
+  <p class="harga">Rp 2.100.000</p>
+  <ul class="label__unggul"><li>Rank Mythic</li><li>210 skin</li><li>120 hero</li></ul><p style="margin-top:12px">Akun ini sudah terjual. <a href="katalog.html">Lihat akun Mobile Legends yang tersedia</a></p>
+</div></div>
+<div><h3>Baris katalog di HP</h3><a class="baris" href="detail.html"><img src="foto/contoh-5.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0003" class="foto-terjual" loading="lazy"><span><span class="baris__atas"><span>ML-0003</span><span class="status status--terjual">Terjual</span></span><span class="baris__nama" style="display:block">Akun contoh empat</span><span class="baris__info" style="display:block">Rank Mythic, 210 skin</span><span class="baris__harga">Rp 2.100.000</span></span></a><h3 style="margin-top:24px">Hasil kosong</h3><div class="kosong"><h4 style="margin:0">Tidak ada akun yang cocok</h4><p>Filter aktif: Mobile Legends, rank Epic, di atas Rp 1.000.000.</p><button class="tombol tombol--kedua" type="button">Hapus semua filter</button></div></div>
+</div></div>
+<h2 class="doc-h">Token warna</h2>
+<table class="doc-tabel"><thead><tr><th>Contoh</th><th>Nama</th><th>Variabel</th><th>Hex</th><th>Peran</th><th>Kontras vs latar</th><th>Kontras vs putih</th></tr></thead><tbody><tr><td><div class="doc-swatch" style="background:#EEF1F0"></div></td><td>Dinding etalase</td><td>--warna-latar</td><td>#EEF1F0</td><td>Latar halaman</td><td>1.00:1</td><td>1.14:1</td></tr><tr><td><div class="doc-swatch" style="background:#FFFFFF"></div></td><td>Putih label</td><td>--warna-permukaan</td><td>#FFFFFF</td><td>Label, isian, bilah harga</td><td>1.14:1</td><td>1.00:1</td></tr><tr><td><div class="doc-swatch" style="background:#14201B"></div></td><td>Tinta cetak</td><td>--warna-teks</td><td>#14201B</td><td>Teks utama, fokus</td><td>14.75:1</td><td>16.77:1</td></tr><tr><td><div class="doc-swatch" style="background:#52605A"></div></td><td>Tinta pudar</td><td>--warna-teks-2</td><td>#52605A</td><td>Teks sekunder</td><td>5.81:1</td><td>6.60:1</td></tr><tr><td><div class="doc-swatch" style="background:#0A6B45"></div></td><td>Hijau transaksi</td><td>--warna-aksen</td><td>#0A6B45</td><td>Aksi utama, tautan, Tersedia</td><td>5.77:1</td><td>6.56:1</td></tr><tr><td><div class="doc-swatch" style="background:#07502F"></div></td><td>Hijau tua</td><td>--warna-aksen-tua</td><td>#07502F</td><td>Tombol saat disorot</td><td>8.41:1</td><td>9.56:1</td></tr><tr><td><div class="doc-swatch" style="background:#CBD3CF"></div></td><td>Tepi kaca</td><td>--warna-garis</td><td>#CBD3CF</td><td>Garis pemisah saja</td><td>1.34:1</td><td>1.53:1</td></tr><tr><td><div class="doc-swatch" style="background:#6F7D76"></div></td><td>Tepi isian</td><td>--warna-tepi</td><td>#6F7D76</td><td>Tepi isian, tali label</td><td>3.79:1</td><td>4.31:1</td></tr><tr><td><div class="doc-swatch" style="background:#DCE9E3"></div></td><td>Baris terpilih</td><td>--warna-pilih</td><td>#DCE9E3</td><td>Katalog desktop</td><td>1.10:1</td><td>1.25:1</td></tr><tr><td><div class="doc-swatch" style="background:#8A4B00"></div></td><td>Dipesan</td><td>--warna-dipesan</td><td>#8A4B00</td><td>Status Dipesan</td><td>5.98:1</td><td>6.80:1</td></tr><tr><td><div class="doc-swatch" style="background:#A3231B"></div></td><td>Merah galat</td><td>--warna-error</td><td>#A3231B</td><td>Pesan error</td><td>6.57:1</td><td>7.46:1</td></tr></tbody></table>
+<h2 class="doc-h">Skala tipografi</h2><div class="doc-panel tema"><p style="font-size:var(--ukuran-6);font-weight:800;line-height:1.3;margin-bottom:10px">Harga utama: Rp 1.250.000 (38 px)</p><p style="font-size:var(--ukuran-5);font-weight:700;line-height:1.3;margin-bottom:10px">Judul halaman: Katalog (32 px)</p><p style="font-size:var(--ukuran-4);font-weight:600;line-height:1.3;margin-bottom:10px">Nama akun di detail (26 px)</p><p style="font-size:var(--ukuran-3);font-weight:600;line-height:1.3;margin-bottom:10px">Nama akun di label (20 px)</p><p style="font-size:var(--ukuran-2);font-weight:400;line-height:1.3;margin-bottom:10px">Teks isi: Pilih akun dan lihat semua fotonya. (16 px)</p><p style="font-size:var(--ukuran-1);font-weight:600;line-height:1.3;margin-bottom:10px">Kode, status, dan keterangan (15 px)</p></div>
+<h2 class="doc-h">Spasi &amp; radius</h2><div class="doc-panel"><div class="doc-baris" style="align-items:end"><div><div style="width:4px;height:4px;background:#52605A"></div>4</div><div><div style="width:8px;height:8px;background:#52605A"></div>8</div><div><div style="width:12px;height:12px;background:#52605A"></div>12</div><div><div style="width:16px;height:16px;background:#52605A"></div>16</div><div><div style="width:24px;height:24px;background:#52605A"></div>24</div><div><div style="width:32px;height:32px;background:#52605A"></div>32</div><div><div style="width:48px;height:48px;background:#52605A"></div>48</div><div><div style="width:64px;height:64px;background:#52605A"></div>64</div></div><p>Radius 3 px untuk tombol dan isian saja. Foto dan label bersudut tajam. Tanpa bayangan.</p></div>
+</div></body></html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beranda: AkunVault (data contoh)</title>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=schibsted-grotesk:400,600,700,800">
+<link rel="stylesheet" href="desain.css">
+<style>
+.tema {
+.utama { display: grid; grid-template-columns: minmax(0, 1fr) 350px; align-items: end; }
+.utama .label { margin-bottom: 36px; padding: 28px 24px 28px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 38px 100%, 0 calc(100% - 46px), 0 46px); }
+.utama .label::before { left: 22px; top: calc(50% - 11px); width: 22px; height: 22px; }
+.utama .label::after { left: 0; top: calc(50% - 1px); width: 23px; height: 2px; }
+.utama .label__nama { font-size: var(--ukuran-4); }
+.utama .harga { font-size: var(--ukuran-6); }
+.utama .label__unggul { display: block; font-size: 1.0625rem; }
+.utama .tombol { margin-top: 20px; }
+.lain { display: grid; grid-template-columns: 7fr 5fr; gap: 44px var(--s-6); align-items: start; margin: 44px 0 var(--s-5); }
+.lain article:nth-child(4n+3) { grid-column: 1; }
+.lain .label { margin-right: 28px; }
+.cara { margin-top: var(--s-8); padding-top: var(--s-6); border-top: 1px solid var(--warna-garis); display: grid; grid-template-columns: 4fr 8fr; gap: var(--s-5) var(--s-6); }
+.cara h2 { font-size: var(--ukuran-5); }
+.cara ol { counter-reset: n; display: grid; gap: var(--s-4); max-width: var(--lebar-baca); }
+.cara li { counter-increment: n; display: grid; grid-template-columns: 32px 1fr; }
+.cara li::before { content: counter(n) "."; font-weight: 800; }
+.cara .catatan { margin-top: var(--s-5); max-width: var(--lebar-baca); }
+@media (max-width: 760px) {
+  main.wadah { padding: 0; } main .game { margin: 0; }
+  .utama, .lain { display: block; }
+  .lain { margin: 0; }
+  .utama .label, .lain .label { margin: 0 var(--s-4) 28px 0; padding: 18px 18px 20px 56px; clip-path: polygon(30px 0, 100% 0, 100% 100%, 0 100%, 0 30px); }
+  .utama .label::before { left: 21px; top: 24px; width: 17px; height: 17px; }
+  .utama .label::after { left: 28.5px; top: 0; width: 2px; height: 25px; }
+  .utama .label__nama { font-size: 1.3125rem; } .utama .harga { font-size: var(--ukuran-5); }
+  .utama .label__unggul { display: flex; font-size: 1rem; }
+  .utama .tombol { display: none; }
+  .semua { padding: 0 var(--s-4); } .semua .tombol { width: 100%; }
+  .cara { display: block; margin: var(--s-7) var(--s-4) 0; } .cara h2 { font-size: var(--ukuran-4); margin-bottom: var(--s-4); }
+}
+}
+</style>
+</head>
+<body class="tema">
+<header class="kepala">
+  <a class="logo" href="halaman.html">AkunVault</a>
+  <form role="search" action="katalog.html"><label class="sr" for="cari">Cari akun</label><input id="cari" type="search" name="q" placeholder="Cari kode, game, atau item"></form>
+  <nav aria-label="Utama"><a href="katalog.html">Katalog</a><a href="halaman.html#cara-beli">Cara beli</a></nav>
+</header>
+<main class="wadah">
+<h1 class="sr">Akun game yang dijual</h1>
+<nav class="game" aria-label="Pilih game"><a href="halaman.html" aria-current="page">Semua</a><a href="katalog.html">Mobile Legends</a><a href="katalog.html">Neverness To Everness</a></nav>
+<article class="utama">
+<img src="foto/contoh-1.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0001">
+<div class="label">
+  <div class="label__atas"><span>ML-0001</span><span class="status status--tersedia">Tersedia</span></div>
+  <h2 class="label__nama"><a href="detail.html">Akun contoh satu</a></h2>
+  <p class="harga">Rp 1.250.000</p>
+  <ul class="label__unggul"><li>Rank Mythic</li><li>142 skin</li><li>98 hero</li></ul>
+  <a class="tombol" href="detail.html">Lihat isi akun</a>
+</div>
+</article>
+<section class="lain" aria-label="Akun lainnya">
+<article>
+<img src="foto/contoh-2.svg" width="1600" height="900" alt="Gambar contoh isi akun NTE-0001" loading="lazy">
+<div class="label">
+  <div class="label__atas"><span>NTE-0001</span><span class="status status--tersedia">Tersedia</span></div>
+  <h2 class="label__nama"><a href="detail.html">Akun contoh dua</a></h2>
+  <p class="harga">Rp 850.000</p>
+  <ul class="label__unggul"><li>18 karakter</li><li>Level 45</li></ul>
+</div>
+</article>
+<article>
+<img src="foto/contoh-3.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0002" loading="lazy">
+<div class="label">
+  <div class="label__atas"><span>ML-0002</span><span class="status status--dipesan">Dipesan</span></div>
+  <h2 class="label__nama"><a href="detail.html">Akun contoh tiga</a></h2>
+  <p class="harga">Rp 475.000</p>
+  <ul class="label__unggul"><li>Rank Legend</li><li>64 skin</li><li>71 hero</li></ul>
+</div>
+</article>
+<article>
+<img src="foto/contoh-4.svg" width="1600" height="900" alt="Gambar contoh isi akun NTE-0002" loading="lazy">
+<div class="label">
+  <div class="label__atas"><span>NTE-0002</span><span class="status status--tersedia">Tersedia</span></div>
+  <h2 class="label__nama"><a href="detail.html">Akun contoh lima</a></h2>
+  <p class="harga">Rp 1.600.000</p>
+  <ul class="label__unggul"><li>27 karakter</li><li>Level 58</li></ul>
+</div>
+</article>
+<article>
+<img src="foto/contoh-6.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0004" loading="lazy">
+<div class="label">
+  <div class="label__atas"><span>ML-0004</span><span class="status status--tersedia">Tersedia</span></div>
+  <h2 class="label__nama"><a href="detail.html">Akun contoh enam</a></h2>
+  <p class="harga">Rp 325.000</p>
+  <ul class="label__unggul"><li>Rank Epic</li><li>41 skin</li><li>55 hero</li></ul>
+</div>
+</article>
+</section>
+<p class="semua"><a class="tombol tombol--kedua" href="katalog.html">Bandingkan semua akun</a></p>
+<section class="cara" id="cara-beli" aria-labelledby="jc"><h2 id="jc">Cara beli</h2><div>
+<ol><li>Pilih akun dan lihat semua fotonya.</li><li>Pilih cara transaksi: langsung dengan penjual, atau lewat rekber yang disepakati bersama.</li><li>Tekan "Tanya akun ini". WhatsApp terbuka dengan kode dan nama akun yang sudah terisi.</li></ol>
+<p class="catatan redup">Ketentuan garansi belum diisi oleh penjual. Penerbit game dapat melarang jual beli akun, jadi baca juga risikonya sebelum membayar.</p></div></section>
+</main>
+<footer class="kaki"><div class="wadah"><p class="redup">AkunVault menjual akun milik satu penjual. Pertanyaan dibalas lewat WhatsApp pukul 07.00–22.00 WIB.</p><nav aria-label="Kaki"><a href="halaman.html#cara-beli">Cara beli</a><a href="#">Kebijakan privasi</a></nav></div></footer>
+</body>
+</html>

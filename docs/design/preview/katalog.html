@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog: AkunVault (data contoh)</title>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=schibsted-grotesk:400,600,700,800">
+<link rel="stylesheet" href="desain.css">
+<style>
+.tema {
+.judul { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); padding: var(--s-3) 0 var(--s-4); }
+.judul h1 { font-size: var(--ukuran-5); }
+.saring summary { display: none; }
+.saring > div { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s-3); padding-bottom: var(--s-5); }
+.dua { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-6); align-items: start; }
+.banding { border-bottom: 1px solid var(--warna-garis); }
+.panel { position: sticky; top: var(--s-4); }
+.panel .label { margin-right: 20px; }
+.panel .aksi { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-4); }
+.ringkas { display: none; }
+@media (max-width: 1000px) {
+  main.wadah { padding: 0; } .dua { display: none; } .ringkas { display: block; border-bottom: 1px solid var(--warna-garis); }
+  .judul, .saring { padding-left: var(--s-4); padding-right: var(--s-4); } .judul { padding-bottom: var(--s-2); } .judul h1 { font-size: var(--ukuran-4); }
+  .saring > div { grid-template-columns: 1fr 1fr; padding-bottom: var(--s-4); }
+}
+@media (max-width: 760px) {
+  .saring summary { display: flex; align-items: center; min-height: 48px; font-weight: 700; color: var(--warna-aksen); cursor: pointer; }
+}
+}
+</style>
+</head>
+<body class="tema">
+<header class="kepala">
+  <a class="logo" href="halaman.html">AkunVault</a>
+  <form role="search" action="katalog.html"><label class="sr" for="cari">Cari akun</label><input id="cari" type="search" name="q" placeholder="Cari kode, game, atau item"></form>
+  <nav aria-label="Utama"><a href="katalog.html" aria-current="page">Katalog</a><a href="halaman.html#cara-beli">Cara beli</a></nav>
+</header>
+<main class="wadah">
+<div class="judul"><h1>Katalog</h1><p class="redup">6 akun contoh</p></div>
+<details class="saring" open><summary>Saring dan urutkan</summary><div>
+<div class="isian"><label for="g">Game</label><select id="g"><option>Semua game</option><option>Mobile Legends</option><option>Neverness To Everness</option></select></div><div class="isian"><label for="h">Harga</label><select id="h"><option>Semua harga</option><option>Sampai Rp 500.000</option><option>Rp 500.000–1.000.000</option><option>Di atas Rp 1.000.000</option></select></div><div class="isian"><label for="r">Rank</label><select id="r"><option>Pilih game dulu</option></select></div><div class="isian"><label for="s">Status</label><select id="s"><option>Semua status</option><option>Tersedia</option><option>Dipesan</option><option>Terjual</option></select></div><div class="isian"><label for="u">Urutkan</label><select id="u"><option>Terbaru</option><option>Harga terendah</option><option>Harga tertinggi</option></select></div>
+</div></details>
+<div class="dua">
+<table class="banding"><caption class="sr">Pilih akun untuk melihat foto dan ringkasannya di samping</caption>
+<thead><tr><th scope="col">Foto</th><th scope="col">Akun</th><th scope="col">Rank</th><th scope="col">Status</th><th scope="col" class="angka">Harga (Rp)</th></tr></thead><tbody>
+<tr class="terpilih"><td><img src="foto/contoh-1.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0001"></td><td><button type="button" aria-pressed="true" data-i="0">Akun contoh satu<span>ML-0001</span></button></td><td>Mythic</td><td><span class="status status--tersedia">Tersedia</span></td><td class="angka">1.250.000</td></tr>
+<tr><td><img src="foto/contoh-2.svg" width="1600" height="900" alt="Gambar contoh isi akun NTE-0001"></td><td><button type="button" aria-pressed="false" data-i="1">Akun contoh dua<span>NTE-0001</span></button></td><td>Tidak ada</td><td><span class="status status--tersedia">Tersedia</span></td><td class="angka">850.000</td></tr>
+<tr><td><img src="foto/contoh-3.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0002"></td><td><button type="button" aria-pressed="false" data-i="2">Akun contoh tiga<span>ML-0002</span></button></td><td>Legend</td><td><span class="status status--dipesan">Dipesan</span></td><td class="angka">475.000</td></tr>
+<tr><td><img src="foto/contoh-4.svg" width="1600" height="900" alt="Gambar contoh isi akun NTE-0002"></td><td><button type="button" aria-pressed="false" data-i="3">Akun contoh lima<span>NTE-0002</span></button></td><td>Tidak ada</td><td><span class="status status--tersedia">Tersedia</span></td><td class="angka">1.600.000</td></tr>
+<tr><td><img src="foto/contoh-6.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0004"></td><td><button type="button" aria-pressed="false" data-i="4">Akun contoh enam<span>ML-0004</span></button></td><td>Epic</td><td><span class="status status--tersedia">Tersedia</span></td><td class="angka">325.000</td></tr>
+<tr><td><img src="foto/contoh-5.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0003" class="foto-terjual"></td><td><button type="button" aria-pressed="false" data-i="5">Akun contoh empat<span>ML-0003</span></button></td><td>Mythic</td><td><span class="status status--terjual">Terjual</span></td><td class="angka">2.100.000</td></tr>
+</tbody></table>
+<aside class="panel" aria-label="Akun terpilih" aria-live="polite">
+<div data-p="0"><img src="foto/contoh-1.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0001"><div class="label">
+  <div class="label__atas"><span>ML-0001</span><span class="status status--tersedia">Tersedia</span></div>
+  <h2 class="label__nama"><a href="detail.html">Akun contoh satu</a></h2>
+  <p class="harga">Rp 1.250.000</p>
+  <ul class="label__unggul"><li>Rank Mythic</li><li>142 skin</li><li>98 hero</li></ul>
+</div><div class="aksi"><a class="tombol" href="detail.html">Lihat isi akun</a></div></div>
+<div data-p="1" hidden><img src="foto/contoh-2.svg" width="1600" height="900" alt="Gambar contoh isi akun NTE-0001"><div class="label">
+  <div class="label__atas"><span>NTE-0001</span><span class="status status--tersedia">Tersedia</span></div>
+  <h2 class="label__nama"><a href="detail.html">Akun contoh dua</a></h2>
+  <p class="harga">Rp 850.000</p>
+  <ul class="label__unggul"><li>18 karakter</li><li>Level 45</li></ul>
+</div><div class="aksi"><a class="tombol" href="detail.html">Lihat isi akun</a></div></div>
+<div data-p="2" hidden><img src="foto/contoh-3.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0002"><div class="label">
+  <div class="label__atas"><span>ML-0002</span><span class="status status--dipesan">Dipesan</span></div>
+  <h2 class="label__nama"><a href="detail.html">Akun contoh tiga</a></h2>
+  <p class="harga">Rp 475.000</p>
+  <ul class="label__unggul"><li>Rank Legend</li><li>64 skin</li><li>71 hero</li></ul>
+</div><div class="aksi"><a class="tombol" href="detail.html">Lihat isi akun</a></div></div>
+<div data-p="3" hidden><img src="foto/contoh-4.svg" width="1600" height="900" alt="Gambar contoh isi akun NTE-0002"><div class="label">
+  <div class="label__atas"><span>NTE-0002</span><span class="status status--tersedia">Tersedia</span></div>
+  <h2 class="label__nama"><a href="detail.html">Akun contoh lima</a></h2>
+  <p class="harga">Rp 1.600.000</p>
+  <ul class="label__unggul"><li>27 karakter</li><li>Level 58</li></ul>
+</div><div class="aksi"><a class="tombol" href="detail.html">Lihat isi akun</a></div></div>
+<div data-p="4" hidden><img src="foto/contoh-6.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0004"><div class="label">
+  <div class="label__atas"><span>ML-0004</span><span class="status status--tersedia">Tersedia</span></div>
+  <h2 class="label__nama"><a href="detail.html">Akun contoh enam</a></h2>
+  <p class="harga">Rp 325.000</p>
+  <ul class="label__unggul"><li>Rank Epic</li><li>41 skin</li><li>55 hero</li></ul>
+</div><div class="aksi"><a class="tombol" href="detail.html">Lihat isi akun</a></div></div>
+<div data-p="5" hidden><img src="foto/contoh-5.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0003" class="foto-terjual"><div class="label">
+  <div class="label__atas"><span>ML-0003</span><span class="status status--terjual">Terjual</span></div>
+  <h2 class="label__nama"><a href="detail.html">Akun contoh empat</a></h2>
+  <p class="harga">Rp 2.100.000</p>
+  <ul class="label__unggul"><li>Rank Mythic</li><li>210 skin</li><li>120 hero</li></ul>
+</div><div class="aksi"><a class="tombol" href="detail.html">Lihat isi akun</a></div></div>
+</aside></div>
+<div class="ringkas">
+<a class="baris" href="detail.html"><img src="foto/contoh-1.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0001" loading="lazy"><span><span class="baris__atas"><span>ML-0001</span><span class="status status--tersedia">Tersedia</span></span><span class="baris__nama" style="display:block">Akun contoh satu</span><span class="baris__info" style="display:block">Rank Mythic, 142 skin</span><span class="baris__harga">Rp 1.250.000</span></span></a>
+<a class="baris" href="detail.html"><img src="foto/contoh-2.svg" width="1600" height="900" alt="Gambar contoh isi akun NTE-0001" loading="lazy"><span><span class="baris__atas"><span>NTE-0001</span><span class="status status--tersedia">Tersedia</span></span><span class="baris__nama" style="display:block">Akun contoh dua</span><span class="baris__info" style="display:block">18 karakter, Level 45</span><span class="baris__harga">Rp 850.000</span></span></a>
+<a class="baris" href="detail.html"><img src="foto/contoh-3.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0002" loading="lazy"><span><span class="baris__atas"><span>ML-0002</span><span class="status status--dipesan">Dipesan</span></span><span class="baris__nama" style="display:block">Akun contoh tiga</span><span class="baris__info" style="display:block">Rank Legend, 64 skin</span><span class="baris__harga">Rp 475.000</span></span></a>
+<a class="baris" href="detail.html"><img src="foto/contoh-4.svg" width="1600" height="900" alt="Gambar contoh isi akun NTE-0002" loading="lazy"><span><span class="baris__atas"><span>NTE-0002</span><span class="status status--tersedia">Tersedia</span></span><span class="baris__nama" style="display:block">Akun contoh lima</span><span class="baris__info" style="display:block">27 karakter, Level 58</span><span class="baris__harga">Rp 1.600.000</span></span></a>
+<a class="baris" href="detail.html"><img src="foto/contoh-6.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0004" loading="lazy"><span><span class="baris__atas"><span>ML-0004</span><span class="status status--tersedia">Tersedia</span></span><span class="baris__nama" style="display:block">Akun contoh enam</span><span class="baris__info" style="display:block">Rank Epic, 41 skin</span><span class="baris__harga">Rp 325.000</span></span></a>
+<a class="baris" href="detail.html"><img src="foto/contoh-5.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0003" class="foto-terjual" loading="lazy"><span><span class="baris__atas"><span>ML-0003</span><span class="status status--terjual">Terjual</span></span><span class="baris__nama" style="display:block">Akun contoh empat</span><span class="baris__info" style="display:block">Rank Mythic, 210 skin</span><span class="baris__harga">Rp 2.100.000</span></span></a>
+</div>
+</main>
+<footer class="kaki"><div class="wadah"><p class="redup">AkunVault menjual akun milik satu penjual. Pertanyaan dibalas lewat WhatsApp pukul 07.00–22.00 WIB.</p><nav aria-label="Kaki"><a href="halaman.html#cara-beli">Cara beli</a><a href="#">Kebijakan privasi</a></nav></div></footer>
+<script>
+if (matchMedia('(max-width: 760px)').matches) document.querySelector('.saring').open = false;
+const baris = [...document.querySelectorAll('.banding tbody tr')];
+const panel = [...document.querySelectorAll('[data-p]')];
+baris.forEach((tr, i) => tr.addEventListener('click', () => {
+  baris.forEach((x, j) => { x.classList.toggle('terpilih', i === j); x.querySelector('button').setAttribute('aria-pressed', i === j); });
+  panel.forEach((x, j) => { x.hidden = i !== j; });
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+/* desain.css: token, gaya dasar, dan komponen AkunVault.
+   Arah: Label Etalase, dengan katalog Meja Banding. Semua gaya dibatasi di dalam .tema. */
+:root {
+  /* Warna */
+  --warna-latar: #EEF1F0;       /* Dinding etalase */
+  --warna-permukaan: #FFFFFF;   /* Putih label */
+  --warna-teks: #14201B;        /* Tinta cetak */
+  --warna-teks-2: #52605A;      /* Tinta pudar */
+  --warna-aksen: #0A6B45;       /* Hijau transaksi */
+  --warna-aksen-tua: #07502F;   /* Hijau transaksi, saat disorot */
+  --warna-garis: #CBD3CF;       /* Tepi kaca, pemisah */
+  --warna-tepi: #6F7D76;        /* Tepi isian dan tali label */
+  --warna-pilih: #DCE9E3;       /* Baris katalog terpilih */
+  --warna-dipesan: #8A4B00;
+  --warna-error: #A3231B;
+  --warna-fokus: #14201B;
+  /* Tipografi */
+  --font: "Schibsted Grotesk", system-ui, sans-serif;
+  --ukuran-1: 0.9375rem;  /* 15 */
+  --ukuran-2: 1rem;       /* 16 */
+  --ukuran-3: 1.25rem;    /* 20 */
+  --ukuran-4: 1.625rem;   /* 26 */
+  --ukuran-5: 2rem;       /* 32 */
+  --ukuran-6: 2.375rem;   /* 38 */
+  /* Spasi, radius, lebar */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --radius: 3px;
+  --lebar-konten: 1280px;
+  --lebar-baca: 65ch;
+}
+
+/* ---------- Dasar ---------- */
+.tema, .tema *, .tema *::before, .tema *::after { box-sizing: border-box; }
+.tema { margin: 0; background: var(--warna-latar); color: var(--warna-teks); font: 400 var(--ukuran-2)/1.5 var(--font); -webkit-text-size-adjust: 100%; }
+.tema :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset) { margin: 0; padding: 0; }
+.tema :where(h1, h2, h3, h4) { line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
+.tema :where(ul, ol) { list-style: none; }
+.tema :where(a) { color: var(--warna-aksen); text-underline-offset: 3px; }
+.tema :where(button, input, select) { font: inherit; color: inherit; }
+.tema :where(:focus-visible) { outline: 3px solid var(--warna-fokus); outline-offset: 2px; }
+.tema img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; background: #DDE3E0; }
+.tema .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tema .wadah { max-width: var(--lebar-konten); margin: 0 auto; padding: 0 var(--s-5); }
+.tema .redup { color: var(--warna-teks-2); }
+
+/* ---------- Tombol ---------- */
+.tema .tombol { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 2px solid var(--warna-aksen); border-radius: var(--radius); background: var(--warna-aksen); color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.tema .tombol:hover, .tema .tombol.contoh-sorot { background: var(--warna-aksen-tua); border-color: var(--warna-aksen-tua); }
+.tema .tombol.contoh-fokus { outline: 3px solid var(--warna-fokus); outline-offset: 2px; }
+.tema .tombol--kedua { background: transparent; color: var(--warna-aksen); }
+.tema .tombol--kedua:hover { background: transparent; color: var(--warna-aksen-tua); }
+.tema .tombol:disabled { background: #D5DBD8; border-color: #D5DBD8; color: var(--warna-teks-2); cursor: not-allowed; }
+
+/* ---------- Isian ---------- */
+.tema .isian { display: grid; gap: var(--s-1); }
+.tema .isian > label { font-weight: 600; }
+.tema :is(input[type="search"], input[type="text"], select) { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid var(--warna-tepi); border-radius: var(--radius); background: var(--warna-permukaan); }
+.tema ::placeholder { color: var(--warna-teks-2); opacity: 1; }
+.tema .isian--error input { border: 2px solid var(--warna-error); }
+.tema .pesan-error { color: var(--warna-error); font-size: var(--ukuran-1); }
+.tema .pilihan { border: 0; display: flex; flex-wrap: wrap; column-gap: var(--s-5); }
+.tema .pilihan legend { font-weight: 700; padding: 0; }
+.tema .pilihan label { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; }
+.tema .pilihan input { width: 20px; height: 20px; margin: 0; accent-color: var(--warna-aksen); }
+
+/* ---------- Navigasi ---------- */
+.tema .kepala { display: grid; grid-template-columns: auto minmax(0, 520px) auto; justify-content: space-between; align-items: center; gap: var(--s-6); max-width: var(--lebar-konten); margin: 0 auto; padding: 18px var(--s-5); }
+.tema .logo { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--warna-teks); text-decoration: none; }
+.tema .kepala nav { display: flex; gap: var(--s-5); }
+.tema .kepala nav a { display: flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--warna-teks); text-decoration: none; }
+.tema .kepala nav a:hover, .tema .kepala nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+.tema .game { display: flex; gap: var(--s-5); padding-bottom: var(--s-4); overflow-x: auto; }
+.tema .game a { display: flex; align-items: center; min-height: 44px; flex: none; font-weight: 600; color: var(--warna-teks-2); text-decoration: none; border-bottom: 3px solid transparent; }
+.tema .game a:hover { color: var(--warna-teks); }
+.tema .game [aria-current] { color: var(--warna-teks); border-color: var(--warna-teks); }
+.tema .kaki { border-top: 1px solid var(--warna-garis); margin-top: var(--s-7); padding: var(--s-5) 0 var(--s-7); }
+.tema .kaki .wadah { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3) var(--s-6); }
+.tema .kaki p { max-width: var(--lebar-baca); }
+.tema .kaki nav { display: flex; gap: var(--s-5); }
+.tema .kaki nav a { min-height: 44px; }
+
+/* ---------- Status ---------- */
+.tema .status { font-weight: 700; color: var(--warna-aksen); }
+.tema .status--dipesan { color: var(--warna-dipesan); }
+.tema .status--terjual { color: var(--warna-teks); }
+.tema .foto-terjual { filter: grayscale(0.9); opacity: 0.5; }
+
+/* ---------- Label harga: unsur khas, menggantung di tepi foto ---------- */
+.tema .label { position: relative; padding: 18px 20px 20px 56px; background: var(--warna-permukaan); clip-path: polygon(30px 0, 100% 0, 100% 100%, 0 100%, 0 30px); }
+.tema .label::before { content: ""; position: absolute; left: 21px; top: 24px; width: 17px; height: 17px; border: 2px solid var(--warna-tepi); border-radius: 50%; background: var(--warna-latar); }
+.tema .label::after { content: ""; position: absolute; left: 28.5px; top: 0; width: 2px; height: 25px; background: var(--warna-tepi); }
+.tema .label__atas { display: flex; justify-content: space-between; gap: var(--s-3); font-size: var(--ukuran-1); font-weight: 600; color: var(--warna-teks-2); }
+.tema .label__nama { margin-top: var(--s-1); font-size: var(--ukuran-3); font-weight: 600; }
+.tema .label__nama a { color: inherit; text-decoration: none; }
+.tema .label__nama a:hover { text-decoration: underline; }
+.tema .harga { font-size: 1.75rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; word-spacing: 0.12em; white-space: nowrap; }
+.tema .label__unggul { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: var(--s-2); color: var(--warna-teks-2); }
+
+/* ---------- Tabel atribut ---------- */
+.tema .atribut > div { display: flex; justify-content: space-between; gap: var(--s-4); padding: 10px 0; border-bottom: 1px solid var(--warna-garis); }
+.tema .atribut dt { color: var(--warna-teks-2); }
+.tema .atribut dd { font-weight: 600; text-align: right; }
+
+/* ---------- Katalog: tabel banding (desktop) dan daftar ringkas (HP) ---------- */
+.tema .banding { width: 100%; border-collapse: collapse; }
+.tema .banding th { height: 44px; padding: 0 var(--s-3); text-align: left; font-size: var(--ukuran-1); font-weight: 600; color: var(--warna-teks-2); }
+.tema .banding td { height: 84px; padding: var(--s-2) var(--s-3); border-top: 1px solid var(--warna-garis); }
+.tema .banding td:first-child { width: 136px; }
+.tema .banding tbody tr { cursor: pointer; }
+.tema .banding tbody tr:hover { background: #E5EBE8; }
+.tema .banding tbody tr.terpilih { background: var(--warna-pilih); }
+.tema .banding button { display: block; min-height: 44px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; font-weight: 600; line-height: 1.3; }
+.tema .banding button span { display: block; font-size: var(--ukuran-1); font-weight: 400; color: var(--warna-teks-2); }
+.tema .banding .angka { text-align: right; font-weight: 700; white-space: nowrap; }
+.tema .baris { display: grid; grid-template-columns: 142px minmax(0, 1fr); gap: 14px; align-items: center; padding: var(--s-3) var(--s-4); border-top: 1px solid var(--warna-garis); color: inherit; text-decoration: none; }
+.tema .baris:focus-visible { outline-offset: -3px; }
+.tema .baris__atas { display: flex; justify-content: space-between; gap: var(--s-2); font-size: 0.875rem; color: var(--warna-teks-2); }
+.tema .baris__nama { font-weight: 600; line-height: 1.3; }
+.tema .baris__info { font-size: 0.875rem; color: var(--warna-teks-2); }
+.tema .baris__harga { font-size: 1.125rem; font-weight: 800; word-spacing: 0.1em; }
+
+/* ---------- Bilah harga di HP ---------- */
+.tema .bilah { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom)); background: var(--warna-permukaan); border-top: 1px solid var(--warna-garis); }
+.tema .bilah .status { font-size: var(--ukuran-1); }
+.tema .bilah .harga { font-size: 1.3125rem; }
+
+/* ---------- Keadaan kosong ---------- */
+.tema .kosong { padding: var(--s-6) var(--s-4); border-top: 1px solid var(--warna-garis); }
+.tema .kosong p { margin: var(--s-1) 0 var(--s-4); max-width: var(--lebar-baca); }
+
+@media (max-width: 760px) {
+  .tema .wadah { padding: 0 var(--s-4); }
+  .tema .kepala { grid-template-columns: 1fr auto; gap: 10px var(--s-4); padding: var(--s-3) var(--s-4); }
+  .tema .kepala form { grid-column: 1 / -1; order: 3; }
+  .tema .kepala nav { gap: var(--s-4); }
+  .tema .game { gap: 20px; padding: 0 var(--s-4) 10px; margin: 0 calc(-1 * var(--s-4)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tema *, .tema *::before, .tema *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

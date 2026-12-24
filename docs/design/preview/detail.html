@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail akun: AkunVault (data contoh)</title>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=schibsted-grotesk:400,600,700,800">
+<link rel="stylesheet" href="desain.css">
+<style>
+.tema {
+.atas { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
+.atas a { display: flex; align-items: center; min-height: 44px; font-weight: 600; }
+.isi { display: grid; grid-template-columns: minmax(0, 1fr) 360px; column-gap: 0; align-items: start; }
+.geser { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.geser button { flex: 0 0 100%; padding: 0; border: 0; background: none; scroll-snap-align: start; cursor: zoom-in; }
+.geser button:focus-visible { outline-offset: -4px; outline-color: #fff; box-shadow: inset 0 0 0 7px #14201B; }
+.kecil { display: grid; grid-template-columns: repeat(8, 1fr); gap: var(--s-2); margin-top: var(--s-2); }
+.kecil button { padding: 0; border: 0; background: none; cursor: pointer; }
+.kecil [aria-pressed="true"] { outline: 3px solid var(--warna-teks); }
+.hitung { padding: var(--s-2) 0; }
+.samping { position: sticky; top: var(--s-4); padding-top: var(--s-6); }
+.samping .label { padding: 24px 24px 26px 62px; }
+.samping .label__nama { font-size: var(--ukuran-4); } .samping .harga { font-size: var(--ukuran-6); }
+.beli { padding: var(--s-4) 0 0 62px; } .beli .tombol { width: 100%; margin: var(--s-2) 0; }
+.rinci { max-width: 640px; margin-top: var(--s-5); } .rinci h2 { font-size: var(--ukuran-4); margin-bottom: var(--s-2); }
+.bilah { display: none; }
+dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #14201B; color: #fff; }
+dialog .alat { position: fixed; inset: 0 0 auto; z-index: 1; display: flex; justify-content: space-between; padding: var(--s-3) var(--s-4); background: #14201B; }
+dialog .alat button { min-height: 48px; padding: 0 18px; border: 2px solid #fff; border-radius: var(--radius); background: transparent; color: #fff; font-weight: 700; cursor: pointer; }
+dialog :focus-visible { outline-color: #fff; }
+dialog .bidang { height: 100%; padding-top: 72px; overflow: auto; } dialog img { height: 100%; aspect-ratio: auto; background: none; }
+dialog.besar img { width: 220%; max-width: none; height: auto; }
+@media (max-width: 1000px) {
+  main.wadah { padding: 0; } .kepala form { display: none; } .kepala { grid-template-columns: 1fr auto; } .atas, .rinci, .hitung { padding-left: var(--s-4); padding-right: var(--s-4); } .kecil { display: none; }
+  .isi { display: block; } .samping { position: static; padding: 0; display: contents; }
+  .isi { display: flex; flex-direction: column; } .isi > * { width: 100%; } .foto { display: contents; } .geser { order: 1; } .hitung { order: 3; } .samping .label { order: 2; margin-right: 16px; width: calc(100% - 16px); padding: 18px 18px 20px 56px; } .beli { order: 5; padding: var(--s-4) var(--s-4) 0; } .rinci { order: 4; margin-top: var(--s-4); }
+  .samping .label__nama { font-size: 1.3125rem; } .samping .harga { font-size: 1.75rem; } .beli .tombol { display: none; }
+  .bilah { display: flex; position: fixed; inset: auto 0 0; }
+  .kaki { padding-bottom: 110px; margin-top: 0; }
+}
+}
+</style>
+</head>
+<body class="tema">
+<header class="kepala">
+  <a class="logo" href="halaman.html">AkunVault</a>
+  <form role="search" action="katalog.html"><label class="sr" for="cari">Cari akun</label><input id="cari" type="search" name="q" placeholder="Cari kode, game, atau item"></form>
+  <nav aria-label="Utama"><a href="katalog.html">Katalog</a><a href="halaman.html#cara-beli">Cara beli</a></nav>
+</header>
+<main class="wadah">
+<div class="atas"><a href="katalog.html">Kembali ke katalog</a><a href="#">Bagikan</a></div>
+<div class="isi">
+<div class="foto"><div class="geser" role="group" aria-label="Foto akun"><button type="button" aria-label="Perbesar foto 1"><img src="foto/contoh-1.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0001"></button><button type="button" aria-label="Perbesar foto 2"><img src="foto/contoh-4.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0001"></button><button type="button" aria-label="Perbesar foto 3"><img src="foto/contoh-3.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0001"></button><button type="button" aria-label="Perbesar foto 4"><img src="foto/contoh-6.svg" width="1600" height="900" alt="Gambar contoh isi akun ML-0001"></button></div>
+<div class="kecil"><button type="button" aria-label="Tampilkan foto 1" aria-pressed="true"><img src="foto/contoh-1.svg" alt=""></button><button type="button" aria-label="Tampilkan foto 2" aria-pressed="false"><img src="foto/contoh-4.svg" alt=""></button><button type="button" aria-label="Tampilkan foto 3" aria-pressed="false"><img src="foto/contoh-3.svg" alt=""></button><button type="button" aria-label="Tampilkan foto 4" aria-pressed="false"><img src="foto/contoh-6.svg" alt=""></button></div>
+<p class="hitung redup"><span aria-live="polite">Foto 1 dari 4.</span> Geser untuk foto lain, tekan untuk memperbesar.</p></div>
+<div class="samping"><div class="label">
+  <div class="label__atas"><span>ML-0001</span><span class="status status--tersedia">Tersedia</span></div>
+  <h1 class="label__nama">Akun contoh satu</h1>
+  <p class="harga">Rp 1.250.000</p>
+  <ul class="label__unggul"><li>Rank Mythic</li><li>142 skin</li><li>98 hero</li></ul>
+</div>
+<div class="beli"><fieldset class="pilihan"><legend>Cara transaksi</legend><label><input type="radio" name="cara1" checked> Langsung</label><label><input type="radio" name="cara1"> Rekber</label></fieldset><a class="tombol" href="#">Tanya akun ini</a><p class="redup">Dibalas pukul 07.00–22.00 WIB. Di luar jam itu, balasan menyusul.</p></div></div>
+<section class="rinci"><h2>Isi akun</h2><dl class="atribut"><div><dt>Game</dt><dd>Mobile Legends</dd></div><div><dt>Rank</dt><dd>Mythic</dd></div><div><dt>Skin</dt><dd>142</dd></div><div><dt>Hero</dt><dd>98</dd></div><div><dt>Jenis login</dt><dd>Moonton</dd></div><div><dt>Item langka</dt><dd>Belum dicantumkan</dd></div><div><dt>Diperbarui</dt><dd>24 Desember 2026</dd></div></dl></section>
+</div>
+</main>
+<footer class="kaki"><div class="wadah"><p class="redup">AkunVault menjual akun milik satu penjual. Pertanyaan dibalas lewat WhatsApp pukul 07.00–22.00 WIB.</p><nav aria-label="Kaki"><a href="halaman.html#cara-beli">Cara beli</a><a href="#">Kebijakan privasi</a></nav></div></footer>
+<div class="bilah"><div><span class="status status--tersedia">Tersedia</span><p class="harga">Rp 1.250.000</p></div><a class="tombol" href="#">Tanya akun ini</a></div>
+<dialog aria-label="Foto diperbesar"><div class="alat"><button type="button" data-zoom>Perbesar</button><button type="button" data-tutup>Tutup</button></div><div class="bidang" tabindex="0" role="group" aria-label="Bidang foto"><img src="foto/contoh-1.svg" alt="Gambar contoh diperbesar"></div></dialog>
+<script>
+const geser = document.querySelector('.geser'), kecil = [...document.querySelectorAll('.kecil button')];
+const dialog = document.querySelector('dialog'), zoom = document.querySelector('[data-zoom]');
+kecil.forEach((b, i) => b.addEventListener('click', () => geser.scrollTo({ left: i * geser.clientWidth })));
+geser.addEventListener('scroll', () => {
+  const n = Math.round(geser.scrollLeft / geser.clientWidth);
+  kecil.forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+  const teks = 'Foto ' + (n + 1) + ' dari ' + kecil.length + '.', el = document.querySelector('.hitung span');
+  if (el.textContent !== teks) el.textContent = teks;
+});
+geser.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  dialog.querySelector('img').src = b.querySelector('img').src;
+  dialog.classList.remove('besar'); zoom.textContent = 'Perbesar'; dialog.showModal();
+}));
+zoom.addEventListener('click', () => { zoom.textContent = dialog.classList.toggle('besar') ? 'Paskan layar' : 'Perbesar'; });
+document.querySelector('[data-tutup]').addEventListener('click', () => dialog.close());
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Aturan Proyek: AkunVault
+Galeri akun game untuk dijual. Pembeli tanpa login; satu admin. UI dan dokumen berbahasa Indonesia.
+
+## Stack
+- SvelteKit + Svelte 5 · TypeScript strict · Cloudflare Workers
+- Neon Postgres + Drizzle · Workers KV · D1 · Neon Object Storage (foto asli)
+- Valibot · CSS biasa dengan token · Vitest, Playwright, axe
+
+## Perintah
+- Dev: `npm run dev` · Lint: `npm run lint` · Type-check: `npm run check`
+- Test: `npm run test` · E2E: menyusul di T-09 · Build: `npm run build`
+
+## Struktur & konvensi
+- Halaman publik hanya membaca snapshot di KV, tidak pernah membaca Neon.
+- Setiap perubahan data oleh admin harus menyusun ulang snapshot.
+- Kode server di `src/lib/server`. Validasi input dengan Valibot di server.
+- Nama domain memakai bahasa Indonesia (akun, foto, status), mengikuti ARSITEKTUR.md.
+- Mobile-first, rapi mulai 360 px, WCAG 2.2 AA.
+
+## Larangan khusus proyek
+- Jangan menyimpan password, email, atau OTP akun game.
+- Jangan memasukkan foto asli atau `kunci_asli` ke snapshot, log, atau route publik.
+- Jangan memakai layanan yang mewajibkan kartu debit/kredit (termasuk Cloudflare R2).
+- Jangan mengarang testimoni, jumlah pembeli, diskon, stok, atau hitung mundur.
+- Jangan menaruh rahasia di repo. Jangan deploy produksi tanpa persetujuan eksplisit.
+
+## Dokumen acuan
+- docs/PRD.md, docs/ARSITEKTUR.md, docs/DESAIN.md, docs/TASKS.md
+- Semua UI mengikuti docs/DESAIN.md; preview acuan di docs/design/preview/.
