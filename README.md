@@ -25,6 +25,13 @@ npm run dev
 Isi `DATABASE_URL` di `.env`, lalu jalankan `npm run db:migrasi`. Perintah ini menerapkan migrasi dan mengisi dua game bawaan; aman dijalankan berulang.
 Setelah mengubah `src/lib/server/db/skema.ts`, buat berkas migrasi baru dengan `npm run db:buat`.
 
+### Login admin
+
+1. Isi `RAHASIA_PASSWORD` dan `RAHASIA_IP` di `.env` dengan teks acak minimal 32 karakter.
+2. Jalankan `npm run db:migrasi` dan `npm run db:lokal` (tabel pembatas login di simulasi lokal).
+3. Jalankan `npm run admin:buat` untuk membuat admin atau mengganti password.
+4. Jalankan `npm run dev`, lalu buka `/admin`.
+
 ## Dokumen
 
 - [PRD](docs/PRD.md), [Arsitektur](docs/ARSITEKTUR.md), [Desain](docs/DESAIN.md), [Tugas](docs/TASKS.md)

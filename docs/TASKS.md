@@ -20,13 +20,13 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Catatan: Migrasi Neon dan D1 sudah ditulis dan diuji lokal (PGlite dan SQLite), lalu migrasi Neon diterapkan ke database pengembangan (25 Desember 2026). Migrasi D1 belum diterapkan; dilakukan saat staging dibuat karena butuh login Cloudflare. Jenis login Neverness To Everness perlu diisi admin.
 
 ## T-03: Login admin
-- Status: todo
+- Status: review
 - User story: US-08
 - Kriteria penerimaan:
-  - [ ] Route `/admin` tanpa sesi selalu ditolak, dibuktikan test
-  - [ ] 5 kali gagal dibatasi 15 menit
-  - [ ] Keluar menghapus sesi; sesi berakhir setelah 12 jam
-- Catatan: Password dibuat pemilik lewat `skrip/buat-admin`.
+  - [x] Route `/admin` tanpa sesi selalu ditolak, dibuktikan test
+  - [x] 5 kali gagal dibatasi 15 menit
+  - [x] Keluar menghapus sesi; sesi berakhir setelah 12 jam
+- Catatan: Password dibuat pemilik dengan `npm run admin:buat`. Diuji di browser terhadap Neon dan D1 lokal; belum diuji di Cloudflare.
 
 ## T-04: Kelola game dan pengaturan
 - Status: todo

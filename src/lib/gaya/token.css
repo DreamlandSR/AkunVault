@@ -1,0 +1,36 @@
+/* Token desain. Acuan: docs/DESAIN.md bagian 9. */
+:root {
+	/* Warna */
+	--warna-latar: #eef1f0; /* Dinding etalase */
+	--warna-permukaan: #ffffff; /* Putih label */
+	--warna-teks: #14201b; /* Tinta cetak */
+	--warna-teks-2: #52605a; /* Tinta pudar */
+	--warna-aksen: #0a6b45; /* Hijau transaksi */
+	--warna-aksen-tua: #07502f; /* Hijau transaksi, saat disorot */
+	--warna-garis: #cbd3cf; /* Tepi kaca, pemisah */
+	--warna-tepi: #6f7d76; /* Tepi isian dan tali label */
+	--warna-pilih: #dce9e3; /* Baris katalog terpilih */
+	--warna-dipesan: #8a4b00;
+	--warna-error: #a3231b;
+	--warna-fokus: #14201b;
+	/* Tipografi */
+	--font: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+	--ukuran-1: 0.9375rem; /* 15 */
+	--ukuran-2: 1rem; /* 16 */
+	--ukuran-3: 1.25rem; /* 20 */
+	--ukuran-4: 1.625rem; /* 26 */
+	--ukuran-5: 2rem; /* 32 */
+	--ukuran-6: 2.375rem; /* 38 */
+	/* Spasi, radius, lebar */
+	--s-1: 4px;
+	--s-2: 8px;
+	--s-3: 12px;
+	--s-4: 16px;
+	--s-5: 24px;
+	--s-6: 32px;
+	--s-7: 48px;
+	--s-8: 64px;
+	--radius: 3px;
+	--lebar-konten: 1280px;
+	--lebar-baca: 65ch;
+}

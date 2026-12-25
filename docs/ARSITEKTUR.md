@@ -162,13 +162,13 @@ Akun yang diarsipkan hilang dari situs, tetapi alamat acak fotonya tetap aktif s
 ## 7. Keamanan
 - **Password admin:** minimal 12 karakter. Server menghitung HMAC-SHA-256 dengan rahasia, lalu bcrypt dijalankan di Postgres (`pgcrypto`). Batas CPU Workers yang 10 ms tidak cukup aman untuk bcrypt di server.
 - **Sesi:** token acak 256 bit; database hanya menyimpan hash-nya. Berlaku 12 jam. Cookie `__Host-`, HttpOnly, Secure, SameSite=Lax.
-- **Login:** 5 gagal per IP per 15 menit, ditambah batas total 30 per 15 menit. Batas total bisa ikut menahan admin saat ada serangan; sesi yang sudah aktif tidak terpengaruh.
+- **Login:** 5 gagal per IP per 15 menit, ditambah batas total 30 per 15 menit. IP disimpan sebagai HMAC, dan IPv6 dihitung per blok /64. Batas total bisa ikut menahan admin saat ada serangan; sesi yang sudah aktif tidak terpengaruh.
 - **Otorisasi:** `hooks.server.ts` menolak `/admin/**` tanpa sesi, dan setiap aksi memeriksa ulang.
 - **CSRF:** pemeriksaan asal permintaan bawaan SvelteKit tetap aktif.
 - **Header:** CSP, HSTS, `nosniff`, `Referrer-Policy`, dan larangan dibingkai. Izin WASM di CSP hanya untuk halaman admin.
 - **XSS:** isi dari admin dirender sebagai teks, tanpa HTML mentah.
 - **Isian terlarang:** pola alamat email ditolak di semua kolom teks akun.
-- **Lupa password:** dijalankan ulang lewat `skrip/buat-admin` dari komputer pemilik; tidak ada reset lewat web.
+- **Lupa password:** jalankan ulang `npm run admin:buat` di komputer pemilik; semua sesi lama ikut berakhir; tidak ada reset lewat web.
 
 ## 8. Variabel environment
 | Nama | Isi |

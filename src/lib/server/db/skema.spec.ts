@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { PGlite } from '@electric-sql/pglite';
+import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto';
 import { eq } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
@@ -9,7 +10,7 @@ import { isiDataAwal } from './data-awal.ts';
 import * as skema from './skema.ts';
 
 const { akun, foto, game, gameRank, pengaturan } = skema;
-const db = drizzle(new PGlite(), { schema: skema });
+const db = drizzle(new PGlite({ extensions: { pgcrypto } }), { schema: skema });
 let ml: string;
 let nte: string;
 let nomor = 0;
