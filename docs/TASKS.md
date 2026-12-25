@@ -29,7 +29,7 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Catatan: Password dibuat pemilik dengan `npm run admin:buat`. Diuji di browser terhadap Neon dan D1 lokal; belum diuji di Cloudflare.
 
 ## T-04: Kelola game dan pengaturan
-- Status: review
+- Status: done
 - User story: US-13, US-14
 - Kriteria penerimaan:
   - [x] Game, rank, atribut, dan jenis login bisa diubah
