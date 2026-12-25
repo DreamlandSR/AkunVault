@@ -56,13 +56,13 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Catatan: Dipecah menjadi `ringkasan:v1`, `akun:v1:<KODE>`, dan `toko:v1`. Diuji di KV staging. Akun terbit yang semua fotonya belum diperiksa tidak ikut tampil.
 
 ## T-07: Unggah foto
-- Status: doing
+- Status: review
 - User story: US-11
 - Kriteria penerimaan:
   - [x] 20 foto sekaligus dengan kemajuan dan ulang per foto
   - [x] Jenis, ukuran, dimensi, dan metadata diperiksa di server
   - [x] Foto asli tidak bisa dibuka tanpa sesi
-- Catatan: Diuji di browser dengan penyimpanan tiruan. Tersisa: uji dengan Neon Object Storage sungguhan, uji di HP, dan rahasia `S3_*` di staging. Menghapus foto atau akun ikut menghapus berkas asli dan versi publiknya.
+- Catatan: Diuji di staging dengan Neon Object Storage sungguhan (25 Desember 2026). Tersisa: uji di HP oleh pemilik. Menghapus foto atau akun ikut menghapus berkas asli dan versi publiknya.
 
 ## T-08: Blur, pemeriksaan, urutan, dan sampul
 - Status: todo
