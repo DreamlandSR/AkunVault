@@ -19,8 +19,9 @@
 		"test": "npm run test:unit -- --run",
 		"db:buat": "drizzle-kit generate",
 		"db:migrasi": "node --env-file-if-exists=.env skrip/migrasi.ts",
+		"deploy:staging": "cf deploy",
 		"admin:buat": "node --env-file-if-exists=.env skrip/buat-admin.ts",
-		"db:lokal": "cf d1 migrations apply 00000000-0000-4000-8000-000000000001 --local --persist-to \"$HOME/.local/state/akunvault\" --dir migrasi/d1"
+		"db:lokal": "cf d1 migrations apply 45f31258-754b-40ed-9cc5-139f0bb8f65b --local --persist-to \"$HOME/.local/state/akunvault\" --dir migrasi/d1"
 	},
 	"devDependencies": {
 		"@electric-sql/pglite": "^0.6.4",

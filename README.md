@@ -32,6 +32,11 @@ Setelah mengubah `src/lib/server/db/skema.ts`, buat berkas migrasi baru dengan `
 3. Jalankan `npm run admin:buat` untuk membuat admin atau mengganti password.
 4. Jalankan `npm run dev`, lalu buka `/admin`.
 
+### Staging
+
+`npm run deploy:staging` memasang `akunvault-staging` ke Cloudflare (perlu `npx cf auth login`).
+Rahasianya tersimpan di Cloudflare; kirim ulang hanya bila berubah, dengan `--secrets-file`.
+
 ## Dokumen
 
 - [PRD](docs/PRD.md), [Arsitektur](docs/ARSITEKTUR.md), [Desain](docs/DESAIN.md), [Tugas](docs/TASKS.md)

@@ -1,20 +1,31 @@
 import { bindings, defineConfig } from 'cf/config';
 
-// ID database bukan rahasia. Yang di bawah ini hanya untuk simulasi lokal; diganti ID asli
-// setelah database staging dan produksi dibuat di Cloudflare.
-const D1_STAGING = '00000000-0000-4000-8000-000000000001';
-const D1_PRODUKSI = '00000000-0000-4000-8000-000000000002';
+// ID ini bukan rahasia. Simulasi lokal memakai ID staging, tetapi datanya tetap di komputer.
+const STAGING = {
+	d1: '45f31258-754b-40ed-9cc5-139f0bb8f65b',
+	kv: 'cee5d2e88828434da07bb7bc303eee0e'
+};
+// Diganti ID asli saat produksi dibuat. Sengaja tidak sah supaya deploy produksi gagal dulu.
+const PRODUKSI = { d1: '00000000-0000-4000-8000-000000000002', kv: 'belum-dibuat' };
 
 export default defineConfig((ctx) => {
 	// Produksi hanya bila mode disebut jelas; selain itu selalu staging.
 	const produksi = ctx.mode === 'produksi';
+	const id = produksi ? PRODUKSI : STAGING;
 	return {
 		worker: {
 			name: produksi ? 'akunvault' : 'akunvault-staging',
 			compatibilityDate: '2026-12-01',
+			// Catatan per permintaan memuat alamat IP pengunjung, jadi hanya dinyalakan di staging.
+			// Isi pencarian di URL tidak pernah dicatat; galat tetap tercatat di keduanya.
+			observability: {
+				enabled: true,
+				redactQueryString: true,
+				logs: { enabled: true, invocationLogs: !produksi }
+			},
 			env: {
-				KV: bindings.kv(),
-				D1: bindings.d1({ id: produksi ? D1_PRODUKSI : D1_STAGING }),
+				KV: bindings.kv({ id: id.kv }),
+				D1: bindings.d1({ id: id.d1 }),
 				DATABASE_URL: bindings.secret(),
 				RAHASIA_PASSWORD: bindings.secret(),
 				RAHASIA_IP: bindings.secret()
