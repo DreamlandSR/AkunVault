@@ -1,21 +1,14 @@
 import { error } from '@sveltejs/kit';
-import * as v from 'valibot';
 import { MAKS_BYTE_ASLI } from '#lib/foto/batas.ts';
 import { wajibAdmin } from '#lib/server/auth/penjaga.ts';
 import { kunciFotoAsli, unggahFoto } from '#lib/server/kelola/foto.ts';
+import { periksaIdFoto } from '#lib/server/kelola/id.ts';
 import { ambilGudang } from '#lib/server/koneksi.ts';
 import type { RequestHandler } from './$types';
 
-const Id = v.pipe(v.string(), v.uuid());
-function periksaId(params: { id: string; fotoId: string }) {
-	if (!v.is(Id, params.id) || !v.is(Id, params.fotoId)) error(404, 'Foto tidak ditemukan.');
-	// Huruf besar dan kecil dianggap sama oleh database, jadi disamakan juga di kunci berkas.
-	return { id: params.id.toLowerCase(), fotoId: params.fotoId.toLowerCase() };
-}
-
 export const PUT: RequestHandler = async ({ request, locals, params }) => {
 	wajibAdmin(locals);
-	const { id, fotoId } = periksaId(params);
+	const { id, fotoId } = periksaIdFoto(params);
 	if (request.headers.get('content-type') !== 'image/webp') error(415, 'Kirim foto WebP.');
 	const panjang = Number(request.headers.get('content-length') ?? NaN);
 	if (!Number.isInteger(panjang)) error(411, 'Ukuran foto tidak diketahui.');
@@ -38,7 +31,7 @@ export const PUT: RequestHandler = async ({ request, locals, params }) => {
  */
 export const GET: RequestHandler = async ({ request, locals, params }) => {
 	wajibAdmin(locals);
-	const { id, fotoId } = periksaId(params);
+	const { id, fotoId } = periksaIdFoto(params);
 	const headers = {
 		'cache-control': 'private, no-cache',
 		'cross-origin-resource-policy': 'same-origin',

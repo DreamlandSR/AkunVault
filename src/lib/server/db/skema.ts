@@ -1,3 +1,4 @@
+import type { AreaBlur } from '../../foto/tutup.ts';
 import { sql } from 'drizzle-orm';
 import {
 	boolean,
@@ -173,15 +174,6 @@ export const akunJenisLogin = pgTable(
 );
 
 // ---------- Foto ----------
-/** Area yang ditutup, dalam pecahan 0 sampai 1 dari lebar dan tinggi foto. */
-export type AreaBlur = {
-	x: number;
-	y: number;
-	lebar: number;
-	tinggi: number;
-	jenis: 'solid' | 'mosaik';
-};
-
 export const foto = pgTable(
 	'foto',
 	{

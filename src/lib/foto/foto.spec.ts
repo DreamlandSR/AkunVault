@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { jenisFoto, ukuranMuat } from './batas.ts';
-import { bagianWebp, buatWebp } from './webp-uji.ts';
+import { bersihkanJpeg, periksaJpeg } from './jpeg.ts';
+import { kotakPiksel, letakOg, sisiMosaik } from './tutup.ts';
+import { bagianWebp, buatJpeg, buatWebp } from './webp-uji.ts';
 import { periksaWebp } from './webp.ts';
 
 describe('periksaWebp', () => {
@@ -48,4 +50,47 @@ it('ukuranMuat menjaga rasio dan tidak memperbesar', () => {
 	expect(ukuranMuat(1080, 2400, 1200)).toEqual({ lebar: 540, tinggi: 1200 });
 	expect(ukuranMuat(800, 600, 2560)).toEqual({ lebar: 800, tinggi: 600 });
 	expect(ukuranMuat(10000, 1, 100)).toEqual({ lebar: 100, tinggi: 1 });
+});
+
+describe('JPEG', () => {
+	it.each([0xe1, 0xe2, 0xed, 0xfe])('membuang bagian %i tanpa merusak sisanya', (penanda) => {
+		const kotor = buatJpeg(1200, 630, penanda);
+		expect(periksaJpeg(kotor)).toHaveProperty('galat');
+		const bersih = bersihkanJpeg(kotor);
+		expect(bersih).toEqual(buatJpeg(1200, 630));
+		expect(periksaJpeg(bersih)).toEqual({ lebar: 1200, tinggi: 630 });
+	});
+
+	it('menolak berkas rusak', () => {
+		const b = buatJpeg(10, 10);
+		for (const x of [new Uint8Array(), b.slice(0, 12), b.slice(0, -1), buatWebp(1, 1)])
+			expect(periksaJpeg(x)).toHaveProperty('galat');
+	});
+});
+
+describe('area penutup', () => {
+	it('dibulatkan ke luar dan tidak keluar dari foto', () => {
+		expect(kotakPiksel({ x: 0.105, y: 0.105, lebar: 0.1, tinggi: 0.1 }, 100, 100)).toEqual({
+			x: 10,
+			y: 10,
+			lebar: 11,
+			tinggi: 11
+		});
+		expect(kotakPiksel({ x: 0.5, y: 0.5, lebar: 0.5000001, tinggi: 0.5 }, 101, 99)).toEqual({
+			x: 50,
+			y: 49,
+			lebar: 51,
+			tinggi: 50
+		});
+	});
+
+	it('mosaik memakai kotak besar walau areanya kecil', () => {
+		expect(sisiMosaik({ lebar: 300, tinggi: 40 }, 1000)).toBe(20);
+		expect(sisiMosaik({ lebar: 10, tinggi: 4 }, 2400)).toBe(30);
+	});
+
+	it('gambar pratinjau tautan memuat foto utuh', () => {
+		expect(letakOg(1920, 1080)).toEqual({ x: 40, y: 0, lebar: 1120, tinggi: 630 });
+		expect(letakOg(1080, 2400)).toEqual({ x: 458, y: 0, lebar: 284, tinggi: 630 });
+	});
 });
