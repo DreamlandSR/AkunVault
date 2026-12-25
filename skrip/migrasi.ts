@@ -20,6 +20,15 @@ try {
 	console.log('Migrasi selesai.');
 	const baru = await isiDataAwal(db);
 	console.log(baru.length ? `Game ditambahkan: ${baru.join(', ')}` : 'Data awal sudah ada.');
+} catch (e) {
+	// Galat aslinya memuat alamat server, jadi hanya intinya yang ditampilkan.
+	const sebab = (e as Error).cause ?? e;
+	console.error(
+		sebab instanceof Error && sebab.message
+			? `Migrasi gagal: ${sebab.message}`
+			: 'Tidak bisa terhubung ke Neon. Periksa internet, lalu jalankan lagi.'
+	);
+	process.exitCode = 1;
 } finally {
 	await pool.end();
 }
