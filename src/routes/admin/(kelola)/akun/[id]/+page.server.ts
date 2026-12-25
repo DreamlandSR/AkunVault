@@ -1,5 +1,6 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import * as v from 'valibot';
+import { MAKS_FOTO } from '#lib/foto/batas.ts';
 import { wajibAdmin } from '#lib/server/auth/penjaga.ts';
 import {
 	bacaAkun,
@@ -12,13 +13,18 @@ import {
 } from '#lib/server/kelola/akun.ts';
 import { catatGalat } from '#lib/server/galat.ts';
 import { bacaFormulirAkun } from '#lib/server/kelola/isian-akun.ts';
-import { daftarFoto, hapusAkunLengkap, hapusFoto } from '#lib/server/kelola/foto.ts';
+import {
+	daftarFoto,
+	hapusAkunLengkap,
+	hapusFoto,
+	jadikanSampul,
+	urutkanFoto
+} from '#lib/server/kelola/foto.ts';
+import { Id } from '#lib/server/kelola/id.ts';
 import { ambilDb, ambilGudang } from '#lib/server/koneksi.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const TIDAK_ADA = 'Akun tidak ditemukan.';
-
-const Id = v.pipe(v.string(), v.uuid());
 
 function idSah(id: string): string {
 	if (!v.is(Id, id)) error(404, TIDAK_ADA);
@@ -88,6 +94,23 @@ export const actions: Actions = {
 			});
 		}
 		redirect(303, '/admin');
+	},
+	urutkanFoto: async ({ request, locals, params }) => {
+		wajibAdmin(locals);
+		const ids = v.safeParse(
+			v.pipe(v.array(Id), v.maxLength(MAKS_FOTO)),
+			(await request.formData()).getAll('foto')
+		);
+		if (!ids.success) error(400, 'Urutan foto tidak sah.');
+		await urutkanFoto(ambilDb(), idSah(params.id), ids.output);
+		return { bagian: 'foto' as const, sukses: true, pesan: 'Urutan foto disimpan.' };
+	},
+	sampul: async ({ request, locals, params }) => {
+		wajibAdmin(locals);
+		const fotoId = v.safeParse(Id, (await request.formData()).get('foto'));
+		if (!fotoId.success) error(400, 'Foto tidak dikenal.');
+		await jadikanSampul(ambilDb(), idSah(params.id), fotoId.output);
+		return { bagian: 'foto' as const, sukses: true, pesan: 'Foto sampul diganti.' };
 	},
 	hapusFoto: async ({ request, locals, params }) => {
 		wajibAdmin(locals);

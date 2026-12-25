@@ -106,7 +106,7 @@ Aturan:
 | `akun:v1:<KODE>` | Detail satu akun |
 | `toko:v1` | Nomor WhatsApp, jam balas, cara beli, garansi, privasi |
 | `foto:<kunci_publik>:480`, `:960`, `:1920` | WebP yang sudah diblur |
-| `og:<kunci_publik>` | JPEG 1200 × 630 untuk pratinjau tautan, hanya foto sampul |
+| `og:<kunci_publik>` | JPEG 1200 × 630 untuk pratinjau tautan; dibuat untuk setiap foto supaya sampul bisa diganti kapan saja |
 
 `kunci_publik` acak 128 bit dan selalu baru setiap kali blur diubah.
 
@@ -128,10 +128,11 @@ Aturan:
 | `/admin/login` | masuk |
 | `/admin` | daftar akun; ubah status, unggulan, arsip, pulihkan; tombol keluar |
 | `/admin/akun/baru`, `/admin/akun/[id]` | simpan, terbitkan, tarik, hapus |
-| `/admin/akun/[id]/foto` | urutkan, pilih sampul, tandai diperiksa, hapus |
-| `POST /admin/api/foto/asli` | terima foto asli ≤ 2 MB, simpan privat |
-| `GET /admin/api/foto/asli/[id]` | tampilkan foto asli hanya untuk admin, tanpa cache |
-| `POST /admin/api/foto/[id]/publik` | terima versi yang sudah diblur |
+| `/admin/akun/[id]` bagian Foto | unggah, urutkan, pilih sampul, hapus |
+| `/admin/akun/[id]/foto/[fotoId]` | tutup area dan tandai sudah diperiksa |
+| `PUT /admin/api/akun/[id]/foto/[fotoId]` | terima foto asli ≤ 2 MB, simpan privat |
+| `GET /admin/api/akun/[id]/foto/[fotoId]` | tampilkan foto asli hanya untuk admin; sesi diperiksa setiap kali |
+| `POST /admin/api/akun/[id]/foto/[fotoId]/publik` | terima versi yang sudah ditutup, hapus versi lama |
 | `/admin/game`, `/admin/pengaturan` | kelola game; ubah pengaturan |
 | `/admin/kapasitas` | pemakaian foto; tombol "Terbitkan ulang snapshot" |
 
@@ -139,8 +140,8 @@ Aturan:
 ### Foto
 1. Admin memilih foto (≤ 10 MB). Browser membuka, mengecilkan sampai ≤ 2 MB dan sisi terpanjang 2560 piksel, lalu mengubahnya ke WebP di Web Worker. Proses ini juga membuang metadata, termasuk lokasi.
 2. Foto asli dikirim ke bucket privat lewat `PUT /admin/api/akun/<id>/foto/<fotoId>`. `fotoId` dibuat browser, jadi unggahan yang diulang tidak menghasilkan foto kembar. Saat ini belum ada versi publik.
-3. Admin menandai area. Browser menimpa area itu secara permanen, lalu membuat ukuran 480, 960, dan 1920 (total ≤ 400 KB).
-4. Setelah admin menekan "Sudah diperiksa", versi publik dikirim dan disimpan di KV.
+3. Admin menandai area. Browser menimpa area itu secara permanen, lalu membuat ukuran 480, 960, dan 1920 piksel di sisi terpanjang (total ≤ 400 KB) dan gambar pratinjau tautan (≤ 100 KB).
+4. Setelah admin menekan "Sudah diperiksa", versi publik dikirim dan disimpan di KV. Setiap penyimpanan memakai 4 dari 1.000 tulisan KV per hari.
 5. Akun baru bisa terbit bila punya minimal satu foto dan semuanya sudah diperiksa; diperiksa ulang di server.
 
 Server memeriksa tanda awal file, dimensi, dan ukuran, serta menolak WebP yang masih memuat

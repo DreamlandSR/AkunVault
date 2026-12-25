@@ -5,7 +5,8 @@ import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { MAKS_BYTE_ASLI, MAKS_FOTO } from '../../foto/batas.ts';
-import { buatWebp } from '../../foto/webp-uji.ts';
+import type { AreaBlur } from '../../foto/tutup.ts';
+import { buatJpeg, buatWebp } from '../../foto/webp-uji.ts';
 import * as skema from '../db/skema.ts';
 import { tambahAkun } from './akun.ts';
 import {
@@ -15,7 +16,10 @@ import {
 	hapusFoto,
 	kunciFotoAsli,
 	kunciFotoPublik,
-	unggahFoto
+	jadikanSampul,
+	simpanPublik,
+	unggahFoto,
+	urutkanFoto
 } from './foto.ts';
 import { tambahGame } from './game.ts';
 
@@ -62,7 +66,10 @@ beforeEach(async () => {
 			hapus: (k) => jalan(() => asli.delete(k)),
 			baca: (k) => Promise.resolve(asli.has(k) ? new Blob([isi]).stream() : null)
 		},
-		kv: { delete: (k) => jalan(() => publik.delete(k)) }
+		kv: {
+			put: (k) => jalan(() => publik.add(k)),
+			delete: (k) => jalan(() => publik.delete(k))
+		}
 	};
 });
 
@@ -86,7 +93,14 @@ describe('unggahFoto', () => {
 		const id = [await unggah(), await unggah(), await unggah()];
 		const daftar = await daftarFoto(db, akunId);
 		expect(daftar.map((f) => f.id)).toEqual(id);
-		expect(daftar[0]).toEqual({ id: id[0], lebar: 1920, tinggi: 1080, diperiksaPada: null });
+		expect(daftar[0]).toEqual({
+			id: id[0],
+			lebar: 1920,
+			tinggi: 1080,
+			diperiksaPada: null,
+			sampul: false,
+			kunciPublik: null
+		});
 		expect(asli.size).toBe(3);
 	});
 
@@ -186,5 +200,122 @@ describe('menghapus', () => {
 		expect([...asli.keys()]).toEqual([`asli/${lainId}/${lain}.webp`]);
 		expect(publik.size).toBe(0);
 		expect(await db.$count(skema.akun, eq(skema.akun.id, akunId))).toBe(0);
+	});
+});
+
+describe('simpanPublik', () => {
+	const area: AreaBlur[] = [{ x: 0.1, y: 0.2, lebar: 0.3, tinggi: 0.1, jenis: 'solid' }];
+	const versi = () => ({
+		480: buatWebp(480, 270),
+		960: buatWebp(960, 540),
+		1920: buatWebp(1920, 1080),
+		og: buatJpeg(1200, 630)
+	});
+	const simpan = (id: string, ubah: Partial<Parameters<typeof simpanPublik>[3]> = {}) =>
+		simpanPublik(gudang, akunId, id, { area, teksAlt: ' Daftar skin ', versi: versi(), ...ubah });
+	const baris = async (id: string) =>
+		(await db.select().from(skema.foto).where(eq(skema.foto.id, id)))[0];
+
+	it('menyimpan semua versi dan menandai foto sudah diperiksa', async () => {
+		const id = await unggah();
+		expect(await simpan(id)).toEqual({ sukses: true });
+		const f = await baris(id);
+		expect(f.kunciPublik).toMatch(/^[0-9a-f]{32}$/);
+		expect(f).toMatchObject({ areaBlur: area, teksAlt: 'Daftar skin' });
+		expect(f.diperiksaPada).toBeInstanceOf(Date);
+		expect([...publik].sort()).toEqual(kunciFotoPublik(f.kunciPublik!).sort());
+	});
+
+	it('mengubah blur menghapus versi lama dan memakai kunci baru', async () => {
+		const id = await unggah();
+		await simpan(id);
+		const lama = (await baris(id)).kunciPublik!;
+		await simpan(id, { area: [] });
+		const baru = (await baris(id)).kunciPublik!;
+		expect(baru).not.toBe(lama);
+		expect([...publik].sort()).toEqual(kunciFotoPublik(baru).sort());
+	});
+
+	it('tetap mencatat versi lama bila penghapusannya gagal, supaya bisa diulang', async () => {
+		const id = await unggah();
+		await simpan(id);
+		const lama = (await baris(id)).kunciPublik!;
+		const hapus = gudang.kv.delete.bind(gudang.kv);
+		gudang.kv.delete = () => Promise.reject(new Error('KV mati'));
+		await expect(simpan(id, { area: [] })).rejects.toThrow('KV mati');
+		expect((await baris(id)).kunciPublik).toBe(lama);
+		gudang.kv.delete = hapus;
+		await simpan(id, { area: [] });
+		expect(kunciFotoPublik(lama).some((k) => publik.has(k))).toBe(false);
+	});
+
+	it('tidak menimpa hasil dari tab lain', async () => {
+		const id = await unggah();
+		const tulis = gudang.kv.put.bind(gudang.kv);
+		let sekali = true;
+		gudang.kv.put = async (k, b) => {
+			await tulis(k, b);
+			if (!sekali) return;
+			sekali = false;
+			await simpan(id, { teksAlt: 'tab lain' });
+		};
+		expect(await simpan(id)).toMatchObject({ kode: 409 });
+		const f = await baris(id);
+		expect(f.teksAlt).toBe('tab lain');
+		expect([...publik].sort()).toEqual(kunciFotoPublik(f.kunciPublik!).sort());
+	});
+
+	it('menolak kiriman yang tidak sah tanpa menyimpan apa pun', async () => {
+		const id = await unggah();
+		const buruk: Partial<Parameters<typeof simpanPublik>[3]>[] = [
+			{ area: 'x' },
+			{ area: [{ ...area[0], x: 0.9 }] },
+			{ area: [{ ...area[0], x: -0.1 }] },
+			{ area: Array(51).fill(area[0]) },
+			{ teksAlt: 'hubungi saya@contoh.com' },
+			{ versi: { ...versi(), 480: buatWebp(481, 270) } },
+			{ versi: { ...versi(), 960: buatWebp(960, 540, [['EXIF', [1, 2]]]) } },
+			{ versi: { ...versi(), og: buatJpeg(1200, 630, 0xe1) } },
+			{ versi: { ...versi(), og: buatJpeg(600, 315) } },
+			{ versi: { ...versi(), og: buatWebp(1200, 630) } }
+		];
+		for (const b of buruk) expect(await simpan(id, b)).toMatchObject({ kode: 400 });
+		expect(
+			await simpan(id, { versi: { ...versi(), 480: new Uint8Array(41 * 1024) } })
+		).toMatchObject({ kode: 413 });
+		expect(
+			await simpanPublik(gudang, lainId, id, { area, teksAlt: '', versi: versi() })
+		).toMatchObject({ kode: 404 });
+		expect(publik.size).toBe(0);
+		expect((await baris(id)).diperiksaPada).toBeNull();
+	});
+});
+
+describe('urutan dan sampul', () => {
+	const urutan = async () => (await daftarFoto(db, akunId)).map((f) => f.id);
+
+	it('menyimpan urutan baru; foto yang tidak disebut tetap di belakang', async () => {
+		const [a, b, c] = [await unggah(), await unggah(), await unggah()];
+		await urutkanFoto(db, akunId, [c, a, b]);
+		expect(await urutan()).toEqual([c, a, b]);
+		const d = await unggah();
+		await urutkanFoto(db, akunId, [b, c, a]);
+		expect(await urutan()).toEqual([b, c, a, d]);
+	});
+
+	it('tidak menyentuh akun lain', async () => {
+		const x = await unggah(lainId);
+		await unggah();
+		await urutkanFoto(db, akunId, [x]);
+		await jadikanSampul(db, akunId, x);
+		const [f] = await daftarFoto(db, lainId);
+		expect(f.sampul).toBe(false);
+	});
+
+	it('hanya punya satu sampul', async () => {
+		const [a, b] = [await unggah(), await unggah()];
+		await jadikanSampul(db, akunId, a);
+		await jadikanSampul(db, akunId, b);
+		expect((await daftarFoto(db, akunId)).filter((f) => f.sampul).map((f) => f.id)).toEqual([b]);
 	});
 });
