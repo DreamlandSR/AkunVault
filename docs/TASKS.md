@@ -8,16 +8,16 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
   - [x] Lint, type-check, test, dan build berjalan lokal
   - [x] `.env.example`, README, dan pipeline CI (lint, test, build, audit) tersedia
   - [x] Halaman katalog dengan 100 akun contoh diukur; keputusan bentuk snapshot dicatat di ARSITEKTUR.md
-- Catatan: Hasil ukur baru dari komputer lokal; ukur ulang di staging Cloudflare sebelum T-06. CI pertama di GitHub lolos (24 Desember 2026).
+- Catatan: Diukur ulang di staging Cloudflare (25 Desember 2026); snapshot diputuskan dipecah. CI pertama di GitHub lolos (24 Desember 2026).
 
 ## T-02: Skema database dan migrasi
-- Status: review
+- Status: done
 - User story: US-09, US-13
 - Kriteria penerimaan:
-  - [ ] Semua tabel di ARSITEKTUR bagian 4 dibuat lewat migrasi Neon dan D1
+  - [x] Semua tabel di ARSITEKTUR bagian 4 dibuat lewat migrasi Neon dan D1
   - [x] Aturan harga, status, kode unik, dan satu sampul dijaga oleh database
   - [x] Data awal dua game bisa dimasukkan ulang tanpa duplikat
-- Catatan: Migrasi Neon dan D1 sudah ditulis dan diuji lokal (PGlite dan SQLite), lalu migrasi Neon diterapkan ke database pengembangan (25 Desember 2026). Migrasi D1 belum diterapkan; dilakukan saat staging dibuat karena butuh login Cloudflare. Jenis login Neverness To Everness perlu diisi admin.
+- Catatan: Migrasi Neon dan D1 sudah ditulis dan diuji lokal (PGlite dan SQLite), lalu migrasi Neon diterapkan ke database pengembangan (25 Desember 2026). Migrasi D1 diterapkan ke staging (25 Desember 2026). Jenis login Neverness To Everness perlu diisi admin.
 
 ## T-03: Login admin
 - Status: done
@@ -26,7 +26,7 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
   - [x] Route `/admin` tanpa sesi selalu ditolak, dibuktikan test
   - [x] 5 kali gagal dibatasi 15 menit
   - [x] Keluar menghapus sesi; sesi berakhir setelah 12 jam
-- Catatan: Password dibuat pemilik dengan `npm run admin:buat`. Diuji di browser terhadap Neon dan D1 lokal; belum diuji di Cloudflare.
+- Catatan: Password dibuat pemilik dengan `npm run admin:buat`. Diuji di browser terhadap Neon dan D1 lokal; diuji juga di staging Cloudflare.
 
 ## T-04: Kelola game dan pengaturan
 - Status: done
@@ -38,7 +38,7 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Catatan: Rank, atribut, dan jenis login yang masih dipakai akun tidak bisa dihapus. Awalan kode terkunci setelah kode pertama dibuat.
 
 ## T-05: Kelola akun dan status
-- Status: review
+- Status: done
 - User story: US-09, US-10
 - Kriteria penerimaan:
   - [x] Tambah, ubah, arsip, pulihkan, hapus dengan konfirmasi
@@ -53,6 +53,7 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
   - [ ] Snapshot tersusun ulang setiap ada perubahan
   - [ ] Test membuktikan tidak ada draf, arsip, atau kunci foto asli di dalamnya
   - [ ] Kegagalan KV terlihat dan bisa dicoba lagi
+- Pecah menjadi ringkasan katalog dan detail per akun; lihat hasil ukur di ARSITEKTUR bagian 9.
 - Dari T-04 dan T-05: panggil penyusunan snapshot setelah setiap aksi di `/admin`, `/admin/akun`, `/admin/game`, dan `/admin/pengaturan`.
 
 ## T-07: Unggah foto
@@ -122,3 +123,4 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
   - [ ] UAT oleh pemilik di HP
   - [ ] Deploy produksi hanya setelah persetujuan
 - Catatan: Butuh domain, garansi, dan rekber.
+- Sebelum rilis: pisahkan Neon staging dari `dev`, dan cegah staging masuk mesin pencari.

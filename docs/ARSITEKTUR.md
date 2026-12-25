@@ -187,7 +187,7 @@ sebagai secret Worker. Kehilangan `RAHASIA_PASSWORD` berarti password admin haru
 | Sumber | Batas | Pemakaian rancangan |
 |---|---|---|
 | Permintaan Worker | 100.000/hari | Tampilan katalog pertama ± 25 permintaan, jadi ± 4.000 per hari |
-| CPU Worker | 10 ms/permintaan | Diukur di T-01 dengan 100 akun contoh |
+| CPU Worker | 10 ms/permintaan | Terlewati saat Worker dingin (16-42 ms), belum pernah ditolak; lihat hasil ukur |
 | KV baca | 100.000/hari | Setiap foto dan halaman = 1 baca |
 | KV tulis | 1.000/hari | 20 foto = ± 61 tulis, jadi ± 16 akun penuh per hari |
 | KV simpan | 1 GB | ± 0,8 GB pada 2.000 foto |
@@ -207,10 +207,23 @@ Angka mencakup beban server preview, jadi merupakan batas atas untuk komputer in
 | Katalog, 100 akun, snapshot ringkas | 72 KB | 7,0 ms |
 | Katalog, 200 akun × 20 foto | 606 KB | 8,5 ms |
 
-**Keputusan sementara:** tetap satu snapshot, karena batas 10 ms tidak terlewati dan memecahnya
-hanya menghemat sekitar 1 ms. **Belum final:** CPU Cloudflare bisa berbeda, jadi diukur ulang di
-staging sebelum T-06. Jika melewati 10 ms di sana, snapshot dipecah menjadi ringkasan katalog dan
-detail per akun.
+### Hasil ukur CPU di staging Cloudflare (25 Desember 2026)
+Diukur dari `cpuTimeMs` di log Cloudflare, lokasi Singapura, 10 foto per akun.
+
+| Halaman | n | p50 | p95 | Maks | Di atas 10 ms | Ditolak |
+|---|---|---|---|---|---|---|
+| Halaman login, tanpa snapshot | 25 | 2 ms | 10 ms | 11 ms | 1 | 0 |
+| Katalog, 100 akun, berurutan | 40 | 7 ms | 30 ms | 42 ms | 11 | 0 |
+| Katalog, 200 akun, berurutan | 10 | 6 ms | 24 ms | 24 ms | 1 | 0 |
+| Katalog, 200 akun, 8 bersamaan setelah deploy | 160 | 5 ms | 24 ms | 36 ms | 32 | 0 |
+
+Yang mahal adalah beberapa permintaan pertama setelah Worker dingin; setelah hangat 4-7 ms.
+Toko dengan sedikit pengunjung akan sering dingin. Cloudflare belum menolak satu pun, tetapi
+kelonggaran itu tidak dijamin.
+
+**Keputusan:** snapshot dipecah sejak T-06 menjadi ringkasan katalog dan detail per akun. Karena
+jumlah akun hampir tidak berpengaruh, pemecahan saja mungkin tidak cukup, jadi diukur lagi di
+T-10. Bila masih sering di atas 10 ms, HTML halaman utama disimpan jadi di KV.
 
 ## 10. Test, CI, dan lingkungan
 - **Unit:** pesan WhatsApp, format nomor, filter, kode akun, pemeriksaan file, isi snapshot.
@@ -220,11 +233,11 @@ detail per akun.
 | Lingkungan | Worker | Neon | KV dan D1 |
 |---|---|---|---|
 | Lokal | `npm run dev`, atau `npm run preview` untuk runtime Workers | cabang `dev` | simulasi lokal |
-| Staging | `akunvault-staging` | cabang `staging` | terpisah, data contoh sedikit |
+| Staging | `akunvault-staging` | sementara memakai cabang `dev`; dipisah sebelum rilis | terpisah, data contoh sedikit |
 | Produksi | `akunvault` | cabang utama | produksi |
 
 - **CI (GitHub Actions):** lint, type-check, unit, build, dan audit dependensi berjalan paralel; E2E setelah build.
-- **Deploy:** staging otomatis dari `main`; produksi manual setelah persetujuan pemilik.
+- **Deploy:** staging sementara manual lewat `npm run deploy:staging`, otomatis dari `main` menyusul; produksi manual setelah persetujuan pemilik.
 - **Rollback:** kembali ke versi Worker sebelumnya untuk kode; migrasi dibuat agar versi sebelumnya tetap berjalan.
 - **Cadangan:** riwayat Neon gratis hanya 6 jam. `skrip/cadangan` mengekspor data dan hanya mengunduh foto asli yang baru, karena trafik 5 GB/bulan. Dijalankan mingguan ke komputer pemilik.
 
