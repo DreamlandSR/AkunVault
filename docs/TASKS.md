@@ -20,7 +20,7 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Catatan: Migrasi Neon dan D1 sudah ditulis dan diuji lokal (PGlite dan SQLite), lalu migrasi Neon diterapkan ke database pengembangan (25 Desember 2026). Migrasi D1 belum diterapkan; dilakukan saat staging dibuat karena butuh login Cloudflare. Jenis login Neverness To Everness perlu diisi admin.
 
 ## T-03: Login admin
-- Status: review
+- Status: done
 - User story: US-08
 - Kriteria penerimaan:
   - [x] Route `/admin` tanpa sesi selalu ditolak, dibuktikan test
@@ -29,12 +29,13 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Catatan: Password dibuat pemilik dengan `npm run admin:buat`. Diuji di browser terhadap Neon dan D1 lokal; belum diuji di Cloudflare.
 
 ## T-04: Kelola game dan pengaturan
-- Status: todo
+- Status: review
 - User story: US-13, US-14
 - Kriteria penerimaan:
-  - [ ] Game, rank, atribut, dan jenis login bisa diubah
-  - [ ] Game yang punya akun tidak bisa dihapus
-  - [ ] Nomor 08… tersimpan sebagai 628…
+  - [x] Game, rank, atribut, dan jenis login bisa diubah
+  - [x] Game yang punya akun tidak bisa dihapus
+  - [x] Nomor 08… tersimpan sebagai 628…
+- Catatan: Rank, atribut, dan jenis login yang masih dipakai akun tidak bisa dihapus. Awalan kode terkunci setelah kode pertama dibuat.
 
 ## T-05: Kelola akun dan status
 - Status: todo
@@ -51,6 +52,7 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
   - [ ] Snapshot tersusun ulang setiap ada perubahan
   - [ ] Test membuktikan tidak ada draf, arsip, atau kunci foto asli di dalamnya
   - [ ] Kegagalan KV terlihat dan bisa dicoba lagi
+- Dari T-04: panggil penyusunan snapshot setelah setiap aksi di `/admin/game` dan `/admin/pengaturan`.
 
 ## T-07: Unggah foto
 - Status: todo
