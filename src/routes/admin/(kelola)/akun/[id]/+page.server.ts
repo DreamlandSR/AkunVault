@@ -4,30 +4,34 @@ import { wajibAdmin } from '#lib/server/auth/penjaga.ts';
 import {
 	bacaAkun,
 	definisiGame,
-	hapusAkun,
 	periksaIsian,
 	tarik,
 	terbitkan,
 	ubahAkun,
 	ubahArsip
 } from '#lib/server/kelola/akun.ts';
+import { catatGalat } from '#lib/server/galat.ts';
 import { bacaFormulirAkun } from '#lib/server/kelola/isian-akun.ts';
-import { ambilDb } from '#lib/server/koneksi.ts';
+import { daftarFoto, hapusAkunLengkap, hapusFoto } from '#lib/server/kelola/foto.ts';
+import { ambilDb, ambilGudang } from '#lib/server/koneksi.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const TIDAK_ADA = 'Akun tidak ditemukan.';
 
+const Id = v.pipe(v.string(), v.uuid());
+
 function idSah(id: string): string {
-	if (!v.is(v.pipe(v.string(), v.uuid()), id)) error(404, TIDAK_ADA);
+	if (!v.is(Id, id)) error(404, TIDAK_ADA);
 	return id;
 }
 
 export const load: PageServerLoad = async ({ locals, params }) => {
 	wajibAdmin(locals);
 	const db = ambilDb();
-	const akun = await bacaAkun(db, idSah(params.id));
+	const id = idSah(params.id);
+	const [akun, foto] = await Promise.all([bacaAkun(db, id), daftarFoto(db, id)]);
 	if (!akun) error(404, TIDAK_ADA);
-	return { akun, game: await definisiGame(db, akun.gameId) };
+	return { akun, foto, game: await definisiGame(db, akun.gameId) };
 };
 
 const lapor = (hasil: { kode: string } | { galat: string }, pesan: string) =>
@@ -72,7 +76,40 @@ export const actions: Actions = {
 	},
 	hapus: async ({ locals, params }) => {
 		wajibAdmin(locals);
-		await hapusAkun(ambilDb(), idSah(params.id));
+		const id = idSah(params.id);
+		try {
+			await hapusAkunLengkap(ambilGudang(), id);
+		} catch (e) {
+			catatGalat(e);
+			return fail(503, {
+				bagian: 'hapus' as const,
+				sukses: false,
+				pesan: 'Akun belum terhapus karena penyimpanan foto terganggu. Coba lagi sebentar lagi.'
+			});
+		}
 		redirect(303, '/admin');
+	},
+	hapusFoto: async ({ request, locals, params }) => {
+		wajibAdmin(locals);
+		const id = idSah(params.id);
+		const fotoId = v.safeParse(Id, (await request.formData()).get('foto'));
+		if (!fotoId.success) error(400, 'Foto tidak dikenal.');
+		try {
+			const ditarik = await hapusFoto(ambilGudang(), id, fotoId.output);
+			return {
+				bagian: 'foto' as const,
+				sukses: true,
+				pesan: ditarik
+					? 'Foto dihapus. Akun kembali menjadi draf karena tidak punya foto yang sudah diperiksa.'
+					: 'Foto dihapus.'
+			};
+		} catch (e) {
+			catatGalat(e);
+			return fail(503, {
+				bagian: 'foto' as const,
+				sukses: false,
+				pesan: 'Foto belum terhapus. Tunggu sebentar, lalu coba lagi.'
+			});
+		}
 	}
 };

@@ -35,6 +35,9 @@ export default defineConfig({
 			}
 		})
 	],
+	worker: { format: 'es' },
+	// Pustaka ini mencari berkas WASM di sebelahnya; penggabungan otomatis saat dev merusaknya.
+	optimizeDeps: { exclude: ['@jsquash/webp'] },
 	test: {
 		expect: { requireAssertions: true },
 		projects: [

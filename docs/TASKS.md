@@ -47,7 +47,7 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Catatan: Terbit butuh minimal satu foto dan semuanya sudah diperiksa, jadi tombolnya baru muncul setelah T-07 dan T-08.
 
 ## T-06: Snapshot publik
-- Status: review
+- Status: done
 - User story: US-10
 - Kriteria penerimaan:
   - [x] Snapshot tersusun ulang setiap ada perubahan
@@ -56,13 +56,13 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Catatan: Dipecah menjadi `ringkasan:v1`, `akun:v1:<KODE>`, dan `toko:v1`. Diuji di KV staging. Akun terbit yang semua fotonya belum diperiksa tidak ikut tampil.
 
 ## T-07: Unggah foto
-- Status: todo
+- Status: doing
 - User story: US-11
 - Kriteria penerimaan:
-  - [ ] 20 foto sekaligus dengan kemajuan dan ulang per foto
-  - [ ] Jenis, ukuran, dimensi, dan metadata diperiksa di server
-  - [ ] Foto asli tidak bisa dibuka tanpa sesi
-- Catatan: Uji di HP sungguhan. `hapusAkun` baru menghapus baris foto; berkas asli dan versi publiknya harus ikut dihapus di sini.
+  - [x] 20 foto sekaligus dengan kemajuan dan ulang per foto
+  - [x] Jenis, ukuran, dimensi, dan metadata diperiksa di server
+  - [x] Foto asli tidak bisa dibuka tanpa sesi
+- Catatan: Diuji di browser dengan penyimpanan tiruan. Tersisa: uji dengan Neon Object Storage sungguhan, uji di HP, dan rahasia `S3_*` di staging. Menghapus foto atau akun ikut menghapus berkas asli dan versi publiknya.
 
 ## T-08: Blur, pemeriksaan, urutan, dan sampul
 - Status: todo
