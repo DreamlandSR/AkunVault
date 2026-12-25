@@ -10,11 +10,14 @@
 
 <p><a class="kembali" href={resolve('/admin/(kelola)')}>Semua akun</a></p>
 <h1 class="judul-admin">Tambah akun</h1>
-<p class="redup">Kode dibuat otomatis. Akun disimpan sebagai draf sampai Anda menerbitkannya.</p>
+<p class="redup">
+	Isi datanya dan simpan sebagai draf dulu. Foto ditambahkan di halaman berikutnya, lalu akun bisa
+	diterbitkan.
+</p>
 
 {#if data.game.length}
 	<div class="isi">
-		<FormulirAkun game={data.game} galat={form?.galat} aksi="" tombol="Simpan sebagai draf" />
+		<FormulirAkun game={data.game} galat={form?.galat} aksi="" tombol="Simpan, lalu tambah foto" />
 	</div>
 {:else}
 	<p class="isi">
