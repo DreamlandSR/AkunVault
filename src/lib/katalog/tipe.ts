@@ -5,11 +5,15 @@ export type FotoPublik = { kunci: string; alt: string; lebar: number; tinggi: nu
 
 export type GamePublik = { slug: string; nama: string; rank: string[] };
 
-/** Data akun yang aman dibaca siapa pun. Jangan tambahkan kunci foto asli di sini. */
-export type AkunPublik = {
+/**
+ * Data untuk pembeli, disimpan di KV. Siapa pun bisa membacanya: jangan pernah menambahkan
+ * kunci foto asli, id database, atau keterangan draf dan arsip di tipe-tipe ini.
+ */
+export type AkunRingkas = {
 	kode: string;
 	slug: string;
 	nama: string;
+	/** Slug game. */
 	game: string;
 	rank: string | null;
 	harga: number;
@@ -17,11 +21,30 @@ export type AkunPublik = {
 	unggulan: boolean;
 	keunggulan: string[];
 	itemLangka: string[];
-	jenisLogin: string[];
-	atribut: { label: string; nilai: string }[];
-	foto: FotoPublik[];
+	sampul: FotoPublik;
 	dibuatPada: string;
 	diperbaruiPada: string;
 };
 
-export type Snapshot = { versi: 1; game: GamePublik[]; akun: AkunPublik[] };
+/** Isi beranda dan katalog. */
+export type Ringkasan = { versi: 1; game: GamePublik[]; akun: AkunRingkas[] };
+
+/** Isi halaman detail satu akun. */
+export type AkunDetail = Omit<AkunRingkas, 'sampul'> & {
+	namaGame: string;
+	catatan: string;
+	jenisLogin: string[];
+	atribut: { label: string; nilai: string }[];
+	/** Foto pertama adalah sampulnya. */
+	foto: FotoPublik[];
+};
+
+export type TokoPublik = {
+	nomorWa: string | null;
+	jamBuka: string;
+	jamTutup: string;
+	caraLangsung: string;
+	caraRekber: string;
+	garansi: string;
+	privasi: string;
+};

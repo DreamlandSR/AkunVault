@@ -32,6 +32,14 @@
 			<button class="tombol tombol--kedua" title="Masuk sebagai {data.namaPengguna}">Keluar</button>
 		</form>
 	</header>
+	{#if data.tertinggal}
+		<form class="tertinggal" method="POST" action="/admin?/sebarkan" role="alert">
+			<p>
+				<strong>Perubahan terakhir belum sampai ke pembeli.</strong> Data Anda sudah tersimpan.
+			</p>
+			<button class="tombol tombol--kecil">Kirim ulang</button>
+		</form>
+	{/if}
 	<main>{@render children()}</main>
 </div>
 
@@ -54,6 +62,18 @@
 		order: 3;
 		margin: 0;
 		padding: 0;
+	}
+	.tertinggal {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--s-3);
+		margin-bottom: var(--s-5);
+		padding: var(--s-3) var(--s-4);
+		border: 2px solid var(--warna-dipesan);
+		border-radius: var(--radius);
+		background: var(--warna-permukaan);
 	}
 	@media (min-width: 700px) {
 		header {

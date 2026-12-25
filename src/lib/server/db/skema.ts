@@ -214,6 +214,20 @@ export const foto = pgTable(
 	]
 );
 
+// ---------- Penanda perubahan (satu baris) ----------
+/**
+ * Dinaikkan otomatis oleh trigger setiap kali data yang dilihat pembeli berubah, di transaksi yang
+ * sama. Dibandingkan dengan catatan di D1 untuk tahu apakah snapshot masih tertinggal.
+ */
+export const versiData = pgTable(
+	'versi_data',
+	{
+		id: integer('id').primaryKey().default(1),
+		versi: integer('versi').notNull().default(1)
+	},
+	(t) => [check('versi_data_satu_baris', sql`${t.id} = 1`)]
+);
+
 // ---------- Pengaturan toko (selalu satu baris) ----------
 export const pengaturan = pgTable(
 	'pengaturan',

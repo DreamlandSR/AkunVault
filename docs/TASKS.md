@@ -47,14 +47,13 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Catatan: Terbit butuh minimal satu foto dan semuanya sudah diperiksa, jadi tombolnya baru muncul setelah T-07 dan T-08.
 
 ## T-06: Snapshot publik
-- Status: todo
+- Status: review
 - User story: US-10
 - Kriteria penerimaan:
-  - [ ] Snapshot tersusun ulang setiap ada perubahan
-  - [ ] Test membuktikan tidak ada draf, arsip, atau kunci foto asli di dalamnya
-  - [ ] Kegagalan KV terlihat dan bisa dicoba lagi
-- Pecah menjadi ringkasan katalog dan detail per akun; lihat hasil ukur di ARSITEKTUR bagian 9.
-- Dari T-04 dan T-05: panggil penyusunan snapshot setelah setiap aksi di `/admin`, `/admin/akun`, `/admin/game`, dan `/admin/pengaturan`.
+  - [x] Snapshot tersusun ulang setiap ada perubahan
+  - [x] Test membuktikan tidak ada draf, arsip, atau kunci foto asli di dalamnya
+  - [x] Kegagalan KV terlihat dan bisa dicoba lagi
+- Catatan: Dipecah menjadi `ringkasan:v1`, `akun:v1:<KODE>`, dan `toko:v1`. Diuji di KV staging. Akun terbit yang semua fotonya belum diperiksa tidak ikut tampil.
 
 ## T-07: Unggah foto
 - Status: todo

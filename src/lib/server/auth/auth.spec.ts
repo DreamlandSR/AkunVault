@@ -1,10 +1,10 @@
-import { globSync, readFileSync } from 'node:fs';
-import { DatabaseSync } from 'node:sqlite';
+import { globSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { buatD1Uji } from '../db/d1-uji.ts';
 import * as skema from '../db/skema.ts';
 import { cocokkanPassword, simpanAdmin } from './password.ts';
 import {
@@ -87,25 +87,6 @@ describe('sesi', { timeout: 30_000 }, () => {
 	});
 });
 
-/** Tiruan D1 di atas SQLite sungguhan. */
-function d1Uji(): D1Kecil {
-	const sqlite = new DatabaseSync(':memory:');
-	sqlite.exec(readFileSync('./migrasi/d1/0001_awal.sql', 'utf8'));
-	const siap = (sql: string, nilai: (string | number)[] = []) => {
-		// D1 mengikat parameter bernomor secara berurutan.
-		const isi = Object.fromEntries(nilai.map((n, i) => [`?${i + 1}`, n]));
-		return {
-			bind: (...n: (string | number)[]) => siap(sql, n),
-			first: () => Promise.resolve(sqlite.prepare(sql).get(isi) ?? null),
-			run: () => Promise.resolve(sqlite.prepare(sql).run(isi))
-		};
-	};
-	return {
-		prepare: (sql: string) => siap(sql),
-		batch: (daftar: { run: () => Promise<unknown> }[]) => Promise.all(daftar.map((p) => p.run()))
-	} as unknown as D1Kecil;
-}
-
 describe('pembatas login', () => {
 	const kini = 1_800_000_000;
 	const coba = async (d1: D1Kecil, siapa: string, kali: number, waktu = kini) => {
@@ -115,7 +96,7 @@ describe('pembatas login', () => {
 	};
 
 	it('menahan percobaan keenam selama 15 menit sejak percobaan kelima', async () => {
-		const d1 = d1Uji();
+		const d1 = buatD1Uji();
 		expect(await coba(d1, 'a', BATAS_PER_IP - 1)).toBe(0);
 		expect(await catatPercobaan(d1, 'a', kini + 600)).toBe(0);
 		expect(await catatPercobaan(d1, 'a', kini + 601)).toBe(JEDA_DETIK - 1);
@@ -125,20 +106,20 @@ describe('pembatas login', () => {
 	});
 
 	it('menghapus hitungan setelah berhasil masuk', async () => {
-		const d1 = d1Uji();
+		const d1 = buatD1Uji();
 		await coba(d1, 'a', BATAS_PER_IP);
 		await hapusPercobaan(d1, 'a', kini);
 		expect(await coba(d1, 'a', BATAS_PER_IP)).toBe(0);
 	});
 
 	it('membatasi serangan dari banyak IP', async () => {
-		const d1 = d1Uji();
+		const d1 = buatD1Uji();
 		for (let i = 0; i < BATAS_TOTAL; i++) expect(await catatPercobaan(d1, `ip${i}`, kini)).toBe(0);
 		expect(await catatPercobaan(d1, 'ip-lain', kini)).toBe(JEDA_DETIK);
 	});
 
 	it('satu IP yang diblokir tidak bisa mengunci semua orang', async () => {
-		const d1 = d1Uji();
+		const d1 = buatD1Uji();
 		await coba(d1, 'penyerang', BATAS_TOTAL * 3);
 		expect(await catatPercobaan(d1, 'pemilik', kini)).toBe(0);
 	});

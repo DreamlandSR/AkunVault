@@ -81,6 +81,7 @@ Kode di `lib/server` tidak bisa diimpor ke browser; SvelteKit menggagalkan build
 | `akun_jenis_login` | akun_id, jenis_login_id; PK gabungan |
 | `foto` | id, akun_id → akun, kunci_asli, kunci_publik (kosong bila belum diproses), urutan, sampul, area_blur, teks_alt, diperiksa_pada, lebar, tinggi, ukuran_byte |
 | `pengaturan` | satu baris: nomor_wa, jam_buka, jam_tutup, cara_langsung, cara_rekber, garansi, privasi |
+| `versi_data` | satu baris: naik otomatis lewat trigger setiap kali data yang dilihat pembeli berubah |
 
 Aturan:
 - `harga` bilangan bulat rupiah, lebih dari 0. `status`: `tersedia`, `dipesan`, `terjual`.
@@ -95,11 +96,15 @@ Aturan:
 |---|---|
 | `hitungan_harian` | tanggal, kode_akun, kunjungan, klik_wa; PK (tanggal, kode_akun) |
 | `percobaan_login` | pengenal (HMAC alamat IP), jumlah, kedaluwarsa_pada |
+| `snapshot_kunci` | kunci KV dan SHA-256 isinya, supaya hanya yang berubah yang ditulis |
+| `snapshot_status` | satu baris: versi data terakhir yang sudah sampai ke KV |
 
 ### Cloudflare KV
 | Kunci | Isi |
 |---|---|
-| `snapshot:v1` | Akun terbit dan tidak diarsipkan, game aktif, pengaturan publik |
+| `ringkasan:v1` | Beranda dan katalog: akun terbit dari game aktif yang punya foto diperiksa, beserta daftar gamenya |
+| `akun:v1:<KODE>` | Detail satu akun |
+| `toko:v1` | Nomor WhatsApp, jam balas, cara beli, garansi, privasi |
 | `foto:<kunci_publik>:480`, `:960`, `:1920` | WebP yang sudah diblur |
 | `og:<kunci_publik>` | JPEG 1200 × 630 untuk pratinjau tautan, hanya foto sampul |
 
@@ -144,8 +149,9 @@ Penutup bawaan adalah **warna solid**. Mosaik tersedia sebagai pilihan, dengan p
 karena teks pendek seperti ID kadang masih bisa ditebak dari mosaik.
 
 ### Terbit dan ubah status
-Simpan ke Neon → susun ulang snapshot → tulis ke KV. Jika KV gagal, admin melihat peringatan
-dan tombol untuk mencoba lagi. KV menyebar ke lokasi lain secara bertahap, biasanya sekitar
+Simpan ke Neon → susun ulang snapshot → tulis ke KV. Penyusunan dijalankan `hooks.server.ts`
+setelah setiap permintaan tulis admin, bila `versi_data` di Neon lebih baru dari catatan di D1.
+Jika KV gagal, admin melihat peringatan di semua halaman dan tombol "Kirim ulang". KV menyebar ke lokasi lain secara bertahap, biasanya sekitar
 satu menit; target PRD "paling lama 1 menit" adalah perkiraan, bukan jaminan.
 
 ### WhatsApp

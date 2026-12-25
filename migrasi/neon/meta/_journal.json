@@ -15,6 +15,13 @@
       "when": 1798190744238,
       "tag": "0001_pgcrypto",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798211928991,
+      "tag": "0002_versi_data",
+      "breakpoints": true
     }
   ]
 }
