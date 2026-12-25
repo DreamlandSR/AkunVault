@@ -20,8 +20,9 @@
 				<div>
 					<a href={resolve('/admin/(kelola)/game/[id]', { id: g.id })}>{g.nama}</a>
 					<p class="bantuan">
-						{g.awalanKode} · {g.jumlahAkun} akun{#if !g.aktif}
-							· <strong>Nonaktif</strong>{/if}
+						{g.awalanKode} · {g.jumlahAkun} akun{#if !g.aktif}&nbsp;·&nbsp;<strong>
+								Nonaktif
+							</strong>{/if}
 					</p>
 				</div>
 				<form method="POST" action="?/geser" {@attach enhance()}>

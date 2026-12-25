@@ -132,7 +132,8 @@
 	line-height: 1.5;
 	resize: vertical;
 }
-.tema .isian--error :is(input, textarea) {
+.tema .isian--error :is(input, select, textarea),
+.tema .keunggulan [aria-invalid='true'] {
 	border: 2px solid var(--warna-error);
 }
 .tema .pesan-error {
@@ -174,6 +175,7 @@
 	font-weight: 600;
 }
 .tema .centang input {
+	flex: none;
 	width: 20px;
 	height: 20px;
 	margin: 0;
@@ -220,6 +222,30 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: var(--s-3);
+}
+.tema .kembali {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
+.tema .tautan {
+	min-height: 44px;
+	padding: 0 var(--s-1);
+	border: 0;
+	background: none;
+	color: var(--warna-aksen);
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+.tema .tautan--bahaya {
+	color: var(--warna-error);
+}
+.tema .tautan:disabled {
+	color: var(--warna-teks-2);
+	text-decoration: none;
+	cursor: not-allowed;
 }
 .tema .dialog {
 	width: min(440px, calc(100vw - 32px));

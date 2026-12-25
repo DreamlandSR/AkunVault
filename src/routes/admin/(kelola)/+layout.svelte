@@ -12,7 +12,9 @@
 	] as const;
 	const terbuka = (rute: string) => {
 		const kini = page.route.id ?? '';
-		return kini === rute || (rute !== menu[0].rute && kini.startsWith(`${rute}/`));
+		// Halaman tambah dan ubah akun ada di /admin/akun, sedangkan daftarnya di /admin.
+		const awal = rute === menu[0].rute ? `${rute}/akun/` : `${rute}/`;
+		return kini === rute || kini.startsWith(awal);
 	};
 </script>
 

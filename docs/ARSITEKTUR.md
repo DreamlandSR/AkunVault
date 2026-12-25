@@ -136,7 +136,7 @@ Aturan:
 2. Foto asli dikirim ke bucket privat. Saat ini belum ada versi publik.
 3. Admin menandai area. Browser menimpa area itu secara permanen, lalu membuat ukuran 480, 960, dan 1920 (total ≤ 400 KB).
 4. Setelah admin menekan "Sudah diperiksa", versi publik dikirim dan disimpan di KV.
-5. Akun baru bisa terbit bila semua fotonya sudah diperiksa; diperiksa ulang di server.
+5. Akun baru bisa terbit bila punya minimal satu foto dan semuanya sudah diperiksa; diperiksa ulang di server.
 
 Server memeriksa tanda awal file, dimensi, dan ukuran, serta menolak WebP yang masih memuat
 EXIF/XMP. Server tidak bisa mengetahui apakah ID di dalam gambar sudah tertutup; itu tugas admin.

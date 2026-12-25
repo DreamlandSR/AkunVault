@@ -139,11 +139,6 @@
 </dialog>
 
 <style>
-	.kembali {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
-	}
 	h1 {
 		overflow-wrap: anywhere;
 	}
