@@ -3,15 +3,20 @@
 	import { resolve } from '$app/paths';
 	import { LABEL_STATUS, tulisTanggal } from '#lib/katalog/label.ts';
 	import FormulirAkun from '#lib/komponen/FormulirAkun.svelte';
+	import UnggahFoto from '#lib/komponen/UnggahFoto.svelte';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
 	let dialog: HTMLDialogElement;
+	let dialogFoto: HTMLDialogElement;
+	let fotoDipilih = $state({ id: '', nomor: 0 });
 
 	const a = $derived(data.akun);
 	const arsip = $derived(a.diarsipkanPada !== null);
 	const siap = $derived(a.foto.jumlah > 0 && a.foto.diperiksa === a.foto.jumlah);
 	const isi = $derived(form?.bagian === 'isi' ? form : null);
+	const kabarFoto = $derived(form?.bagian === 'foto' ? form : null);
+	const kabarHapus = $derived(form?.bagian === 'hapus' ? form : null);
 	const keadaan = $derived(form?.bagian === 'keadaan' ? form : null);
 </script>
 
@@ -53,6 +58,45 @@
 	</div>
 </section>
 
+<section class="bagian foto" aria-labelledby="judul-foto">
+	<h2 id="judul-foto">Foto</h2>
+	{#key a.id}
+		<UnggahFoto akunId={a.id} jumlah={data.foto.length} />
+	{/key}
+	<div aria-live="polite">
+		{#if kabarFoto}
+			<p class={kabarFoto.sukses ? 'pesan-sukses' : 'pesan-error'}>{kabarFoto.pesan}</p>
+		{/if}
+	</div>
+	{#if data.foto.length}
+		<ol class="daftar-foto">
+			{#each data.foto as f, i (f.id)}
+				<li>
+					<img
+						src={resolve('/admin/api/akun/[id]/foto/[fotoId]', { id: a.id, fotoId: f.id })}
+						alt="Foto {i + 1}"
+						width={f.lebar}
+						height={f.tinggi}
+						loading="lazy"
+						decoding="async"
+					/>
+					<p class="bantuan">{f.diperiksaPada ? 'Sudah diperiksa' : 'Belum diperiksa'}</p>
+					<button
+						type="button"
+						class="tautan tautan--bahaya"
+						onclick={() => {
+							fotoDipilih = { id: f.id, nomor: i + 1 };
+							dialogFoto.showModal();
+						}}
+					>
+						Hapus<span class="sr"> foto {i + 1}</span>
+					</button>
+				</li>
+			{/each}
+		</ol>
+	{/if}
+</section>
+
 {#key a.id}
 	<FormulirAkun
 		game={data.game}
@@ -70,7 +114,27 @@
 	<button type="button" class="tombol tombol--bahaya" onclick={() => dialog.showModal()}>
 		Hapus akun
 	</button>
+	{#if kabarHapus}<p class="pesan-error" role="alert">{kabarHapus.pesan}</p>{/if}
 </section>
+
+<dialog class="dialog" bind:this={dialogFoto} aria-labelledby="judul-dialog-foto">
+	<h2 id="judul-dialog-foto">Hapus foto {fotoDipilih.nomor}?</h2>
+	<p>Foto dihapus permanen dan tidak bisa dikembalikan.</p>
+	<form
+		class="baris-tombol"
+		method="POST"
+		action="?/hapusFoto"
+		{@attach enhance(() => {
+			dialogFoto.close();
+		})}
+	>
+		<input type="hidden" name="foto" value={fotoDipilih.id} />
+		<button type="button" class="tombol tombol--kedua" onclick={() => dialogFoto.close()}>
+			Batal
+		</button>
+		<button class="tombol tombol--bahaya">Hapus foto</button>
+	</form>
+</dialog>
 
 <dialog class="dialog" bind:this={dialog} aria-labelledby="judul-dialog">
 	<h2 id="judul-dialog">Hapus {a.kode}?</h2>
@@ -92,6 +156,25 @@
 		display: grid;
 		gap: var(--s-3);
 		margin: var(--s-4) 0 var(--s-6);
+	}
+	.foto {
+		margin-bottom: var(--s-6);
+	}
+	.daftar-foto {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+		gap: var(--s-4);
+		margin-top: var(--s-4);
+		padding: 0;
+		list-style: none;
+	}
+	.daftar-foto img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		object-fit: contain;
+		background: var(--warna-permukaan);
+		border: 1px solid var(--warna-garis);
 	}
 	.bagian .tombol {
 		margin-top: var(--s-4);

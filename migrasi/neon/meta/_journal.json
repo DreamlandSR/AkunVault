@@ -22,6 +22,13 @@
       "when": 1798211928991,
       "tag": "0002_versi_data",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798213496241,
+      "tag": "0003_foto_belum_diperiksa",
+      "breakpoints": true
     }
   ]
 }

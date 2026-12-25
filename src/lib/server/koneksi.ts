@@ -1,15 +1,36 @@
 import { env } from 'cloudflare:workers';
-import { DATABASE_URL } from '$app/env/private';
+import {
+	DATABASE_URL,
+	S3_ACCESS_KEY_ID,
+	S3_BUCKET,
+	S3_ENDPOINT,
+	S3_REGION,
+	S3_SECRET_ACCESS_KEY
+} from '$app/env/private';
+import { buatBerkas } from './berkas.ts';
 import { buatDb } from './db/index.ts';
+import { catatGalat } from './galat.ts';
 import { adaYangTertinggal, sebarkan } from './katalog/sebar.ts';
+import type { Gudang } from './kelola/foto.ts';
 
 /** Dibuat per permintaan; driver HTTP tidak menyimpan koneksi. */
 export const ambilDb = () => buatDb(DATABASE_URL);
 
+/** Semua tempat penyimpanan yang disentuh saat mengelola foto. */
+export const ambilGudang = (): Gudang => ({
+	db: ambilDb(),
+	kv: env.KV,
+	berkas: buatBerkas({
+		endpoint: S3_ENDPOINT,
+		region: S3_REGION,
+		bucket: S3_BUCKET,
+		idKunci: S3_ACCESS_KEY_ID,
+		kunciRahasia: S3_SECRET_ACCESS_KEY
+	})
+});
+
 const catat = (e: unknown) => {
-	// Galat database memuat isi parameter kueri, jadi hanya sebabnya yang dicatat.
-	const sebab = e instanceof Error ? (e.cause ?? e) : e;
-	console.error('Snapshot gagal disebarkan:', sebab instanceof Error ? sebab.message : sebab);
+	catatGalat(e, 'Snapshot gagal disebarkan');
 };
 
 /**

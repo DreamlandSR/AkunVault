@@ -2,6 +2,7 @@ import { redirect } from '@sveltejs/kit';
 import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
 import { bagianAdmin } from '#lib/server/auth/penjaga.ts';
 import { bacaSesi, COOKIE_SESI } from '#lib/server/auth/sesi.ts';
+import { catatGalat } from '#lib/server/galat.ts';
 import { ambilDb, sebarkanAman } from '#lib/server/koneksi.ts';
 
 export const handle: Handle = async ({ event, resolve }) => {
@@ -29,20 +30,16 @@ export const handle: Handle = async ({ event, resolve }) => {
 	respons.headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()');
 	respons.headers.set('strict-transport-security', 'max-age=31536000; includeSubDomains');
 	if (bagian !== 'bukan') {
-		respons.headers.set('cache-control', 'no-store');
+		// Hanya endpoint foto yang menentukan aturannya sendiri.
+		if (!respons.headers.has('cache-control')) respons.headers.set('cache-control', 'no-store');
 		respons.headers.set('x-robots-tag', 'noindex');
 	}
 	return respons;
 };
 
-/** Galat database memuat isi parameter kueri, jadi yang dicatat hanya sebabnya. */
 export const handleError: HandleServerError = (galat) => {
 	if (galat.kind !== 'unknown') return;
 	const { error, event } = galat;
-	const sebab = error instanceof Error ? (error.cause ?? error) : error;
-	console.error(
-		`Galat di ${event.request.method} ${event.route.id}:`,
-		sebab instanceof Error ? (sebab.stack ?? sebab.message) : sebab
-	);
+	catatGalat(error, `Galat di ${event.request.method} ${event.route.id}`);
 	return { message: 'Server sedang terganggu. Tunggu sebentar, lalu coba lagi.' };
 };

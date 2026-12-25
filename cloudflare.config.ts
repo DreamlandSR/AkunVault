@@ -28,7 +28,12 @@ export default defineConfig((ctx) => {
 				D1: bindings.d1({ id: id.d1 }),
 				DATABASE_URL: bindings.secret(),
 				RAHASIA_PASSWORD: bindings.secret(),
-				RAHASIA_IP: bindings.secret()
+				RAHASIA_IP: bindings.secret(),
+				S3_ENDPOINT: bindings.secret(),
+				S3_REGION: bindings.secret(),
+				S3_BUCKET: bindings.secret(),
+				S3_ACCESS_KEY_ID: bindings.secret(),
+				S3_SECRET_ACCESS_KEY: bindings.secret()
 			}
 		}
 	};

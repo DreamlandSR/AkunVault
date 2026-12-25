@@ -137,8 +137,8 @@ Aturan:
 
 ## 6. Alur penting
 ### Foto
-1. Admin memilih foto (≤ 10 MB). Browser membuka, mengecilkan sampai ≤ 2 MB, dan mengubahnya ke WebP. Proses ini juga membuang metadata, termasuk lokasi.
-2. Foto asli dikirim ke bucket privat. Saat ini belum ada versi publik.
+1. Admin memilih foto (≤ 10 MB). Browser membuka, mengecilkan sampai ≤ 2 MB dan sisi terpanjang 2560 piksel, lalu mengubahnya ke WebP di Web Worker. Proses ini juga membuang metadata, termasuk lokasi.
+2. Foto asli dikirim ke bucket privat lewat `PUT /admin/api/akun/<id>/foto/<fotoId>`. `fotoId` dibuat browser, jadi unggahan yang diulang tidak menghasilkan foto kembar. Saat ini belum ada versi publik.
 3. Admin menandai area. Browser menimpa area itu secara permanen, lalu membuat ukuran 480, 960, dan 1920 (total ≤ 400 KB).
 4. Setelah admin menekan "Sudah diperiksa", versi publik dikirim dan disimpan di KV.
 5. Akun baru bisa terbit bila punya minimal satu foto dan semuanya sudah diperiksa; diperiksa ulang di server.
@@ -171,7 +171,7 @@ Akun yang diarsipkan hilang dari situs, tetapi alamat acak fotonya tetap aktif s
 - **Login:** 5 gagal per IP per 15 menit, ditambah batas total 30 per 15 menit. IP disimpan sebagai HMAC, dan IPv6 dihitung per blok /64. Batas total bisa ikut menahan admin saat ada serangan; sesi yang sudah aktif tidak terpengaruh.
 - **Otorisasi:** `hooks.server.ts` menolak `/admin/**` tanpa sesi, dan setiap aksi memeriksa ulang.
 - **CSRF:** pemeriksaan asal permintaan bawaan SvelteKit tetap aktif.
-- **Header:** CSP, HSTS, `nosniff`, `Referrer-Policy`, dan larangan dibingkai. Izin WASM di CSP hanya untuk halaman admin.
+- **Header:** CSP, HSTS, `nosniff`, `Referrer-Policy`, dan larangan dibingkai. WASM hanya berjalan di Web Worker, jadi CSP halaman tidak perlu mengizinkannya.
 - **XSS:** isi dari admin dirender sebagai teks, tanpa HTML mentah.
 - **Isian terlarang:** pola alamat email ditolak di semua kolom teks akun.
 - **Lupa password:** jalankan ulang `npm run admin:buat` di komputer pemilik; semua sesi lama ikut berakhir; tidak ada reset lewat web.
