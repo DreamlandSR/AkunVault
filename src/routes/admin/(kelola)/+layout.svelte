@@ -1,0 +1,66 @@
+<script lang="ts">
+	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
+	import type { LayoutProps } from './$types';
+
+	let { data, children }: LayoutProps = $props();
+
+	const menu = [
+		{ rute: '/admin/(kelola)', nama: 'Akun' },
+		{ rute: '/admin/(kelola)/game', nama: 'Game' },
+		{ rute: '/admin/(kelola)/pengaturan', nama: 'Pengaturan' }
+	] as const;
+	const terbuka = (rute: string) => {
+		const kini = page.route.id ?? '';
+		return kini === rute || (rute !== menu[0].rute && kini.startsWith(`${rute}/`));
+	};
+</script>
+
+<div class="bingkai">
+	<header>
+		<a class="logo" href={resolve('/admin/(kelola)')}>AkunVault</a>
+		<nav class="game" aria-label="Menu admin">
+			{#each menu as m (m.rute)}
+				<a href={resolve(m.rute)} aria-current={terbuka(m.rute) ? 'page' : undefined}>
+					{m.nama}
+				</a>
+			{/each}
+		</nav>
+		<form method="POST" action="/admin?/keluar">
+			<button class="tombol tombol--kedua" title="Masuk sebagai {data.namaPengguna}">Keluar</button>
+		</form>
+	</header>
+	<main>{@render children()}</main>
+</div>
+
+<style>
+	.bingkai {
+		max-width: 960px;
+		margin: 0 auto;
+		padding: var(--s-4) var(--s-4) var(--s-8);
+	}
+	header {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		gap: var(--s-2) var(--s-5);
+		margin-bottom: var(--s-6);
+		border-bottom: 1px solid var(--warna-garis);
+	}
+	header nav.game {
+		grid-column: 1 / -1;
+		order: 3;
+		margin: 0;
+		padding: 0;
+	}
+	@media (min-width: 700px) {
+		header {
+			grid-template-columns: auto 1fr auto;
+			padding-bottom: var(--s-3);
+		}
+		header nav.game {
+			grid-column: auto;
+			order: 0;
+		}
+	}
+</style>

@@ -16,6 +16,7 @@ Galeri akun game untuk dijual. Pembeli tanpa login; satu admin. UI dan dokumen b
 - Setiap perubahan data oleh admin harus menyusun ulang snapshot.
 - Kode server di `src/lib/server`. Validasi input dengan Valibot di server.
 - Setiap aksi dan endpoint admin memanggil `wajibAdmin(locals)`, selain penjaga di `hooks.server.ts`.
+- Beberapa kueri sekaligus: pakai `atomik()`; driver HTTP Neon tidak mendukung `db.transaction`.
 - Jangan memakai gaya inline; CSP memblokirnya.
 - Nama domain memakai bahasa Indonesia (akun, foto, status), mengikuti ARSITEKTUR.md.
 - Mobile-first, rapi mulai 360 px, WCAG 2.2 AA.

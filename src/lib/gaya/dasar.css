@@ -30,7 +30,7 @@
 	color: var(--warna-aksen);
 	text-underline-offset: 3px;
 }
-.tema :where(button, input, select) {
+.tema :where(button, input, select, textarea) {
 	font: inherit;
 	color: inherit;
 }
@@ -106,7 +106,16 @@
 .tema .isian > label {
 	font-weight: 600;
 }
-.tema :is(input[type='search'], input[type='text'], input[type='password'], select) {
+.tema
+	:is(
+		input[type='search'],
+		input[type='text'],
+		input[type='tel'],
+		input[type='time'],
+		input[type='password'],
+		select,
+		textarea
+	) {
 	width: 100%;
 	min-height: 48px;
 	padding: 0 14px;
@@ -118,7 +127,12 @@
 	color: var(--warna-teks-2);
 	opacity: 1;
 }
-.tema .isian--error input {
+.tema .isian textarea {
+	padding: var(--s-3) 14px;
+	line-height: 1.5;
+	resize: vertical;
+}
+.tema .isian--error :is(input, textarea) {
 	border: 2px solid var(--warna-error);
 }
 .tema .pesan-error {
@@ -146,6 +160,84 @@
 	height: 20px;
 	margin: 0;
 	accent-color: var(--warna-aksen);
+}
+
+.tema .bantuan {
+	color: var(--warna-teks-2);
+	font-size: var(--ukuran-1);
+}
+.tema .centang {
+	display: flex;
+	align-items: center;
+	gap: var(--s-2);
+	min-height: 44px;
+	font-weight: 600;
+}
+.tema .centang input {
+	width: 20px;
+	height: 20px;
+	margin: 0;
+	accent-color: var(--warna-aksen);
+}
+.tema .pesan-sukses {
+	color: var(--warna-aksen);
+	font-weight: 600;
+}
+
+/* ---------- Admin ---------- */
+.tema .judul-admin {
+	margin-bottom: var(--s-2);
+	font-size: var(--ukuran-5);
+}
+.tema .formulir {
+	display: grid;
+	gap: var(--s-4);
+	max-width: 640px;
+}
+.tema .bagian {
+	margin-top: var(--s-7);
+}
+.tema .bagian > h2 {
+	margin-bottom: var(--s-1);
+	font-size: var(--ukuran-4);
+}
+.tema .tombol--kecil {
+	min-height: 44px;
+	padding: 0 14px;
+}
+.tema .tombol--bahaya {
+	background: transparent;
+	border-color: var(--warna-error);
+	color: var(--warna-error);
+}
+.tema .tombol--bahaya:hover {
+	background: var(--warna-error);
+	border-color: var(--warna-error);
+	color: #fff;
+}
+.tema .baris-tombol {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--s-3);
+}
+.tema .dialog {
+	width: min(440px, calc(100vw - 32px));
+	padding: var(--s-5);
+	border: 1px solid var(--warna-tepi);
+	border-radius: var(--radius);
+	background: var(--warna-permukaan);
+	color: inherit;
+}
+.tema .dialog::backdrop {
+	background: rgb(20 32 27 / 0.55);
+}
+.tema .dialog h2 {
+	margin-bottom: var(--s-2);
+	font-size: var(--ukuran-3);
+}
+.tema .dialog .baris-tombol {
+	margin-top: var(--s-5);
 }
 
 /* ---------- Navigasi ---------- */
