@@ -13,7 +13,7 @@ Galeri akun game untuk dijual. Pembeli tanpa login; satu admin. UI dan dokumen b
 
 ## Struktur & konvensi
 - Halaman publik hanya membaca snapshot di KV, tidak pernah membaca Neon.
-- Setiap perubahan data oleh admin harus menyusun ulang snapshot.
+- Snapshot disusun ulang otomatis di `hooks.server.ts` setelah setiap permintaan tulis admin. Tabel baru yang isinya dilihat pembeli wajib diberi trigger `naikkan_versi_data`.
 - Kode server di `src/lib/server`. Validasi input dengan Valibot di server.
 - Setiap aksi dan endpoint admin memanggil `wajibAdmin(locals)`, selain penjaga di `hooks.server.ts`.
 - Beberapa kueri sekaligus: pakai `atomik()`; driver HTTP Neon tidak mendukung `db.transaction`.

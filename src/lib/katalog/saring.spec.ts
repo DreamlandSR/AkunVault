@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { buatSnapshotContoh } from './contoh.ts';
+import { buatRingkasanContoh } from './contoh.ts';
 import { bacaSaringan, PER_HALAMAN, saringAkun } from './saring.ts';
 
-const snapshot = buatSnapshotContoh(100, 2);
-const cari = (query: string) => saringAkun(snapshot, bacaSaringan(new URLSearchParams(query)));
+const ringkasan = buatRingkasanContoh(100);
+const cari = (query: string) => saringAkun(ringkasan, bacaSaringan(new URLSearchParams(query)));
 const semua = 'status=tersedia&status=dipesan&status=terjual';
 
 describe('saringAkun', () => {

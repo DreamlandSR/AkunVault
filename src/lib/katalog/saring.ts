@@ -1,4 +1,4 @@
-import { DAFTAR_STATUS, type AkunPublik, type Snapshot, type StatusAkun } from './tipe.ts';
+import { DAFTAR_STATUS, type AkunRingkas, type Ringkasan, type StatusAkun } from './tipe.ts';
 
 export const URUTAN = ['terbaru', 'termurah', 'termahal'] as const;
 export type Urutan = (typeof URUTAN)[number];
@@ -39,17 +39,17 @@ export function bacaSaringan(params: URLSearchParams): Saringan {
 	};
 }
 
-function cocokTeks(akun: AkunPublik, namaGame: string, kata: string[]): boolean {
+function cocokTeks(akun: AkunRingkas, namaGame: string, kata: string[]): boolean {
 	const teks = [akun.kode, akun.nama, namaGame, ...akun.itemLangka].join(' ').toLowerCase();
 	return kata.every((k) => teks.includes(k));
 }
 
-export function saringAkun(snapshot: Snapshot, s: Saringan) {
-	const namaGame = new Map(snapshot.game.map((g) => [g.slug, g.nama]));
+export function saringAkun(ringkasan: Ringkasan, s: Saringan) {
+	const namaGame = new Map(ringkasan.game.map((g) => [g.slug, g.nama]));
 	const status = s.status.length > 0 ? s.status : STATUS_BAWAAN;
 	const kata = s.q.toLowerCase().split(/\s+/).filter(Boolean);
 
-	const hasil = snapshot.akun.filter(
+	const hasil = ringkasan.akun.filter(
 		(a) =>
 			status.includes(a.status) &&
 			(s.game === null || a.game === s.game) &&

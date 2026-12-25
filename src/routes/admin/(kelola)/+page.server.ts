@@ -10,7 +10,7 @@ import {
 	ubahStatus,
 	ubahUnggulan
 } from '#lib/server/kelola/akun.ts';
-import { ambilDb } from '#lib/server/koneksi.ts';
+import { ambilDb, sebarkanAman } from '#lib/server/koneksi.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals, url }) => {
@@ -69,6 +69,15 @@ export const actions: Actions = {
 			({ id }) => ubahArsip(ambilDb(), id, false),
 			() => 'dipulihkan sebagai draf.'
 		),
+	sebarkan: async ({ locals }) => {
+		wajibAdmin(locals);
+		return (await sebarkanAman())
+			? { sukses: true, pesan: 'Perubahan sudah dikirim ke pembeli.' }
+			: fail(503, {
+					sukses: false,
+					pesan: 'Masih gagal dikirim. Tunggu sebentar, lalu coba lagi.'
+				});
+	},
 	keluar: async ({ cookies, locals }) => {
 		wajibAdmin(locals);
 		await hapusSesi(ambilDb(), cookies.get(COOKIE_SESI));

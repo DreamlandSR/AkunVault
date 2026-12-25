@@ -2,7 +2,7 @@ import { redirect } from '@sveltejs/kit';
 import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
 import { bagianAdmin } from '#lib/server/auth/penjaga.ts';
 import { bacaSesi, COOKIE_SESI } from '#lib/server/auth/sesi.ts';
-import { ambilDb } from '#lib/server/koneksi.ts';
+import { ambilDb, sebarkanAman } from '#lib/server/koneksi.ts';
 
 export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.admin = null;
@@ -21,6 +21,8 @@ export const handle: Handle = async ({ event, resolve }) => {
 	}
 
 	const respons = await resolve(event);
+	// Satu tempat untuk semua aksi admin, supaya tidak ada perubahan yang lupa disebarkan.
+	if (bagian === 'terkunci' && event.request.method !== 'GET') await sebarkanAman();
 	respons.headers.set('x-content-type-options', 'nosniff');
 	respons.headers.set('referrer-policy', 'strict-origin-when-cross-origin');
 	respons.headers.set('x-frame-options', 'DENY');

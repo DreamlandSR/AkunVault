@@ -1,9 +1,9 @@
-import { DAFTAR_STATUS, type AkunPublik, type Snapshot } from './tipe.ts';
+import { DAFTAR_STATUS, type AkunRingkas, type Ringkasan } from './tipe.ts';
 
 /** Data karangan untuk test dan pengukuran. Tidak pernah dipakai di produksi. */
-export function buatSnapshotContoh(jumlahAkun: number, fotoPerAkun: number): Snapshot {
+export function buatRingkasanContoh(jumlahAkun: number): Ringkasan {
 	const rank = ['Epic', 'Legend', 'Mythic'];
-	const akun = Array.from({ length: jumlahAkun }, (_, i): AkunPublik => {
+	const akun = Array.from({ length: jumlahAkun }, (_, i): AkunRingkas => {
 		const ml = i % 2 === 0;
 		const kode = `${ml ? 'ML' : 'NTE'}-${String(Math.floor(i / 2) + 1).padStart(4, '0')}`;
 		const waktu = new Date(Date.UTC(2026, 0, 1 + i)).toISOString();
@@ -18,14 +18,12 @@ export function buatSnapshotContoh(jumlahAkun: number, fotoPerAkun: number): Sna
 			unggulan: i < 5,
 			keunggulan: ['Keunggulan contoh satu', 'Keunggulan contoh dua', 'Keunggulan contoh tiga'],
 			itemLangka: Array.from({ length: 8 }, (_, j) => `Item langka contoh ${i}-${j}`),
-			jenisLogin: ['Google'],
-			atribut: Array.from({ length: 6 }, (_, j) => ({ label: `Atribut ${j}`, nilai: `${i * j}` })),
-			foto: Array.from({ length: fotoPerAkun }, (_, j) => ({
-				kunci: (i * 1000 + j).toString(16).padStart(32, '0'),
-				alt: `Foto contoh ${j + 1} dari akun ${kode}`,
+			sampul: {
+				kunci: i.toString(16).padStart(32, '0'),
+				alt: `Foto contoh dari akun ${kode}`,
 				lebar: 1920,
 				tinggi: 1080
-			})),
+			},
 			dibuatPada: waktu,
 			diperbaruiPada: waktu
 		};
