@@ -38,12 +38,13 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Catatan: Rank, atribut, dan jenis login yang masih dipakai akun tidak bisa dihapus. Awalan kode terkunci setelah kode pertama dibuat.
 
 ## T-05: Kelola akun dan status
-- Status: todo
+- Status: review
 - User story: US-09, US-10
 - Kriteria penerimaan:
-  - [ ] Tambah, ubah, arsip, pulihkan, hapus dengan konfirmasi
-  - [ ] Status bisa diubah dari daftar
-  - [ ] Isian berpola email ditolak
+  - [x] Tambah, ubah, arsip, pulihkan, hapus dengan konfirmasi
+  - [x] Status bisa diubah dari daftar
+  - [x] Isian berpola email ditolak
+- Catatan: Terbit butuh minimal satu foto dan semuanya sudah diperiksa, jadi tombolnya baru muncul setelah T-07 dan T-08.
 
 ## T-06: Snapshot publik
 - Status: todo
@@ -52,7 +53,7 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
   - [ ] Snapshot tersusun ulang setiap ada perubahan
   - [ ] Test membuktikan tidak ada draf, arsip, atau kunci foto asli di dalamnya
   - [ ] Kegagalan KV terlihat dan bisa dicoba lagi
-- Dari T-04: panggil penyusunan snapshot setelah setiap aksi di `/admin/game` dan `/admin/pengaturan`.
+- Dari T-04 dan T-05: panggil penyusunan snapshot setelah setiap aksi di `/admin`, `/admin/akun`, `/admin/game`, dan `/admin/pengaturan`.
 
 ## T-07: Unggah foto
 - Status: todo
@@ -61,7 +62,7 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
   - [ ] 20 foto sekaligus dengan kemajuan dan ulang per foto
   - [ ] Jenis, ukuran, dimensi, dan metadata diperiksa di server
   - [ ] Foto asli tidak bisa dibuka tanpa sesi
-- Catatan: Uji di HP sungguhan.
+- Catatan: Uji di HP sungguhan. `hapusAkun` baru menghapus baris foto; berkas asli dan versi publiknya harus ikut dihapus di sini.
 
 ## T-08: Blur, pemeriksaan, urutan, dan sampul
 - Status: todo

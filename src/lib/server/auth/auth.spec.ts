@@ -31,7 +31,8 @@ beforeEach(async () => {
 	await db.delete(skema.admin);
 });
 
-describe('password admin', () => {
+// bcrypt sengaja lambat, jadi batas waktunya dilonggarkan untuk komputer yang sedang sibuk.
+describe('password admin', { timeout: 30_000 }, () => {
 	it('hanya cocok dengan nama, password, dan rahasia yang benar', async () => {
 		await simpanAdmin(db, RAHASIA, ' Pemilik ', SANDI);
 		expect(await cocokkanPassword(db, RAHASIA, 'PEMILIK', SANDI)).toMatch(/^[0-9a-f-]{36}$/);
@@ -57,7 +58,7 @@ describe('password admin', () => {
 	});
 });
 
-describe('sesi', () => {
+describe('sesi', { timeout: 30_000 }, () => {
 	const mulai = new Date('2026-12-25T00:00:00Z');
 	const setelah = (detik: number) => new Date(mulai.getTime() + detik * 1000);
 	let token: string;

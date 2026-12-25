@@ -125,7 +125,7 @@
 							{#if b.dipakai}
 								<span class="bantuan">Dipakai {b.dipakai} akun</span>
 							{:else}
-								<button type="button" class="tautan bahaya" onclick={() => hapus(i)}>
+								<button type="button" class="tautan tautan--bahaya" onclick={() => hapus(i)}>
 									Hapus<span class="sr">{b.nama}</span>
 								</button>
 							{/if}
@@ -179,25 +179,6 @@
 		align-items: center;
 		gap: var(--s-4);
 		min-height: 44px;
-	}
-	.tautan {
-		min-height: 44px;
-		padding: 0 var(--s-1);
-		border: 0;
-		background: none;
-		color: var(--warna-aksen);
-		font-weight: 600;
-		text-decoration: underline;
-		text-underline-offset: 3px;
-		cursor: pointer;
-	}
-	.tautan:disabled {
-		color: var(--warna-teks-2);
-		text-decoration: none;
-		cursor: not-allowed;
-	}
-	.bahaya {
-		color: var(--warna-error);
 	}
 	.kosong-daftar {
 		padding: var(--s-4) 0;
