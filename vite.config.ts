@@ -1,6 +1,12 @@
+import { homedir } from 'node:os';
+import { join } from 'node:path';
 import { defineConfig } from 'vitest/config';
 import adapter from '@sveltejs/adapter-cloudflare';
 import { sveltekit } from '@sveltejs/kit/vite';
+
+// Data simulasi lokal (KV, D1) disimpan di luar proyek: simulasi Cloudflare perlu mengunci izin
+// foldernya, dan itu gagal di drive Windows (/mnt/c). Lokasinya harus sama dengan `db:lokal`.
+const DATA_LOKAL = join(homedir(), '.local/state/akunvault');
 
 export default defineConfig({
 	plugins: [
@@ -10,7 +16,7 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter(),
+			adapter: adapter({ persistState: { path: DATA_LOKAL } }),
 			csp: {
 				directives: {
 					'default-src': ['self'],

@@ -20,7 +20,7 @@
 		"db:buat": "drizzle-kit generate",
 		"db:migrasi": "node --env-file-if-exists=.env skrip/migrasi.ts",
 		"admin:buat": "node --env-file-if-exists=.env skrip/buat-admin.ts",
-		"db:lokal": "cf d1 migrations apply 00000000-0000-4000-8000-000000000001 --local --dir migrasi/d1"
+		"db:lokal": "cf d1 migrations apply 00000000-0000-4000-8000-000000000001 --local --persist-to \"$HOME/.local/state/akunvault\" --dir migrasi/d1"
 	},
 	"devDependencies": {
 		"@electric-sql/pglite": "^0.6.4",

@@ -28,7 +28,7 @@ Setelah mengubah `src/lib/server/db/skema.ts`, buat berkas migrasi baru dengan `
 ### Login admin
 
 1. Isi `RAHASIA_PASSWORD` dan `RAHASIA_IP` di `.env` dengan teks acak minimal 32 karakter.
-2. Jalankan `npm run db:migrasi` dan `npm run db:lokal` (tabel pembatas login di simulasi lokal).
+2. Jalankan `npm run db:migrasi` dan `npm run db:lokal` (tabel pembatas login di simulasi lokal). Data simulasi ada di `~/.local/state/akunvault`; di Windows, jalankan semua perintah dari WSL.
 3. Jalankan `npm run admin:buat` untuk membuat admin atau mengganti password.
 4. Jalankan `npm run dev`, lalu buka `/admin`.
 
