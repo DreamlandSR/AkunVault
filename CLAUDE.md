@@ -8,7 +8,8 @@ Galeri akun game untuk dijual. Pembeli tanpa login; satu admin. UI dan dokumen b
 
 ## Perintah
 - Dev: `npm run dev` · Lint: `npm run lint` · Type-check: `npm run check`
-- Test: `npm run test` · E2E: menyusul di T-09 · Build: `npm run build`
+- Test: `npm run test` · E2E: menyusul di T-09
+- Migrasi: `npm run db:buat` (buat berkas), `npm run db:migrasi` (terapkan ke `DATABASE_URL`) · Build: `npm run build`
 
 ## Struktur & konvensi
 - Halaman publik hanya membaca snapshot di KV, tidak pernah membaca Neon.

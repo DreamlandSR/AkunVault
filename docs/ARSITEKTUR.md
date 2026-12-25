@@ -39,7 +39,7 @@ Versi terbaru di npm per 24 Desember 2026; dikunci lewat lockfile saat T-01.
 | WebP di browser | `@jsquash/webp` | Hasil sama di semua browser, termasuk yang tidak bisa membuat WebP sendiri |
 | Galeri | PhotoSwipe 5.4 | Geser, cubit-zoom, dan keyboard |
 | Gaya | CSS biasa dengan token dari `docs/DESAIN.md` | Tanpa dependensi tambahan |
-| Test | Vitest, Playwright, axe | Unit, alur utama, aksesibilitas |
+| Test | Vitest, PGlite, Playwright, axe | Unit, aturan database pada Postgres lokal, alur utama, aksesibilitas |
 
 Node.js minimal 22.19 (di komputer ini 22.23.5). Pengelola paket: npm.
 
@@ -87,6 +87,7 @@ Aturan:
 - Kode seperti `ML-0012` dibuat dalam satu transaksi dari `nomor_terakhir`; nomor tidak dipakai ulang.
 - Index: `akun (terbit, status)`, `akun (game_id)`, `foto (akun_id, urutan)`; paling banyak satu sampul per akun.
 - Hapus akun ikut menghapus atribut, jenis login, dan baris foto. Game yang punya akun tidak bisa dihapus.
+- Rank harus milik game yang sama dengan akunnya, dan akun yang diarsipkan tidak bisa berstatus terbit.
 - Tidak ada kolom untuk password, email, atau OTP akun game.
 
 ### Cloudflare D1

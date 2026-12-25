@@ -2,22 +2,22 @@
 Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per satu.
 
 ## T-01: Setup proyek, CI, dan uji batas CPU
-- Status: review
+- Status: done
 - User story: dasar
 - Kriteria penerimaan:
   - [x] Lint, type-check, test, dan build berjalan lokal
   - [x] `.env.example`, README, dan pipeline CI (lint, test, build, audit) tersedia
   - [x] Halaman katalog dengan 100 akun contoh diukur; keputusan bentuk snapshot dicatat di ARSITEKTUR.md
-- Catatan: Hasil ukur baru dari komputer lokal; ukur ulang di staging Cloudflare sebelum T-06. CI belum pernah berjalan karena repo belum ada di GitHub.
+- Catatan: Hasil ukur baru dari komputer lokal; ukur ulang di staging Cloudflare sebelum T-06. CI pertama di GitHub lolos (24 Desember 2026).
 
 ## T-02: Skema database dan migrasi
-- Status: todo
+- Status: review
 - User story: US-09, US-13
 - Kriteria penerimaan:
   - [ ] Semua tabel di ARSITEKTUR bagian 4 dibuat lewat migrasi Neon dan D1
-  - [ ] Aturan harga, status, kode unik, dan satu sampul dijaga oleh database
-  - [ ] Data awal dua game bisa dimasukkan ulang tanpa duplikat
-- Catatan: Butuh proyek Neon dan namespace Cloudflare milik pemilik.
+  - [x] Aturan harga, status, kode unik, dan satu sampul dijaga oleh database
+  - [x] Data awal dua game bisa dimasukkan ulang tanpa duplikat
+- Catatan: Migrasi Neon dan D1 sudah ditulis dan diuji lokal (PGlite dan SQLite), lalu migrasi Neon diterapkan ke database pengembangan (25 Desember 2026). Migrasi D1 belum diterapkan; dilakukan saat staging dibuat karena butuh login Cloudflare. Jenis login Neverness To Everness perlu diisi admin.
 
 ## T-03: Login admin
 - Status: todo
