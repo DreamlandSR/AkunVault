@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import type { Handle } from '@sveltejs/kit/hooks';
+import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
 import { bagianAdmin } from '#lib/server/auth/penjaga.ts';
 import { bacaSesi, COOKIE_SESI } from '#lib/server/auth/sesi.ts';
 import { ambilDb } from '#lib/server/koneksi.ts';
@@ -31,4 +31,16 @@ export const handle: Handle = async ({ event, resolve }) => {
 		respons.headers.set('x-robots-tag', 'noindex');
 	}
 	return respons;
+};
+
+/** Galat database memuat isi parameter kueri, jadi yang dicatat hanya sebabnya. */
+export const handleError: HandleServerError = (galat) => {
+	if (galat.kind !== 'unknown') return;
+	const { error, event } = galat;
+	const sebab = error instanceof Error ? (error.cause ?? error) : error;
+	console.error(
+		`Galat di ${event.request.method} ${event.route.id}:`,
+		sebab instanceof Error ? (sebab.stack ?? sebab.message) : sebab
+	);
+	return { message: 'Server sedang terganggu. Tunggu sebentar, lalu coba lagi.' };
 };
