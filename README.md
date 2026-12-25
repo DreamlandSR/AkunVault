@@ -38,12 +38,12 @@ Foto asli disimpan di Neon Object Storage. Di Neon Console, pilih cabang yang sa
 `DATABASE_URL`, buat bucket **Private** di halaman **Object storage**, lalu ambil nilainya dari
 **Connect > Storage > Parameters only**:
 
-| Neon | `.env` |
-|---|---|
-| `AWS_ENDPOINT_URL_S3` | `S3_ENDPOINT` |
-| `AWS_REGION` | `S3_REGION` |
-| nama bucket | `S3_BUCKET` |
-| `AWS_ACCESS_KEY_ID` | `S3_ACCESS_KEY_ID` |
+| Neon                    | `.env`                 |
+| ----------------------- | ---------------------- |
+| `AWS_ENDPOINT_URL_S3`   | `S3_ENDPOINT`          |
+| `AWS_REGION`            | `S3_REGION`            |
+| nama bucket             | `S3_BUCKET`            |
+| `AWS_ACCESS_KEY_ID`     | `S3_ACCESS_KEY_ID`     |
 | `AWS_SECRET_ACCESS_KEY` | `S3_SECRET_ACCESS_KEY` |
 
 Kelimanya wajib ada; tanpa itu aplikasi menolak berjalan.
