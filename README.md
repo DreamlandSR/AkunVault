@@ -20,6 +20,11 @@ npm run dev
 | `npm run build`   | Build produksi                             |
 | `npm run preview` | Menjalankan hasil build di runtime Workers |
 
+### Database
+
+Isi `DATABASE_URL` di `.env`, lalu jalankan `npm run db:migrasi`. Perintah ini menerapkan migrasi dan mengisi dua game bawaan; aman dijalankan berulang.
+Setelah mengubah `src/lib/server/db/skema.ts`, buat berkas migrasi baru dengan `npm run db:buat`.
+
 ## Dokumen
 
 - [PRD](docs/PRD.md), [Arsitektur](docs/ARSITEKTUR.md), [Desain](docs/DESAIN.md), [Tugas](docs/TASKS.md)
