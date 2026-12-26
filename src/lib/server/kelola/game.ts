@@ -187,10 +187,31 @@ const IsiDaftar = v.array(
 	v.object({
 		id: v.union([v.literal(''), v.pipe(v.string(), v.uuid())]),
 		nama: v.pipe(v.string(), v.trim(), v.maxLength(40)),
-		tipe: v.optional(v.picklist(['teks', 'angka']), 'teks')
+		tipe: v.optional(v.picklist(['teks', 'angka']), 'teks'),
+		asal: v.optional(v.string(), '')
 	})
 );
-export type BarisDaftar = v.InferInput<typeof IsiDaftar>[number];
+export type BarisDaftar = Omit<v.InferInput<typeof IsiDaftar>[number], 'asal'>;
+
+type BarisPecah = BarisDaftar & { asal?: string };
+
+/**
+ * "Google, Facebook" menjadi dua baris. Baris pertama mempertahankan id lama; `asal` pada baris
+ * berikutnya menunjuk id itu, supaya akun yang memakainya mendapat semua pilihannya.
+ */
+function pecahKoma(baris: BarisDaftar[]): BarisPecah[] {
+	return baris.flatMap((b): BarisPecah[] => {
+		const nama = b.nama
+			.split(',')
+			.map((n) => n.trim())
+			.filter((n, i, semua) => {
+				const sama = (m: string) => m.toLowerCase() === n.toLowerCase();
+				return n && semua.findIndex(sama) === i;
+			});
+		if (nama.length < 2) return [{ ...b, nama: nama[0] ?? '' }];
+		return nama.map((n, i) => (i ? { id: '', nama: n, asal: b.id } : { ...b, nama: n }));
+	});
+}
 
 /** Mengganti seluruh isi daftar sesuai urutan yang dikirim. Id lama dipertahankan. */
 export async function simpanDaftar(
@@ -199,7 +220,7 @@ export async function simpanDaftar(
 	jenis: JenisDaftar,
 	mentah: BarisDaftar[]
 ): Promise<Galat> {
-	const sah = v.safeParse(IsiDaftar, mentah);
+	const sah = v.safeParse(IsiDaftar, jenis === 'login' ? pecahKoma(mentah) : mentah);
 	if (!sah.success) return 'Ada isian yang tidak sah. Setiap nama maksimal 40 karakter.';
 	const isi = sah.output.filter((b) => b.id || b.nama);
 	const sebutan = SEBUTAN[jenis];
@@ -236,6 +257,7 @@ export async function simpanDaftar(
 		gameId,
 		nama: b.nama,
 		tipe: b.tipe,
+		asal: b.asal,
 		urutan
 	}));
 	const tetap = baris.map((b) => b.id);
@@ -289,7 +311,20 @@ export async function simpanDaftar(
 							.insert(gameJenisLogin)
 							.values({ id, gameId, nama })
 							.onConflictDoUpdate({ target: gameJenisLogin.id, set: { nama } })
-					)
+					),
+					...baris
+						.filter((b) => b.asal)
+						.map((b) =>
+							d.insert(akunJenisLogin).select(
+								d
+									.select({
+										akunId: akunJenisLogin.akunId,
+										jenisLoginId: sql<string>`${b.id}::uuid`.as('jenis_login_id')
+									})
+									.from(akunJenisLogin)
+									.where(eq(akunJenisLogin.jenisLoginId, b.asal))
+							)
+						)
 				];
 		}
 	});

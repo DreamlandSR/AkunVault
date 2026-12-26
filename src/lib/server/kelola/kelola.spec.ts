@@ -133,6 +133,31 @@ describe('daftar milik game', () => {
 		expect((await isi('login')).map((x) => x.nama)).toEqual(['Google']);
 	});
 
+	it('memecah jenis login di tanda koma, termasuk untuk akun yang memakainya', async () => {
+		expect(await simpanDaftar(db, id, 'login', baru('Google'))).toBeNull();
+		const [l] = await isi('login');
+		const akunId = await buatAkun();
+		await db.insert(skema.akunJenisLogin).values({ akunId, jenisLoginId: l.id });
+		expect(
+			await simpanDaftar(db, id, 'login', [
+				{ id: l.id, nama: 'Google, Facebook ,, google,Apple' },
+				...baru('Moonton, TikTok')
+			])
+		).toBeNull();
+		const hasil = await isi('login');
+		expect(hasil.map(({ nama, dipakai }) => [nama, dipakai])).toEqual([
+			['Apple', 1],
+			['Facebook', 1],
+			['Google', 1],
+			['Moonton', 0],
+			['TikTok', 0]
+		]);
+		expect(hasil[2].id).toBe(l.id);
+		// Koma hanya memisahkan jenis login.
+		await simpanDaftar(db, id, 'rank', baru('Epic, V'));
+		expect((await isi('rank')).map((r) => r.nama)).toEqual(['Epic, V']);
+	});
+
 	it('menolak menghapus isi yang masih dipakai akun', async () => {
 		await simpanDaftar(db, id, 'rank', baru('Epic'));
 		await simpanDaftar(db, id, 'atribut', [{ id: '', nama: 'Skin', tipe: 'angka' }]);

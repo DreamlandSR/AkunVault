@@ -130,6 +130,7 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Kriteria penerimaan:
   - [x] "Item langka" menjadi "Deskripsi" di halaman akun dan formulir admin
   - [x] Formulir akun menjelaskan bila game belum punya daftar jenis login
+  - [x] Koma pada jenis login memisahkannya menjadi beberapa pilihan
 
 ## T-15: Desain versi 2
 - Status: done

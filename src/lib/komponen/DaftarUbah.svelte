@@ -81,7 +81,7 @@
 								id="{jenis}-{b.kunci}"
 								name="nama"
 								type="text"
-								maxlength="40"
+								maxlength={jenis === 'login' ? 200 : 40}
 								autocomplete="off"
 								bind:value={b.nama}
 							/>
