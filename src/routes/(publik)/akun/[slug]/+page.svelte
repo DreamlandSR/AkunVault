@@ -3,6 +3,7 @@
 	import { afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import { catatHitungan } from '#lib/hitungan.ts';
 	import { LABEL_STATUS, tulisTanggalPanjang } from '#lib/katalog/label.ts';
 	import Galeri from '#lib/komponen/Galeri.svelte';
 	import Pratinjau from '#lib/komponen/Pratinjau.svelte';
@@ -33,6 +34,9 @@
 			: null
 	);
 	const ajakan = $derived(a.status === 'dipesan' ? 'Tanya ketersediaan' : 'Tanya akun ini');
+
+	const kode = $derived(a.kode);
+	$effect(() => catatHitungan(kode, 'kunjungan'));
 
 	// Jam dan tombol Bagikan bergantung pada perangkat pembeli, jadi baru diketahui di browser.
 	let kini = $state<Date>();
@@ -91,6 +95,7 @@
 			href={wa}
 			target="_blank"
 			rel="noopener"
+			onclick={() => catatHitungan(a.kode, 'klik_wa')}
 		>
 			{ajakan}
 		</a>

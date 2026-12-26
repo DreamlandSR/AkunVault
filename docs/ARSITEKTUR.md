@@ -61,7 +61,7 @@ src/
     komponen/  skema/  util/
   hooks.server.ts        penjaga /admin dan header keamanan
 migrasi/neon/  migrasi/d1/
-skrip/                   buat-admin, cadangan
+skrip/                   buat-admin, migrasi, cadangan, pulihkan
 tests/unit/  tests/e2e/
 ```
 Kode di `lib/server` tidak bisa diimpor ke browser; SvelteKit menggagalkan build bila terjadi.
@@ -119,7 +119,7 @@ Aturan:
 | `GET /akun/[slug]` | Detail. Dicari lewat kode; slug lama dialihkan (307) ke slug terbaru |
 | `GET /cara-beli`, `GET /privasi` | Penjelasan tetap ditambah isi dari pengaturan |
 | `GET /foto/[kunci]/[ukuran]` | Foto publik; ukuran selain daftar resmi ditolak |
-| `POST /api/hitung` | `{kode, jenis}`; hanya menambah hitungan, tanpa cookie |
+| `POST /api/hitung` | `{kode, jenis}`; hanya menambah hitungan; hanya dari situs sendiri dan untuk akun yang terbit; admin yang sedang masuk tidak dihitung |
 | `GET /sitemap.xml`, `GET /robots.txt` | `/admin` dan seluruh staging memakai header `noindex`, bukan larangan di `robots.txt` |
 
 ### Admin (semua kecuali login wajib sesi)
@@ -134,7 +134,7 @@ Aturan:
 | `GET /admin/api/akun/[id]/foto/[fotoId]` | tampilkan foto asli hanya untuk admin; sesi diperiksa setiap kali |
 | `POST /admin/api/akun/[id]/foto/[fotoId]/publik` | terima versi yang sudah ditutup, hapus versi lama |
 | `/admin/game`, `/admin/pengaturan` | kelola game; ubah pengaturan |
-| `/admin/kapasitas` | pemakaian foto; tombol "Terbitkan ulang snapshot" |
+| `/admin/pantauan` | kunjungan dan klik 30 hari, pemakaian paket gratis, tombol "Kirim ulang semua data" |
 
 ## 6. Alur penting
 ### Foto
@@ -185,6 +185,8 @@ Akun yang diarsipkan hilang dari situs, tetapi alamat acak fotonya tetap aktif s
 | `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Kunci bucket |
 | `RAHASIA_PASSWORD` | Kunci HMAC password |
 | `RAHASIA_IP` | Kunci HMAC pengenal login |
+| `ALAMAT_SITUS`, `FOLDER_CADANGAN` | Hanya untuk `skrip/cadangan.ts` |
+| `KV_NAMESPACE_ID`, `KV_LOKAL` | Hanya untuk `skrip/pulihkan.ts` |
 
 Binding Cloudflare: `KV`, `D1`. Nilai lokal di `.env` (tidak masuk Git); produksi disimpan
 sebagai secret Worker. Kehilangan `RAHASIA_PASSWORD` berarti password admin harus dibuat ulang.
@@ -198,6 +200,9 @@ sebagai secret Worker. Kehilangan `RAHASIA_PASSWORD` berarti password admin haru
 | KV tulis | 1.000/hari | 20 foto = ± 61 tulis, jadi ± 16 akun penuh per hari |
 | KV simpan | 1 GB | ± 0,8 GB pada 2.000 foto |
 | Neon | 1 GB data, 5 GB foto, 5 GB trafik/bulan, 100 CU-jam/bulan | Hanya dipakai saat admin bekerja |
+
+Halaman Pantauan menghitung foto dari catatan ukuran di Neon dan memperingatkan admin mulai 80%.
+Trafik, CU-jam, dan jumlah permintaan hanya bisa dilihat di dasbor Neon dan Cloudflare.
 
 Foto publik disimpan browser selama setahun karena kuncinya selalu baru, sehingga kunjungan
 ulang jauh lebih hemat. Batas D1 gratis dicek saat T-01.
@@ -241,7 +246,10 @@ jumlah akun hampir tidak berpengaruh, pemecahan saja mungkin tidak cukup, jadi d
 **Keputusan:** HTML siap saji di KV belum dibuat. Cloudflare menoleransi kelebihan yang jarang dan
 hanya menghentikan Worker yang terus-menerus melewati batas; sejauh ini tidak ada yang ditolak.
 **Pemicu:** bila log menunjukkan `exceededCpu` (pembeli melihat galat 1102), HTML beranda dan
-katalog tanpa saringan disimpan di KV. Diperiksa lagi di T-13 dan setelah rilis.
+katalog tanpa saringan disimpan di KV.
+
+**Diperiksa di T-13:** log staging 3 hari (24-26 Desember 2026), 757 permintaan: tidak ada
+`exceededCpu`, p50 6 ms, p95 25 ms, maks 49 ms. Diperiksa lagi setelah rilis.
 
 ## 10. Test, CI, dan lingkungan
 - **Unit:** pesan WhatsApp, format nomor, filter, kode akun, pemeriksaan file, isi snapshot.
@@ -257,7 +265,7 @@ katalog tanpa saringan disimpan di KV. Diperiksa lagi di T-13 dan setelah rilis.
 - **CI (GitHub Actions):** lint, type-check, unit, build, dan audit dependensi berjalan paralel; E2E setelah build.
 - **Deploy:** staging sementara manual lewat `npm run deploy:staging`, otomatis dari `main` menyusul; produksi manual setelah persetujuan pemilik.
 - **Rollback:** kembali ke versi Worker sebelumnya untuk kode; migrasi dibuat agar versi sebelumnya tetap berjalan.
-- **Cadangan:** riwayat Neon gratis hanya 6 jam. `skrip/cadangan` mengekspor data dan hanya mengunduh foto asli yang baru, karena trafik 5 GB/bulan. Dijalankan mingguan ke komputer pemilik.
+- **Cadangan:** riwayat Neon gratis hanya 6 jam. `skrip/cadangan` mengekspor data dan hanya mengunduh foto asli yang baru, karena trafik 5 GB/bulan. Dijalankan mingguan ke komputer pemilik. Hash password tidak ikut, dan foto publik ikut disalin karena versi blurnya dibuat di browser. Hitungan harian di D1 tidak dicadangkan.
 
 ## 11. Yang sengaja tidak dipakai
 - **AVIF:** encoder-nya berat di HP; WebP sudah memenuhi PRD (WebP/AVIF).

@@ -191,7 +191,9 @@ export const foto = pgTable(
 		diperiksaPada: waktu('diperiksa_pada'),
 		lebar: integer('lebar').notNull(),
 		tinggi: integer('tinggi').notNull(),
-		ukuranByte: integer('ukuran_byte').notNull()
+		ukuranByte: integer('ukuran_byte').notNull(),
+		/** Total keempat versi publik di KV. Kosong untuk foto yang diperiksa sebelum T-13. */
+		ukuranPublikByte: integer('ukuran_publik_byte')
 	},
 	(t) => [
 		index('foto_akun_urutan_idx').on(t.akunId, t.urutan),

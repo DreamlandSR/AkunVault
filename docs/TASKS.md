@@ -103,23 +103,25 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Hasil: snapshot detail kini memuat atribut yang belum diisi. Akun yang terbit sebelum T-11 mendapatnya setelah satu simpan di admin.
 
 ## T-12: Pratinjau tautan, Cara beli, privasi, dan sitemap
-- Status: review
+- Status: done
 - User story: US-06, US-07
 - Kriteria penerimaan:
   - [x] Pratinjau tautan memakai foto yang sudah diblur
   - [x] Risiko ketentuan game dijelaskan
   - [x] `/admin` tidak diindeks
 - Catatan: isi garansi dan rekber menunggu pemilik; halamannya menyebut "belum diisi" sampai ada.
-- Saat T-13 menambah hitungan kunjungan, perbarui halaman Kebijakan privasi.
 
 ## T-13: Hitungan, kapasitas, dan cadangan
-- Status: todo
+- Status: review
 - User story: KPI
 - Kriteria penerimaan:
-  - [ ] Kunjungan dan klik dihitung tanpa data pengunjung
-  - [ ] Peringatan muncul saat kapasitas 80%
-  - [ ] Cadangan bisa dipulihkan, dibuktikan sekali
-- Dari T-10: periksa lagi apakah ada `exceededCpu` di log; lihat ARSITEKTUR bagian 9.
+  - [x] Kunjungan dan klik dihitung tanpa data pengunjung
+  - [x] Peringatan muncul saat kapasitas 80%
+  - [x] Cadangan bisa dipulihkan, dibuktikan sekali
+- Bukti pemulihan (26 Desember 2026): cadangan staging (2 akun, 17 foto) dipulihkan ke database kosong
+  dan KV simulasi. Sembilan tabel dan 64 berkas foto pembeli sama persis, dan situsnya terbuka dari
+  sana. Pengiriman ke KV Cloudflare asli belum dicoba.
+- `exceededCpu`: tidak ada; lihat ARSITEKTUR bagian 9.
 
 ## T-14: Review, staging, dan rilis
 - Status: todo

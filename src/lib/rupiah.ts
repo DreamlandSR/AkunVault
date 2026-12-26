@@ -14,3 +14,9 @@ export function bacaAngka(isian: string): number | null {
 	const nilai = Number(teks.replaceAll('.', ''));
 	return Number.isSafeInteger(nilai) ? nilai : null;
 }
+
+/** 1.250.000 menjadi "1,3 MB"; satuan desimal seperti yang dipakai Cloudflare dan Neon. */
+export function tulisUkuran(byte: number): string {
+	const [nilai, satuan] = byte >= 1e9 ? [byte / 1e9, 'GB'] : [byte / 1e6, 'MB'];
+	return `${nilai.toLocaleString('id-ID', { maximumFractionDigits: 1 })}\u00a0${satuan}`;
+}

@@ -64,6 +64,31 @@ Bila ada migrasi baru, jalankan `npm run db:migrasi:staging` sebelum `npm run de
 `npm run deploy:staging` memasang `akunvault-staging` ke Cloudflare (perlu `npx cf auth login`).
 Rahasianya tersimpan di Cloudflare; kirim ulang hanya bila berubah, dengan `--secrets-file`.
 
+### Cadangan dan pemulihan
+
+Tambahkan `ALAMAT_SITUS=https://…` (alamat situs staging) ke `.env.staging`, lalu seminggu sekali:
+
+```
+npm run cadangan:staging
+```
+
+Hasilnya ada di `../AkunVault-cadangan`, atau di `FOLDER_CADANGAN` bila diisi: satu berkas data per
+pencadangan, foto asli, dan foto pembeli. Foto yang sudah tersalin dilewati. Foto aslinya belum
+ditutup, jadi jangan dibagikan dan jangan ditaruh di folder yang tersinkron ke tempat umum. Admin,
+sesi, dan hitungan kunjungan tidak ikut dicadangkan.
+
+Memulihkan ke database baru yang kosong:
+
+1. Buat berkas env untuk tujuannya, berisi semua variabel di `.env.example` dan `KV_NAMESPACE_ID`.
+2. `node --env-file=<berkas env> skrip/migrasi.ts`
+3. `node --env-file=<berkas env> skrip/pulihkan.ts <folder cadangan>/data/<berkas>.json`
+4. `node --env-file=<berkas env> skrip/buat-admin.ts`
+5. Pasang aplikasinya, masuk ke admin, lalu tekan **Kirim ulang semua data** di halaman Pantauan.
+
+Skrip menolak database yang sudah berisi akun. Bila terputus, jalankan langkah 3 lagi; yang sudah
+terkirim dilewati. KV gratis hanya menerima 1.000 tulis per hari, sekitar 250 foto, jadi toko besar
+perlu beberapa hari. Untuk mencoba tanpa menyentuh KV asli, isi `KV_LOKAL` dengan sebuah folder.
+
 ## Dokumen
 
 - [PRD](docs/PRD.md), [Arsitektur](docs/ARSITEKTUR.md), [Desain](docs/DESAIN.md), [Tugas](docs/TASKS.md)

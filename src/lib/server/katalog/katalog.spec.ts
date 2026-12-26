@@ -9,7 +9,7 @@ import { buatD1Uji } from '../db/d1-uji.ts';
 import * as skema from '../db/skema.ts';
 import { definisiGame, tambahAkun, ubahArsip, ubahStatus } from '../kelola/akun.ts';
 import { simpanDaftar, tambahGame, ubahGame } from '../kelola/game.ts';
-import { adaYangTertinggal, sebarkan, type Sumber } from './sebar.ts';
+import { adaYangTertinggal, lupakanSebaran, sebarkan, type Sumber } from './sebar.ts';
 import { KUNCI_RINGKASAN, KUNCI_TOKO, kunciAkun, susunSnapshot } from './susun.ts';
 
 const db = drizzle(new PGlite({ extensions: { pgcrypto } }), { schema: skema });
@@ -230,6 +230,19 @@ describe('sebarkan', () => {
 		await ubahArsip(db, id, true);
 		await sebarkan(sumber);
 		expect(catatan).toEqual([KUNCI_RINGKASAN, `hapus ${kunciAkun('UJI-0001')}`]);
+		await sama();
+	});
+
+	it('menulis ulang semuanya setelah sebarannya dilupakan', async () => {
+		const { sumber, catatan, isi, sama } = siapkan();
+		await akunTerbit('Akun Satu');
+		await sebarkan(sumber);
+		isi.clear();
+		catatan.length = 0;
+		await lupakanSebaran(sumber.d1);
+		expect(await adaYangTertinggal(sumber)).toBe(true);
+		await sebarkan(sumber);
+		expect(catatan).toHaveLength(3);
 		await sama();
 	});
 

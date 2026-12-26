@@ -9,6 +9,16 @@ const folder = process.env.DATA_LOKAL;
 if (!folder?.includes('akunvault-e2e')) throw new Error('DATA_LOKAL harus folder khusus uji E2E.');
 rmSync(folder, { recursive: true, force: true });
 
+// Tabel hitungan kunjungan.
+execFileSync(
+	'npx',
+	[
+		...['cf', 'd1', 'migrations', 'apply', '45f31258-754b-40ed-9cc5-139f0bb8f65b'],
+		...['--local', '--persist-to', folder, '--dir', 'migrasi/d1']
+	],
+	{ stdio: 'inherit' }
+);
+
 if (keadaan !== 'kosong') {
 	const unggulan = keadaan === 'unggulan';
 	const ringkasan = buatRingkasanContoh(unggulan ? 30 : 12);

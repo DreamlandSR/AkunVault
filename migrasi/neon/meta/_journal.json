@@ -29,6 +29,13 @@
       "when": 1798213496241,
       "tag": "0003_foto_belum_diperiksa",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798270447621,
+      "tag": "0004_ukuran_publik",
+      "breakpoints": true
     }
   ]
 }

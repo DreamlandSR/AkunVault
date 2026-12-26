@@ -27,6 +27,10 @@
 		Anda untuk menampilkan halaman dan melindunginya dari serangan. Catatan gangguan disimpan
 		sementara untuk perbaikan.
 	</p>
+	<p>
+		Kami menghitung berapa kali halaman tiap akun dibuka dan tombol tanya ditekan per hari. Yang
+		disimpan hanya jumlahnya, tanpa alamat IP, cookie, atau pengenal lain tentang Anda.
+	</p>
 
 	<h2>Saat Anda menghubungi penjual</h2>
 	<p>
