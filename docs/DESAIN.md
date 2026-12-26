@@ -263,6 +263,7 @@ Sumber: `docs/design/preview/desain.css`. Di aplikasi disalin ke `src/lib/gaya/t
 - **Tombol utama** (hijau penuh): satu per tampilan, untuk aksi terpenting. **Tombol kedua** (garis tepi): aksi pendukung, termasuk "Tanya ketersediaan" saat status Dipesan. Hapus permanen memakai warna galat dan selalu meminta konfirmasi.
 - **Tautan:** hijau dan bergaris bawah di dalam teks; navigasi tanpa garis kecuali halaman aktif.
 - **Label harga:** hanya untuk akun. Urutan: kode, status, nama, harga, keunggulan. Tali selalu menempel ke foto.
+- **Label utama di beranda:** di samping foto mulai 1001 px, di bawahnya bila lebih sempit. Harga mulai Rp 10.000.000 memakai ukuran lebih kecil agar tidak terpotong.
 - **Katalog:** di atas 1000 px memakai tabel banding; di bawahnya daftar ringkas.
 - **Foto:** `object-fit: contain` dalam bingkai 16:9, `height: auto`, tidak pernah dipotong.
 - **Form:** label di atas isian, pesan error tepat di bawahnya dan dihubungkan dengan `aria-describedby`.

@@ -8,7 +8,7 @@ Galeri akun game untuk dijual. Pembeli tanpa login; satu admin. UI dan dokumen b
 
 ## Perintah
 - Dev: `npm run dev` · Lint: `npm run lint` · Type-check: `npm run check`
-- Test: `npm run test` · E2E: menyusul di T-09
+- Test: `npm run test` · E2E: `npm run build` lalu `npm run test:e2e`
 - Migrasi: `npm run db:buat` (buat berkas), `npm run db:migrasi` (terapkan ke `DATABASE_URL`), `npm run db:lokal` (D1 lokal) · Admin: `npm run admin:buat` · Build: `npm run build`
 
 ## Struktur & konvensi

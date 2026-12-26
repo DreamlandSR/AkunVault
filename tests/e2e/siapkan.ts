@@ -1,0 +1,47 @@
+// Mengisi KV simulasi untuk satu keadaan. Dijalankan playwright.config.ts sebelum server menyala.
+import { execFileSync } from 'node:child_process';
+import { rmSync } from 'node:fs';
+import { buatRingkasanContoh } from '../../src/lib/katalog/contoh.ts';
+import type { TokoPublik } from '../../src/lib/katalog/tipe.ts';
+
+const [keadaan] = process.argv.slice(2);
+const folder = process.env.DATA_LOKAL;
+if (!folder?.includes('akunvault-e2e')) throw new Error('DATA_LOKAL harus folder khusus uji E2E.');
+rmSync(folder, { recursive: true, force: true });
+
+if (keadaan !== 'kosong') {
+	const unggulan = keadaan === 'unggulan';
+	const ringkasan = buatRingkasanContoh(12);
+	ringkasan.akun.forEach((a, i) => {
+		a.unggulan = unggulan && i < 3;
+		if (i === 1) a.status = 'dipesan';
+	});
+	// Foto tegak, nama terpanjang, dan harga terbesar yang mungkin diisi admin.
+	Object.assign(ringkasan.akun[2], {
+		nama: `Akun ${'dengan nama sangat panjang '.repeat(3)}`.trim().slice(0, 80),
+		harga: 1_000_000_000,
+		sampul: { ...ringkasan.akun[2].sampul, lebar: 1080, tinggi: 1920 }
+	});
+	ringkasan.akun[11].harga = 125_000_000;
+	ringkasan.akun[10].harga = 9_999_999;
+	ringkasan.akun.reverse();
+	const toko: TokoPublik = {
+		nomorWa: '6280000000000',
+		jamBuka: '07:00',
+		jamTutup: '22:00',
+		caraLangsung: '',
+		caraRekber: '',
+		garansi: 'Garansi contoh baris satu.\nGaransi contoh baris dua.',
+		privasi: ''
+	};
+	const isi = [{ key: 'ringkasan:v1', value: JSON.stringify(ringkasan) }];
+	if (unggulan) isi.push({ key: 'toko:v1', value: JSON.stringify(toko) });
+	execFileSync(
+		'npx',
+		[
+			...['cf', 'kv', 'keys', 'bulk-put', '--local', '--persist-to', folder],
+			...['--namespace-id', 'cee5d2e88828434da07bb7bc303eee0e', '--body', JSON.stringify(isi)]
+		],
+		{ stdio: 'inherit' }
+	);
+}

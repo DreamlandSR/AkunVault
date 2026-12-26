@@ -11,14 +11,18 @@ npm install
 npm run dev
 ```
 
-| Perintah          | Fungsi                                     |
-| ----------------- | ------------------------------------------ |
-| `npm run dev`     | Server pengembangan                        |
-| `npm run lint`    | Format dan aturan kode                     |
-| `npm run check`   | Pemeriksaan tipe                           |
-| `npm test`        | Test unit                                  |
-| `npm run build`   | Build produksi                             |
-| `npm run preview` | Menjalankan hasil build di runtime Workers |
+| Perintah           | Fungsi                                     |
+| ------------------ | ------------------------------------------ |
+| `npm run dev`      | Server pengembangan                        |
+| `npm run lint`     | Format dan aturan kode                     |
+| `npm run check`    | Pemeriksaan tipe                           |
+| `npm test`         | Test unit                                  |
+| `npm run build`    | Build produksi                             |
+| `npm run test:e2e` | Uji di browser, memakai hasil build        |
+| `npm run preview`  | Menjalankan hasil build di runtime Workers |
+
+Sebelum `npm run test:e2e` yang pertama, pasang browsernya dengan `npx playwright install chromium`.
+Uji ini memakai data contoh di folder sementara; data lokal, Neon, dan staging tidak tersentuh.
 
 ### Database
 

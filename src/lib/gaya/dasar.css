@@ -318,6 +318,10 @@
 	text-decoration: none;
 	border-bottom: 3px solid transparent;
 }
+/* Daftar ini bisa digulir, jadi garis fokus di luarnya akan terpotong. */
+.tema .game a:focus-visible {
+	outline-offset: -3px;
+}
 .tema .game a:hover {
 	color: var(--warna-teks);
 }
@@ -575,6 +579,13 @@
 		gap: 20px;
 		padding: 0 var(--s-4) 10px;
 		margin: 0 calc(-1 * var(--s-4));
+	}
+	/* Foto selebar layar; isi lain memberi jarak tepinya sendiri. */
+	.tema main.wadah {
+		padding: 0;
+	}
+	.tema main.wadah > .game {
+		margin: 0;
 	}
 }
 @media (prefers-reduced-motion: reduce) {
