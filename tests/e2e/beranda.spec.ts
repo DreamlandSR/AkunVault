@@ -57,6 +57,8 @@ test('kosong: menyebut keadaannya dan memberi satu aksi', async ({ page }) => {
 test('pencarian, pilihan game, dan kartu menuju alamat yang benar', async ({ page }) => {
 	const kembali = async () => {
 		await page.goBack();
+		// Katalog juga berisi daftar akun, jadi alamatnya dipastikan dulu.
+		await expect(page).toHaveURL(`${alamat('unggulan')}/`);
 		await expect(page.locator('article').first()).toBeVisible();
 	};
 	await buka(page, 'unggulan');

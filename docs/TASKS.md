@@ -124,7 +124,7 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - `exceededCpu`: tidak ada; lihat ARSITEKTUR bagian 9.
 
 ## T-16: Deskripsi dan jenis login
-- Status: review
+- Status: done
 - User story: US-03
 - Asal: masukan pemilik
 - Kriteria penerimaan:
@@ -142,12 +142,12 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
   - [x] Rincian akun rata kiri
 
 ## T-14: Review, staging, dan rilis
-- Status: todo
+- Status: doing
 - User story: semua
 - Kriteria penerimaan:
-  - [ ] Skill review-standar-website dijalankan dan temuannya diselesaikan
+  - [x] Skill review-standar-website dijalankan dan temuannya diselesaikan (`docs/REVIEW.md`)
   - [ ] UAT oleh pemilik di HP
   - [ ] Deploy produksi hanya setelah persetujuan
-- Catatan: Butuh domain, garansi, dan rekber.
+- Catatan: Domain `akunvault.shop` sudah aktif di Cloudflare. Masih butuh garansi dan rekber. Langkah rilis di `docs/RILIS.md`.
 - Database `localhost` dan staging sudah dipisah sebelum T-12.
 - Staging sudah dicegah masuk mesin pencari sejak T-12.
