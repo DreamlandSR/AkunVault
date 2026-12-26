@@ -267,6 +267,7 @@ export async function simpanPublik(
 			.update(foto)
 			.set({
 				kunciPublik: kunci,
+				ukuranPublikByte: Object.values(isi.versi).reduce((n, b) => n + b.length, 0),
 				areaBlur: area.output,
 				teksAlt: teksAlt.output,
 				diperiksaPada: sql`now()`

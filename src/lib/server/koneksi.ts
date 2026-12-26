@@ -12,6 +12,7 @@ import { buatDb } from './db/index.ts';
 import { catatGalat } from './galat.ts';
 import { adaYangTertinggal, sebarkan } from './katalog/sebar.ts';
 import type { Gudang } from './kelola/foto.ts';
+import { bacaKapasitas, type Kapasitas } from './kelola/kapasitas.ts';
 
 /** Dibuat per permintaan; driver HTTP tidak menyimpan koneksi. */
 export const ambilDb = () => buatDb(DATABASE_URL);
@@ -53,5 +54,15 @@ export async function snapshotTertinggal(): Promise<boolean> {
 	} catch (e) {
 		catat(e);
 		return true;
+	}
+}
+
+/** Kegagalan membaca kapasitas tidak boleh menghalangi admin bekerja. */
+export async function kapasitasMenipis(): Promise<Kapasitas[]> {
+	try {
+		return (await bacaKapasitas(ambilDb())).filter((k) => k.menipis);
+	} catch (e) {
+		catatGalat(e, 'Kapasitas gagal dibaca');
+		return [];
 	}
 }

@@ -8,7 +8,8 @@
 	const menu = [
 		{ rute: '/admin/(kelola)', nama: 'Akun' },
 		{ rute: '/admin/(kelola)/game', nama: 'Game' },
-		{ rute: '/admin/(kelola)/pengaturan', nama: 'Pengaturan' }
+		{ rute: '/admin/(kelola)/pengaturan', nama: 'Pengaturan' },
+		{ rute: '/admin/(kelola)/pantauan', nama: 'Pantauan' }
 	] as const;
 	const terbuka = (rute: string) => {
 		const kini = page.route.id ?? '';
@@ -33,13 +34,22 @@
 		</form>
 	</header>
 	{#if data.tertinggal}
-		<form class="tertinggal" method="POST" action="/admin?/sebarkan" role="alert">
-			<p>
+		<form class="tertinggal" method="POST" action="/admin?/sebarkan">
+			<p role="alert">
 				<strong>Perubahan terakhir belum sampai ke pembeli.</strong> Data Anda sudah tersimpan.
 			</p>
 			<button class="tombol tombol--kecil">Kirim ulang</button>
 		</form>
 	{/if}
+	{#each data.menipis as k (k.nama)}
+		<div class="tertinggal" role="alert">
+			<p>
+				<strong>{k.nama} hampir penuh: {Math.round((k.terpakai / k.batas) * 100)}%.</strong>
+				{k.saran}
+			</p>
+			<a href={resolve('/admin/(kelola)/pantauan')}>Lihat Pantauan</a>
+		</div>
+	{/each}
 	<main>{@render children()}</main>
 </div>
 

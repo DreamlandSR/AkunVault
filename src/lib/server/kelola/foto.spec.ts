@@ -223,6 +223,7 @@ describe('simpanPublik', () => {
 		expect(f.kunciPublik).toMatch(/^[0-9a-f]{32}$/);
 		expect(f).toMatchObject({ areaBlur: area, teksAlt: 'Daftar skin' });
 		expect(f.diperiksaPada).toBeInstanceOf(Date);
+		expect(f.ukuranPublikByte).toBe(Object.values(versi()).reduce((n, b) => n + b.length, 0));
 		expect([...publik].sort()).toEqual(kunciFotoPublik(f.kunciPublik!).sort());
 	});
 

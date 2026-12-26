@@ -95,3 +95,11 @@ function simpanSidik(d1: Sumber['d1'], sidik: Record<string, string>) {
 		)
 		.bind(JSON.stringify(sidik));
 }
+
+/** Membuat penyebaran berikutnya menulis ulang semua kunci, walau isinya dianggap sama. */
+export async function lupakanSebaran(d1: Sumber['d1']): Promise<void> {
+	await d1.batch([
+		d1.prepare(`UPDATE snapshot_kunci SET sidik = ''`),
+		d1.prepare('UPDATE snapshot_status SET selesai = 0 WHERE id = 1')
+	]);
+}

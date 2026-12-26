@@ -1,0 +1,1 @@
+ALTER TABLE "foto" ADD COLUMN "ukuran_publik_byte" integer;
