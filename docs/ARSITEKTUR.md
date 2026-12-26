@@ -251,8 +251,8 @@ katalog tanpa saringan disimpan di KV. Diperiksa lagi di T-13 dan setelah rilis.
 
 | Lingkungan | Worker | Neon | KV dan D1 |
 |---|---|---|---|
-| Lokal | `npm run dev`, atau `npm run preview` untuk runtime Workers | cabang `dev` | simulasi lokal |
-| Staging | `akunvault-staging` | sementara memakai cabang `dev`; dipisah sebelum rilis | terpisah, data contoh sedikit |
+| Lokal | `npm run dev`, atau `npm run preview` untuk runtime Workers | cabang `lokal`, anak dari `dev` | simulasi lokal |
+| Staging | `akunvault-staging` | cabang `dev` | terpisah |
 | Produksi | `akunvault` | cabang utama | produksi |
 
 - **CI (GitHub Actions):** lint, type-check, unit, build, dan audit dependensi berjalan paralel; E2E setelah build.
