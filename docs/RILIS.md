@@ -22,17 +22,18 @@ Situs: https://akunvault.shop · Dijalankan hanya setelah pemilik menyetujui ril
 ## Pengaturan domain di Cloudflare
 
 - **Security > Security rules > Rate limiting rules:** satu aturan (batas paket gratis) untuk semua
-  jalur, misalnya 100 permintaan per 10 detik per IP, dengan tindakan Block.
+  jalur, 300 permintaan per 10 detik per IP, dengan tindakan Block. Jangan lebih rendah: satu pembeli yang
+  membuka semua foto memakai sampai 67 permintaan, dan pengguna data seluler sering berbagi satu IP.
 - **Bot Preference Sync:** nonaktif, supaya `robots.txt` tetap dari situs ini.
 
 ## Diperiksa setelah rilis
 
-- [ ] `https://akunvault.shop` terbuka; `http://` dan `www` berpindah ke sana
-- [ ] Alamat `workers.dev` produksi tidak bisa dibuka
+- [x] `https://akunvault.shop` terbuka; `http://` dan `www` berpindah ke sana
+- [x] Alamat `workers.dev` produksi tidak bisa dibuka
 - [ ] `/admin` meminta login; login dan ubah status berhasil
-- [ ] Tidak ada `noindex` di halaman pembeli, dan sitemap memakai domain toko
+- [x] Tidak ada `noindex` di halaman pembeli, dan sitemap memakai domain toko
 - [ ] Pratinjau tautan akun muncul di WhatsApp
-- [ ] Tombol tanya membuka nomor yang benar
+- [x] Tombol tanya membuka nomor yang benar
 
 ## Bila ada masalah
 

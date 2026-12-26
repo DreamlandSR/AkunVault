@@ -147,7 +147,7 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Kriteria penerimaan:
   - [x] Skill review-standar-website dijalankan dan temuannya diselesaikan (`docs/REVIEW.md`)
   - [ ] UAT oleh pemilik di HP
-  - [ ] Deploy produksi hanya setelah persetujuan
-- Catatan: Domain `akunvault.shop` sudah aktif di Cloudflare. Masih butuh garansi dan rekber. Langkah rilis di `docs/RILIS.md`.
+  - [x] Deploy produksi hanya setelah persetujuan
+- Catatan: Tayang di `akunvault.shop` sejak 26 Desember 2026. Tersisa UAT di HP. Langkah rilis di `docs/RILIS.md`.
 - Database `localhost` dan staging sudah dipisah sebelum T-12.
 - Staging sudah dicegah masuk mesin pencari sejak T-12.

@@ -40,10 +40,10 @@ LCP 1,2 sampai 1,5 detik dan CLS 0. Ini hasil simulasi, bukan HP sungguhan.
 
 ## Menunggu pemilik
 
-- [ ] Langkah transaksi langsung, langkah rekber, dan garansi diisi di Pengaturan
-- [ ] Nickname di sampul NTE-0002 ditutup dan 15 foto lainnya diperiksa
+- [x] Langkah transaksi langsung, langkah rekber, dan garansi diisi di Pengaturan
+- [x] Semua foto NTE-0002 diperiksa; nickname di 3 foto dibiarkan terlihat atas keputusan pemilik
 - [ ] Uji di HP sungguhan, dari beranda sampai WhatsApp
-- [ ] Persetujuan rilis
+- [x] Persetujuan rilis (26 Desember 2026)
 
 ## Tidak dapat diverifikasi di sini
 

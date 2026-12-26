@@ -1,6 +1,6 @@
 # Catatan perubahan
 
-## Belum dirilis
+## 26 Desember 2026
 
 Versi pertama.
 
