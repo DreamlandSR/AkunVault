@@ -5,14 +5,13 @@ Situs: https://akunvault.shop · Dijalankan hanya setelah pemilik menyetujui ril
 ## Rilis pertama
 
 1. **Neon:** pakai cabang utama untuk produksi, dengan bucket privat sendiri.
-2. **Cloudflare:** buat KV dan D1 produksi, lalu ganti ID di `PRODUKSI` pada `cloudflare.config.ts`.
+2. **Cloudflare:** KV dan D1 `akunvault-produksi` sudah dibuat pada 26 Desember 2026, dan migrasi
+   D1 sudah diterapkan. ID-nya ada di `cloudflare.config.ts`. Bila ada migrasi D1 baru:
    ```
-   npx cf kv namespaces create --help
-   npx cf d1 create --help
-   npx cf d1 migrations apply <id D1 produksi> --dir migrasi/d1
+   npx cf d1 migrations apply 6c508cec-7790-4bc6-a49b-fd3e17104e44 --dir migrasi/d1
    ```
 3. **`.env.produksi`:** semua variabel di `.env.example`, ditambah `ALAMAT_SITUS=https://akunvault.shop`
-   dan `KV_NAMESPACE_ID`. Buat `RAHASIA_PASSWORD` dan `RAHASIA_IP` baru; jangan memakai nilai staging.
+   dan `KV_NAMESPACE_ID` (ID KV di `cloudflare.config.ts`). Buat `RAHASIA_PASSWORD` dan `RAHASIA_IP` baru; jangan memakai nilai staging.
 4. **Data:** `npm run db:migrasi:produksi`. Untuk membawa akun dari staging, jalankan
    `npm run cadangan:staging`, lalu pulihkan ke produksi seperti di README.
 5. **Admin:** `npm run admin:buat:produksi`.
