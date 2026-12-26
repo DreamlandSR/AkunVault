@@ -66,6 +66,7 @@ test('isi akun lengkap, dan yang belum diisi disebut', async ({ page }) => {
 		/^Jenis login\s*Belum dicantumkan$/,
 		/^Diperbarui\s*28 Januari 2026$/
 	]);
+	await expect(page.getByRole('heading', { name: 'Deskripsi' })).toBeVisible();
 	await expect(page.locator('.item > li').first()).toHaveText('Item langka contoh 27-0');
 	await page.goto(TOKO + EKSTREM);
 	await expect(baris.nth(1)).toHaveText(/^Rank\s*Legend$/);

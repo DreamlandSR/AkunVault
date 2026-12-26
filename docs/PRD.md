@@ -59,7 +59,7 @@ penyediaan jasa rekber oleh website, dan aplikasi mobile.
 - [ ] Filter rank muncul setelah game dipilih, dan hanya untuk game yang punya rank.
 - [ ] Urutan: terbaru, harga terendah, harga tertinggi.
 - [ ] Bawaan: menampilkan Tersedia dan Dipesan; Terjual muncul lewat filter status.
-- [ ] Pencarian mencakup kode, nama akun, game, dan item langka.
+- [ ] Pencarian mencakup kode, nama akun, game, dan deskripsi.
 - [ ] Filter tersimpan di URL sehingga bisa dibagikan dan tombol kembali berfungsi.
 - [ ] Hasil kosong menyebut filter aktif dan menyediakan tombol untuk menghapusnya.
 
@@ -67,7 +67,7 @@ penyediaan jasa rekber oleh website, dan aplikasi mobile.
 - [ ] Harga, status, dan maksimal 3 keunggulan utama terlihat di layar pertama pada 360 × 640.
 - [ ] Galeri bisa digeser, di-zoom (cubit di HP, klik/tombol di desktop), dan dipakai dengan keyboard.
 - [ ] Foto tampil utuh; tidak ada bagian yang terpotong pada tampilan galeri.
-- [ ] Tampil: kode akun, rank, atribut sesuai game (mis. jumlah skin/hero), item langka, jenis login, tanggal pembaruan.
+- [ ] Tampil: kode akun, rank, atribut sesuai game (mis. jumlah skin/hero), deskripsi, jenis login, tanggal pembaruan.
 - [ ] Informasi yang belum diisi ditulis "Belum dicantumkan", tidak disembunyikan.
 
 **US-04: Tanya lewat WhatsApp.** Sebagai pembeli, saya ingin bertanya tanpa mengetik ulang detail akun.

@@ -123,8 +123,16 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
   sana. Pengiriman ke KV Cloudflare asli belum dicoba.
 - `exceededCpu`: tidak ada; lihat ARSITEKTUR bagian 9.
 
-## T-15: Desain versi 2
+## T-16: Deskripsi dan jenis login
 - Status: review
+- User story: US-03
+- Asal: masukan pemilik
+- Kriteria penerimaan:
+  - [x] "Item langka" menjadi "Deskripsi" di halaman akun dan formulir admin
+  - [x] Formulir akun menjelaskan bila game belum punya daftar jenis login
+
+## T-15: Desain versi 2
+- Status: done
 - User story: US-01, US-02, US-03
 - Asal: masukan pemilik saat melihat staging; dikerjakan sebelum T-14
 - Kriteria penerimaan:

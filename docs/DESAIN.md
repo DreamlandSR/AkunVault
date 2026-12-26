@@ -7,7 +7,7 @@ Pengembangan dari Label Etalase (A). Pemilik menilai versi 1 terlalu datar, sert
 - **Preview:** `docs/design/preview-v2/index.html`. Foto akun asli tidak masuk repo, jadi di salinan repo baru foto NTE-0002 kosong.
 - **Beranda:** judul dan satu kalimat penjelas, satu akun unggulan, lalu akun lain dan cara beli.
 - **Katalog:** baris lebar di desktop, dua kolom di HP. Seluruh kotak adalah tautan. Bila jumlahnya ganjil, akun pertama di HP tampil lebar.
-- **Detail:** nilai rincian rata kiri. Item langka dikelompokkan di bawah baris yang berakhir titik dua.
+- **Detail:** nilai rincian rata kiri. Isi Deskripsi dikelompokkan di bawah baris yang berakhir titik dua.
 - Di HP, halaman detail tidak menampilkan kolom pencarian agar label terlihat penuh pada 360 × 640.
 - Bagian 4 sampai 8 adalah catatan pemilihan arah versi 1 dan tidak lagi menjadi acuan.
 

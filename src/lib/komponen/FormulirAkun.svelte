@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { enhance } from '$app/forms';
+	import { resolve } from '$app/paths';
 	import { MAKS_UNGGULAN } from '#lib/katalog/beranda.ts';
 	import { bacaAngka, ribuan, rupiah } from '#lib/rupiah.ts';
 
@@ -144,7 +145,7 @@
 								value={nilai?.atribut[a.id] ?? ''}
 								{...tanda(kolom)}
 							/>
-							{@render keterangan(kolom)}
+							{@render keterangan(kolom, a.tipe === 'angka' ? 'Angka saja.' : '')}
 						</div>
 					{/each}
 				</div>
@@ -165,6 +166,11 @@
 					{/each}
 				</fieldset>
 				{#if galat?.login}{@render keterangan('login')}{/if}
+			{:else}
+				<p class="bantuan">
+					Jenis login belum bisa dipilih karena {dipilih.nama} belum punya daftarnya.
+					<a href={resolve('/admin/(kelola)/game/[id]', { id: dipilih.id })}>Isi jenis login</a>
+				</p>
 			{/if}
 		{/key}
 
@@ -184,14 +190,17 @@
 			{@render keterangan('keunggulan', 'Paling banyak tiga. Tampil di dekat harga.')}
 		</fieldset>
 		<div class={['isian', galat?.itemLangka && 'isian--error']}>
-			<label for="itemLangka">Item langka</label>
+			<label for="itemLangka">Deskripsi</label>
 			<textarea
 				id="itemLangka"
 				name="itemLangka"
 				rows="5"
 				value={nilai?.itemLangka.join('\n') ?? ''}
 				{...tanda('itemLangka')}></textarea>
-			{@render keterangan('itemLangka', 'Satu item per baris. Pembeli bisa mencarinya.')}
+			{@render keterangan(
+				'itemLangka',
+				'Satu item per baris. Baris yang berakhir titik dua, misalnya "Kendaraan:", menjadi judul bagi baris di bawahnya. Pembeli bisa mencarinya.'
+			)}
 		</div>
 		<div class={['isian', galat?.catatan && 'isian--error']}>
 			<label for="catatan">Catatan</label>
