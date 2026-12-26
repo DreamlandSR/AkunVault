@@ -112,7 +112,7 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Catatan: isi garansi dan rekber menunggu pemilik; halamannya menyebut "belum diisi" sampai ada.
 
 ## T-13: Hitungan, kapasitas, dan cadangan
-- Status: review
+- Status: done
 - User story: KPI
 - Kriteria penerimaan:
   - [x] Kunjungan dan klik dihitung tanpa data pengunjung
@@ -122,6 +122,15 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
   dan KV simulasi. Sembilan tabel dan 64 berkas foto pembeli sama persis, dan situsnya terbuka dari
   sana. Pengiriman ke KV Cloudflare asli belum dicoba.
 - `exceededCpu`: tidak ada; lihat ARSITEKTUR bagian 9.
+
+## T-15: Desain versi 2
+- Status: review
+- User story: US-01, US-02, US-03
+- Asal: masukan pemilik saat melihat staging; dikerjakan sebelum T-14
+- Kriteria penerimaan:
+  - [x] Beranda, katalog, dan detail mengikuti `docs/design/preview-v2/`
+  - [x] Huruf dan isian di HP lebih kecil, target sentuh tetap memenuhi WCAG 2.2 AA
+  - [x] Rincian akun rata kiri
 
 ## T-14: Review, staging, dan rilis
 - Status: todo

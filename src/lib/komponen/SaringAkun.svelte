@@ -50,13 +50,14 @@
 </script>
 
 <button
-	class="tautan buka"
+	class="buka"
 	type="button"
 	aria-expanded={terbuka}
 	aria-controls="saringan"
 	onclick={() => (terbuka = !terbuka)}
 >
 	Saring dan urutkan{jumlahAktif ? ` (${jumlahAktif} aktif)` : ''}
+	<span aria-hidden="true">{terbuka ? 'Tutup' : 'Buka'}</span>
 </button>
 <form
 	id="saringan"
@@ -130,15 +131,25 @@
 <style>
 	.buka {
 		display: none;
-		min-height: 48px;
+		width: 100%;
+		min-height: 44px;
+		align-items: center;
+		justify-content: space-between;
 		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--warna-aksen);
 		font-weight: 700;
-		text-decoration: none;
+		cursor: pointer;
+	}
+	.buka span {
+		color: var(--warna-teks-2);
+		font-weight: 400;
 	}
 	form {
 		display: grid;
 		grid-template-columns: repeat(5, minmax(0, 1fr));
-		gap: var(--s-3);
+		gap: var(--s-4);
 		align-items: start;
 		padding-bottom: var(--s-5);
 	}
@@ -162,13 +173,10 @@
 	.rentang [aria-invalid='true'] {
 		border: 2px solid var(--warna-error);
 	}
-	select:disabled {
-		opacity: 1;
-		color: var(--warna-teks-2);
-	}
 	@media (max-width: 1000px) {
 		form {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--s-3);
 			padding-bottom: var(--s-4);
 		}
 	}
@@ -181,7 +189,7 @@
 	/* Tanpa JavaScript, saringannya selalu terbuka. */
 	@media (max-width: 760px) and (scripting: enabled) {
 		.buka {
-			display: block;
+			display: flex;
 		}
 		form:not(.terbuka) {
 			display: none;

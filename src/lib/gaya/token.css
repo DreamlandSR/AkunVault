@@ -1,26 +1,37 @@
 /* Token desain. Acuan: docs/DESAIN.md bagian 9. */
 :root {
 	/* Warna */
-	--warna-latar: #eef1f0; /* Dinding etalase */
+	--warna-latar: #f1f4f2; /* Dinding etalase */
 	--warna-permukaan: #ffffff; /* Putih label */
+	--warna-lunak: #e7ede9; /* Bidang nonaktif di atas putih */
+	--warna-alas: #12291f; /* Beludru: alas pajang di belakang foto */
+	--warna-alas-2: #1d3a2d; /* Isian di atas beludru */
+	--warna-alas-garis: #6d8c7d;
 	--warna-teks: #14201b; /* Tinta cetak */
-	--warna-teks-2: #52605a; /* Tinta pudar */
+	--warna-teks-2: #4c5a54; /* Tinta pudar */
+	--warna-terang: #f4f8f6; /* Teks di atas beludru */
+	--warna-terang-2: #b7c9c0;
 	--warna-aksen: #0a6b45; /* Hijau transaksi */
 	--warna-aksen-tua: #07502f; /* Hijau transaksi, saat disorot */
-	--warna-garis: #cbd3cf; /* Tepi kaca, pemisah */
+	--warna-garis: #d5ddd9; /* Pemisah */
 	--warna-tepi: #6f7d76; /* Tepi isian dan tali label */
-	--warna-pilih: #dce9e3; /* Baris katalog terpilih */
-	--warna-dipesan: #8a4b00;
+	--warna-tersedia-latar: #ddf0e6;
+	--warna-dipesan: #7d4300;
+	--warna-dipesan-latar: #fbead2;
+	--warna-terjual-latar: #e1e5e3;
 	--warna-error: #a3231b;
 	--warna-fokus: #14201b;
+	/* Bayangan: hanya untuk benda yang terletak di atas benda lain */
+	--bayang-1: 0 1px 2px rgb(18 41 31 / 0.1), 0 6px 16px -8px rgb(18 41 31 / 0.2);
+	--bayang-2: 0 2px 4px rgb(8 22 16 / 0.14), 0 20px 40px -16px rgb(8 22 16 / 0.42);
 	/* Tipografi */
 	--font: 'Schibsted Grotesk Variable', system-ui, sans-serif;
-	--ukuran-1: 0.9375rem; /* 15 */
-	--ukuran-2: 1rem; /* 16 */
-	--ukuran-3: 1.25rem; /* 20 */
-	--ukuran-4: 1.625rem; /* 26 */
-	--ukuran-5: 2rem; /* 32 */
-	--ukuran-6: 2.375rem; /* 38 */
+	--ukuran-1: 0.875rem; /* 14 */
+	--ukuran-2: 0.9375rem; /* 15 */
+	--ukuran-3: 1.125rem; /* 18 */
+	--ukuran-4: 1.375rem; /* 22 */
+	--ukuran-5: 1.75rem; /* 28 */
+	--ukuran-6: 2.125rem; /* 34 */
 	/* Spasi, radius, lebar */
 	--s-1: 4px;
 	--s-2: 8px;
@@ -29,8 +40,24 @@
 	--s-5: 24px;
 	--s-6: 32px;
 	--s-7: 48px;
-	--s-8: 64px;
-	--radius: 3px;
+	--s-8: 72px;
+	--tinggi: 42px; /* Tombol dan isian */
+	--radius: 8px;
+	--radius-besar: 14px;
 	--lebar-konten: 1280px;
 	--lebar-baca: 65ch;
+}
+@media (max-width: 760px) {
+	:root {
+		--ukuran-1: 0.8125rem; /* 13 */
+		--ukuran-2: 0.875rem; /* 14 */
+		--ukuran-3: 1rem; /* 16 */
+		--ukuran-4: 1.125rem; /* 18 */
+		--ukuran-5: 1.25rem; /* 20 */
+		--ukuran-6: 1.375rem; /* 22 */
+		--s-7: 36px;
+		--s-8: 44px;
+		--tinggi: 40px;
+		--radius-besar: 10px;
+	}
 }

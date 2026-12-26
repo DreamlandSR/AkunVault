@@ -9,6 +9,8 @@
 }
 .tema {
 	margin: 0;
+	/* Alas beludru melebar ke tepi layar, termasuk ke bawah bilah gulir. */
+	overflow-x: clip;
 	background: var(--warna-latar);
 	color: var(--warna-teks);
 	font: 400 var(--ukuran-2)/1.5 var(--font);
@@ -21,7 +23,7 @@
 .tema :where(h1, h2, h3, h4) {
 	line-height: 1.2;
 	font-weight: 700;
-	letter-spacing: -0.01em;
+	letter-spacing: -0.015em;
 }
 .tema :where(ul, ol) {
 	list-style: none;
@@ -42,9 +44,9 @@
 	display: block;
 	width: 100%;
 	height: auto;
-	aspect-ratio: 16/9;
+	aspect-ratio: 2/1;
 	object-fit: contain;
-	background: #dde3e0;
+	background: var(--warna-alas);
 }
 .tema .sr {
 	position: absolute;
@@ -68,8 +70,8 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	min-height: 48px;
-	padding: 0 22px;
+	min-height: var(--tinggi);
+	padding: 0 20px;
 	border: 2px solid var(--warna-aksen);
 	border-radius: var(--radius);
 	background: var(--warna-aksen);
@@ -78,6 +80,9 @@
 	text-decoration: none;
 	white-space: nowrap;
 	cursor: pointer;
+	transition:
+		background 0.15s,
+		border-color 0.15s;
 }
 .tema .tombol:hover {
 	background: var(--warna-aksen-tua);
@@ -88,7 +93,7 @@
 	color: var(--warna-aksen);
 }
 .tema .tombol--kedua:hover {
-	background: transparent;
+	background: var(--warna-tersedia-latar);
 	color: var(--warna-aksen-tua);
 }
 .tema .tombol:disabled {
@@ -118,18 +123,29 @@
 		textarea
 	) {
 	width: 100%;
-	min-height: 48px;
-	padding: 0 14px;
+	min-height: var(--tinggi);
+	padding: 0 12px;
 	border: 1px solid var(--warna-tepi);
 	border-radius: var(--radius);
 	background: var(--warna-permukaan);
+}
+.tema select:disabled {
+	opacity: 1;
+	background: var(--warna-lunak);
+	color: var(--warna-teks-2);
+}
+/* iPhone memperbesar halaman bila huruf isian di bawah 16 px. */
+@supports (-webkit-touch-callout: none) {
+	.tema :is(input, select, textarea) {
+		font-size: 16px;
+	}
 }
 .tema ::placeholder {
 	color: var(--warna-teks-2);
 	opacity: 1;
 }
 .tema .isian textarea {
-	padding: var(--s-3) 14px;
+	padding: 10px 12px;
 	line-height: 1.5;
 	resize: vertical;
 }
@@ -205,7 +221,7 @@
 	font-size: var(--ukuran-4);
 }
 .tema .tombol--kecil {
-	min-height: 44px;
+	min-height: 40px;
 	padding: 0 14px;
 }
 .tema .tombol--bahaya {
@@ -269,6 +285,10 @@
 
 /* ---------- Navigasi ---------- */
 .tema .kepala {
+	background: var(--warna-alas);
+	color: var(--warna-terang);
+}
+.tema .kepala > div {
 	display: grid;
 	grid-template-columns: auto minmax(0, 520px) auto;
 	justify-content: space-between;
@@ -279,11 +299,19 @@
 	padding: 18px var(--s-5);
 }
 .tema .logo {
-	font-size: 24px;
+	font-size: 1.5rem;
 	font-weight: 800;
 	letter-spacing: -0.02em;
-	color: var(--warna-teks);
+	color: inherit;
 	text-decoration: none;
+}
+.tema .kepala input {
+	border-color: var(--warna-alas-garis);
+	background: var(--warna-alas-2);
+	color: var(--warna-terang);
+}
+.tema .kepala ::placeholder {
+	color: var(--warna-terang-2);
 }
 .tema .kepala nav {
 	display: flex;
@@ -293,14 +321,26 @@
 	display: flex;
 	align-items: center;
 	min-height: 44px;
+	border-block: 3px solid transparent;
+	color: inherit;
 	font-weight: 600;
-	color: var(--warna-teks);
 	text-decoration: none;
 }
-.tema .kepala nav a:hover,
+.tema .kepala nav a:hover {
+	border-bottom-color: var(--warna-alas-garis);
+}
 .tema .kepala nav [aria-current] {
-	text-decoration: underline;
-	text-decoration-thickness: 2px;
+	border-bottom-color: var(--warna-terang);
+}
+.tema :is(.kepala, .beludru) :focus-visible {
+	outline-color: #fff;
+}
+/* Alas beludru selebar layar: latar baris pertama sebuah grid. */
+.tema .alas {
+	grid-row: 1;
+	grid-column: 1 / -1;
+	margin-inline: calc(50% - 50vw);
+	background: var(--warna-alas);
 }
 .tema .game {
 	display: flex;
@@ -331,8 +371,8 @@
 }
 .tema .kaki {
 	border-top: 1px solid var(--warna-garis);
-	margin-top: var(--s-7);
-	padding: var(--s-5) 0 var(--s-7);
+	margin-top: var(--s-8);
+	padding: var(--s-6) 0 var(--s-7);
 }
 .tema .kaki .wadah {
 	display: flex;
@@ -351,61 +391,84 @@
 	min-height: 44px;
 }
 
-/* ---------- Status ---------- */
+/* ---------- Status: titik dan kata ---------- */
 .tema .status {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 10px 2px 8px;
+	border-radius: 99px;
+	background: var(--warna-tersedia-latar);
+	color: var(--warna-aksen-tua);
+	font-size: 0.8125rem;
 	font-weight: 700;
-	color: var(--warna-aksen);
+}
+.tema .status::before {
+	content: '';
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: currentColor;
 }
 .tema .status--dipesan {
+	background: var(--warna-dipesan-latar);
 	color: var(--warna-dipesan);
 }
 .tema .status--terjual {
+	background: var(--warna-terjual-latar);
 	color: var(--warna-teks);
+}
+.tema .status--terjual::before {
+	background: none;
+	box-shadow: inset 0 0 0 2px currentColor;
 }
 .tema .foto-terjual {
 	filter: grayscale(0.9);
 	opacity: 0.5;
 }
 
-/* ---------- Label harga: unsur khas, menggantung di tepi foto ---------- */
+/* ---------- Label harga: unsur khas. Lubangnya tembus, talinya menempel ke foto ---------- */
 .tema .label {
 	position: relative;
-	padding: 18px 20px 20px 56px;
+	z-index: 1;
+	color: var(--warna-teks);
+	filter: drop-shadow(0 2px 3px rgb(8 22 16 / 0.16)) drop-shadow(0 16px 20px rgb(8 22 16 / 0.22));
+}
+.tema .label__kertas {
+	padding: 22px 24px 24px 60px;
+	border-radius: var(--radius);
 	background: var(--warna-permukaan);
-	clip-path: polygon(30px 0, 100% 0, 100% 100%, 0 100%, 0 30px);
+	clip-path: polygon(32px 0, 100% 0, 100% 100%, 0 100%, 0 32px);
+	mask: radial-gradient(circle at 31px 35px, #0000 8px, #000 8.8px);
 }
-.tema .label::before {
-	content: '';
-	position: absolute;
-	left: 21px;
-	top: 24px;
-	width: 17px;
-	height: 17px;
-	border: 2px solid var(--warna-tepi);
-	border-radius: 50%;
-	background: var(--warna-latar);
+.tema .label :focus-visible {
+	outline-color: var(--warna-fokus);
 }
+/* Tali mendatar ke foto di sampingnya. */
 .tema .label::after {
 	content: '';
 	position: absolute;
-	left: 28.5px;
-	top: 0;
-	width: 2px;
-	height: 25px;
+	left: calc(-1 * var(--jarak-foto));
+	top: 34px;
+	width: calc(var(--jarak-foto) + 24px);
+	height: 2px;
 	background: var(--warna-tepi);
 }
 .tema .label__atas {
 	display: flex;
 	justify-content: space-between;
+	align-items: center;
 	gap: var(--s-3);
+	color: var(--warna-teks-2);
 	font-size: var(--ukuran-1);
 	font-weight: 600;
-	color: var(--warna-teks-2);
 }
 .tema .label__nama {
-	margin-top: var(--s-1);
-	font-size: var(--ukuran-3);
+	margin-top: var(--s-2);
+	font-size: var(--ukuran-4);
 	font-weight: 600;
+	overflow-wrap: anywhere;
 }
 .tema .label__nama a {
 	color: inherit;
@@ -415,144 +478,71 @@
 	text-decoration: underline;
 }
 .tema .harga {
-	font-size: 1.75rem;
+	margin-top: var(--s-1);
+	font-size: 1.375rem;
 	font-weight: 800;
-	line-height: 1.2;
-	letter-spacing: -0.01em;
-	word-spacing: 0.12em;
+	line-height: 1.25;
+	letter-spacing: -0.015em;
+	word-spacing: 0.1em;
 	white-space: nowrap;
+}
+.tema .label .harga {
+	font-size: var(--ukuran-6);
 }
 .tema .label__unggul {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0 18px;
-	margin-top: var(--s-2);
-	color: var(--warna-teks-2);
-}
-
-/* ---------- Tabel atribut ---------- */
-.tema .atribut > div {
-	display: flex;
-	justify-content: space-between;
-	gap: var(--s-4);
-	padding: 10px 0;
-	border-bottom: 1px solid var(--warna-garis);
-}
-.tema .atribut dt {
-	color: var(--warna-teks-2);
-}
-.tema .atribut dd {
-	font-weight: 600;
-	text-align: right;
-}
-
-/* ---------- Katalog: tabel banding (desktop) dan daftar ringkas (HP) ---------- */
-.tema .banding {
-	width: 100%;
-	border-collapse: collapse;
-}
-.tema .banding th {
-	height: 44px;
-	padding: 0 var(--s-3);
-	text-align: left;
-	font-size: var(--ukuran-1);
-	font-weight: 600;
-	color: var(--warna-teks-2);
-}
-.tema .banding td {
-	height: 84px;
-	padding: var(--s-2) var(--s-3);
-	border-top: 1px solid var(--warna-garis);
-}
-.tema .banding td:first-child {
-	width: 136px;
-}
-.tema .banding tbody tr {
-	cursor: pointer;
-}
-.tema .banding tbody tr:hover {
-	background: #e5ebe8;
-}
-.tema .banding tbody tr.terpilih {
-	background: var(--warna-pilih);
-}
-.tema .banding button {
-	display: block;
-	min-height: 44px;
-	padding: 0;
-	border: 0;
-	background: none;
-	text-align: left;
-	cursor: pointer;
-	font-weight: 600;
-	line-height: 1.3;
-}
-.tema .banding button span {
-	display: block;
-	font-size: var(--ukuran-1);
-	font-weight: 400;
-	color: var(--warna-teks-2);
-}
-.tema .banding .angka {
-	text-align: right;
-	font-weight: 700;
-	white-space: nowrap;
-}
-.tema .baris {
 	display: grid;
-	grid-template-columns: 142px minmax(0, 1fr);
-	gap: 14px;
-	align-items: center;
-	padding: var(--s-3) var(--s-4);
+	gap: 2px;
+	margin-top: var(--s-3);
+	padding-top: var(--s-3);
 	border-top: 1px solid var(--warna-garis);
-	color: inherit;
-	text-decoration: none;
-}
-.tema .baris:focus-visible {
-	outline-offset: -3px;
-}
-.tema .baris__atas {
-	display: flex;
-	justify-content: space-between;
-	gap: var(--s-2);
-	font-size: 0.875rem;
 	color: var(--warna-teks-2);
+	overflow-wrap: anywhere;
 }
-.tema .baris__nama {
-	font-weight: 600;
-	line-height: 1.3;
+/* Mulai Rp 10.000.000, ukuran terbesar tidak muat di label. */
+@media (min-width: 761px) {
+	.tema .label .harga--panjang {
+		font-size: 1.625rem;
+	}
 }
-.tema .baris__info {
-	font-size: 0.875rem;
-	color: var(--warna-teks-2);
+@media (max-width: 1000px) {
+	.tema .label::after {
+		left: 30px;
+		top: -18px;
+		width: 2px;
+		height: 50px;
+	}
 }
-.tema .baris__harga {
-	font-size: 1.125rem;
-	font-weight: 800;
-	word-spacing: 0.1em;
-}
-
-/* ---------- Bilah harga di HP ---------- */
-.tema .bilah {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	gap: var(--s-3);
-	padding: var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom));
-	background: var(--warna-permukaan);
-	border-top: 1px solid var(--warna-garis);
-}
-.tema .bilah .status {
-	font-size: var(--ukuran-1);
-}
-.tema .bilah .harga {
-	font-size: 1.3125rem;
+@media (max-width: 760px) {
+	.tema .label__kertas {
+		padding: 12px 14px 14px 44px;
+		clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%, 0 22px);
+		mask: radial-gradient(circle at 22px 25px, #0000 5.5px, #000 6.2px);
+	}
+	.tema .label::after {
+		left: 21.5px;
+		top: -11px;
+		width: 1.5px;
+		height: 33px;
+	}
+	.tema .label__nama {
+		margin-top: 5px;
+		font-size: 1.0625rem;
+	}
+	.tema .label .harga {
+		margin-top: 1px;
+	}
+	.tema .label__unggul {
+		gap: 0;
+		margin-top: var(--s-2);
+		padding-top: var(--s-2);
+		font-size: var(--ukuran-1);
+	}
 }
 
 /* ---------- Halaman bacaan ---------- */
 .tema .dokumen {
 	max-width: var(--lebar-baca);
-	padding: var(--s-4) 0;
+	padding: var(--s-6) 0 0;
 	overflow-wrap: anywhere;
 }
 .tema .dokumen h1 {
@@ -584,10 +574,17 @@
 
 /* ---------- Keadaan kosong ---------- */
 .tema .kosong {
-	padding: var(--s-6) var(--s-4);
-	border-top: 1px solid var(--warna-garis);
+	position: relative;
+	padding: var(--s-5) var(--s-6) var(--s-6);
+	border-radius: var(--radius-besar);
+	background: var(--warna-permukaan);
+	box-shadow: var(--bayang-1);
+}
+.tema .kosong h2 {
+	font-size: var(--ukuran-4);
 }
 .tema .kosong p {
+	overflow-wrap: anywhere;
 	margin: var(--s-1) 0 var(--s-4);
 	max-width: var(--lebar-baca);
 }
@@ -596,32 +593,44 @@
 	.tema .wadah {
 		padding: 0 var(--s-4);
 	}
-	.tema .kepala {
+	.tema .kepala > div {
 		grid-template-columns: 1fr auto;
-		gap: 10px var(--s-4);
-		padding: var(--s-3) var(--s-4);
+		gap: 6px var(--s-4);
+		padding: 6px var(--s-4) 10px;
+	}
+	.tema .logo {
+		font-size: 1.125rem;
 	}
 	.tema .kepala form {
 		grid-column: 1 / -1;
 		order: 3;
 	}
+	.tema .kepala input {
+		padding: 0 var(--s-4);
+		border-color: transparent;
+		border-radius: 99px;
+	}
 	.tema .kepala nav {
-		gap: var(--s-4);
+		gap: 18px;
+	}
+	.tema .kepala nav a {
+		min-height: 40px;
+		border-width: 2px;
 	}
 	.tema .game {
 		gap: 20px;
 		padding: 0 var(--s-4) 10px;
 		margin: 0 calc(-1 * var(--s-4));
 	}
-	/* Foto selebar layar; isi lain memberi jarak tepinya sendiri. */
-	.tema main.wadah {
-		padding: 0;
+	.tema .kaki {
+		padding: 18px 0 var(--s-5);
+		font-size: var(--ukuran-1);
 	}
-	.tema main.wadah > .game {
-		margin: 0;
+	.tema .kosong {
+		padding: var(--s-4) var(--s-4) 20px;
 	}
 	.tema .dokumen {
-		padding-inline: var(--s-4);
+		padding-top: 20px;
 	}
 }
 @media (prefers-reduced-motion: reduce) {

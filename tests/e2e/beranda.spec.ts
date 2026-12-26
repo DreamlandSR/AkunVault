@@ -5,7 +5,7 @@ import { pantau, periksaTampilan } from './periksa.ts';
 pantau();
 
 const buka = (page: Page, k: Keadaan) => page.goto(alamat(k));
-const nama = (page: Page) => page.locator('article h2').allInnerTexts();
+const nama = (page: Page) => page.locator('article :is(h2, h3)').allInnerTexts();
 
 for (const k of Object.keys(KEADAAN) as Keadaan[]) {
 	test(`${k}: lolos axe dan tidak melebar`, async ({ page }) => {
@@ -34,9 +34,9 @@ test('foto utama dan harganya terlihat tanpa menggulir', async ({ page }) => {
 	const utama = page.locator('article').first();
 	await expect(utama.locator('img')).toBeInViewport({ ratio: 1 });
 	await expect(utama.locator('.harga')).toBeInViewport({ ratio: 1 });
-	// Tidak dipotong: foto tegak pun tetap dalam bingkai 16:9.
+	// Tidak dipotong: foto tegak pun tetap dalam bingkai 2:1.
 	const kotak = (await utama.locator('img').boundingBox())!;
-	expect(kotak.width / kotak.height).toBeCloseTo(16 / 9, 1);
+	expect(kotak.width / kotak.height).toBeCloseTo(2, 1);
 });
 
 test('tanpa unggulan: akun terbaru yang tersedia', async ({ page }) => {
@@ -69,6 +69,13 @@ test('pencarian, pilihan game, dan kartu menuju alamat yang benar', async ({ pag
 	await kembali();
 	await page.locator('article img').first().click();
 	await expect(page).toHaveURL(/\/akun\/ml-0002-/);
+	await kembali();
+	// Seluruh kotak bisa ditekan, bukan hanya namanya.
+	await page
+		.locator('article')
+		.nth(1)
+		.click({ position: { x: 20, y: 20 } });
+	await expect(page).toHaveURL(/\/akun\/ml-0001-/);
 });
 
 test('keyboard: tautan lewati, lalu tiap kartu hanya sekali per tujuan', async ({ page }) => {

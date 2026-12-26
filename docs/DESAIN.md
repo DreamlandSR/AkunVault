@@ -1,14 +1,15 @@
 # Desain: AkunVault
-Versi: 1.0 (preview disetujui 24 Desember 2026) · Tanggal: 24 Desember 2026
+Versi: 2.0 (preview disetujui 26 Desember 2026) · Versi pertama: 24 Desember 2026
 
-## 0. Arah terpilih
-**Label Etalase (A) dengan katalog Meja Banding (B)**, dipilih pemilik pada 24 Desember 2026.
-- Beranda, detail, warna, huruf, dan label mengikuti arah A.
-- Katalog desktop: tabel banding dengan foto dan label akun terpilih di samping. Katalog HP: daftar ringkas.
-- Preview: `docs/design/preview/index.html`. Token dan komponen: `docs/design/preview/desain.css`.
+## 0. Arah yang berlaku: Etalase Beludru
+Pengembangan dari Label Etalase (A). Pemilik menilai versi 1 terlalu datar, serta huruf dan isiannya terlalu besar di HP.
+- **Gagasan:** foto dipajang di atas alas hijau tua, seperti beludru di kotak koleksi. Label harga putih menggantung di tepinya.
+- **Preview:** `docs/design/preview-v2/index.html`. Foto akun asli tidak masuk repo, jadi di salinan repo baru foto NTE-0002 kosong.
+- **Beranda:** judul dan satu kalimat penjelas, satu akun unggulan, lalu akun lain dan cara beli.
+- **Katalog:** baris lebar di desktop, dua kolom di HP. Seluruh kotak adalah tautan. Bila jumlahnya ganjil, akun pertama di HP tampil lebar.
+- **Detail:** nilai rincian rata kiri. Item langka dikelompokkan di bawah baris yang berakhir titik dua.
 - Di HP, halaman detail tidak menampilkan kolom pencarian agar label terlihat penuh pada 360 × 640.
-- Saringan harga di aplikasi berupa dua isian, dari dan sampai, sesuai PRD; preview memakai pilihan rentang.
-- Preview katalog memakai "Semua status" untuk memperlihatkan akun Terjual. Di aplikasi, bawaannya Tersedia dan Dipesan sesuai PRD.
+- Bagian 4 sampai 8 adalah catatan pemilihan arah versi 1 dan tidak lagi menjadi acuan.
 
 ## 1. Brief
 - **Subjek:** akun game yang dijual satu penjual, diperlakukan sebagai barang koleksi bernilai.
@@ -24,11 +25,11 @@ Slot inventory, tingkat kelangkaan, label harga, label koleksi museum, nomor kat
 rak, laci brankas, nomor laci, segel, kartu koleksi, tabel statistik karakter, screenshot landscape.
 
 ## 3. Aturan yang berlaku di semua arah
-- Foto tampil utuh dalam bingkai 16:9. Bila rasionya lain, sisa ruang diisi warna polos; foto tidak dipotong.
+- Foto tampil utuh dalam bingkai 2:1, mendekati layar HP mendatar. Bila rasionya lain, sisa ruang diisi warna polos; foto tidak dipotong.
 - Warna aksen hanya untuk aksi utama dan tautan, sehingga tidak bersaing dengan warna screenshot.
 - Status selalu ditulis dengan kata. Akun terjual: foto dipudarkan, kata "Terjual" jelas, tanpa tombol tanya.
 - Di HP, halaman detail punya bilah bawah berisi harga dan tombol.
-- Semua teks isi rata kiri. Harga dan angka dalam tabel rata kanan.
+- Semua teks isi rata kiri, termasuk nilai rincian akun.
 
 ---
 
@@ -227,53 +228,42 @@ Mockup: `docs/design/arah/arah-a.png`, `arah-b.png`, `arah-c.png` (semua isi con
 ---
 
 ## 9. Token final
-Sumber: `docs/design/preview/desain.css`. Di aplikasi disalin ke `src/lib/gaya/token.css` sebagai variabel CSS biasa.
+Sumber: `src/lib/gaya/token.css`.
 
-```css
-:root {
-  /* Warna */
-  --warna-latar: #EEF1F0;       /* Dinding etalase */
-  --warna-permukaan: #FFFFFF;   /* Putih label */
-  --warna-teks: #14201B;        /* Tinta cetak */
-  --warna-teks-2: #52605A;      /* Tinta pudar */
-  --warna-aksen: #0A6B45;       /* Hijau transaksi */
-  --warna-aksen-tua: #07502F;   /* Hijau transaksi, saat disorot */
-  --warna-garis: #CBD3CF;       /* Tepi kaca, pemisah */
-  --warna-tepi: #6F7D76;        /* Tepi isian dan tali label */
-  --warna-pilih: #DCE9E3;       /* Baris katalog terpilih */
-  --warna-dipesan: #8A4B00;
-  --warna-error: #A3231B;
-  --warna-fokus: #14201B;
-  /* Tipografi */
-  --font: "Schibsted Grotesk", system-ui, sans-serif;
-  --ukuran-1: 0.9375rem;  /* 15 */
-  --ukuran-2: 1rem;       /* 16 */
-  --ukuran-3: 1.25rem;    /* 20 */
-  --ukuran-4: 1.625rem;   /* 26 */
-  --ukuran-5: 2rem;       /* 32 */
-  --ukuran-6: 2.375rem;   /* 38 */
-  /* Spasi, radius, lebar */
-  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
-  --radius: 3px;
-  --lebar-konten: 1280px;
-  --lebar-baca: 65ch;
-}
-```
+| Peran | Warna |
+|---|---|
+| Latar halaman, permukaan | `#F1F4F2`, `#FFFFFF` |
+| Alas beludru, isian di atasnya | `#12291F`, `#1D3A2D` |
+| Teks utama, teks kedua | `#14201B`, `#4C5A54` |
+| Teks di atas beludru | `#F4F8F6`, `#B7C9C0` |
+| Aksi utama, saat disorot | `#0A6B45`, `#07502F` |
+| Status Tersedia, Dipesan, Terjual | `#07502F` di `#DDF0E6`, `#7D4300` di `#FBEAD2`, `#14201B` di `#E1E5E3` |
+
+| Ukuran | Desktop | HP (sampai 760 px) |
+|---|---|---|
+| Teks isi, teks kecil | 15, 14 px | 14, 13 px |
+| Judul halaman | 28 px | 20 px |
+| Harga di label | 34 px | 22 px |
+| Tombol dan isian | 42 px | 40 px |
+
+Di iPhone, huruf isian tetap 16 px karena Safari memperbesar halaman bila lebih kecil.
 
 ## 10. Aturan komponen
+- **Alas beludru** (`.alas`, `.beludru`): hanya di belakang kepala halaman, foto utama, dan judul katalog. Garis fokus di atasnya putih.
+- **Bayangan:** `--bayang-1` untuk lembar di atas latar, `--bayang-2` untuk yang menumpang di tepi alas. Tidak untuk hiasan lain.
 - **Tombol utama** (hijau penuh): satu per tampilan, untuk aksi terpenting. **Tombol kedua** (garis tepi): aksi pendukung, termasuk "Tanya ketersediaan" saat status Dipesan. Hapus permanen memakai warna galat dan selalu meminta konfirmasi.
 - **Tautan:** hijau dan bergaris bawah di dalam teks; navigasi tanpa garis kecuali halaman aktif.
-- **Label harga:** hanya untuk akun. Urutan: kode, status, nama, harga, keunggulan. Tali selalu menempel ke foto.
-- **Label utama di beranda:** di samping foto mulai 1001 px, di bawahnya bila lebih sempit. Harga mulai Rp 10.000.000 memakai ukuran lebih kecil agar tidak terpotong.
-- **Katalog:** di atas 1000 px memakai tabel banding; di bawahnya daftar ringkas.
-- **Bilah harga di HP:** status, harga, tombol, dan jam balas di bawahnya. Akun Terjual memakai tautan "Lihat akun tersedia".
+- **Label harga:** hanya untuk akun unggulan dan halaman detail. Urutan: kode, status, nama, harga, keunggulan. Tali mendatar di atas 1000 px, tegak di bawahnya. Harga mulai Rp 10.000.000 memakai ukuran lebih kecil.
+- **Status:** titik dan kata, tidak pernah warna saja.
+- **Cara transaksi:** dua kotak; seluruh kotak bisa ditekan.
+- **Bilah harga di HP:** harga, status, jam balas, dan tombol. Akun Terjual memakai tautan "Lihat akun tersedia".
 - **Foto layar penuh:** latar tinta cetak, tombol berupa kata, tanpa animasi buka. Bilah dan tombol tidak menutupi foto.
-- **Foto:** `object-fit: contain` dalam bingkai 16:9, `height: auto`, tidak pernah dipotong.
+- **Foto:** `object-fit: contain`, `height: auto`, tidak pernah dipotong. Tidak ada teks di atasnya.
 - **Form:** label di atas isian, pesan error tepat di bawahnya dan dihubungkan dengan `aria-describedby`.
 - **Halaman bacaan** (Cara beli, Privasi): satu kolom selebar `--lebar-baca`, kelas `.dokumen`.
 - **Kosong:** sebutkan keadaannya dan beri satu aksi.
 - **Ikon:** tidak ada. Semua aksi memakai kata.
-- **Admin:** memakai token dan komponen yang sama, lebih padat, tanpa label gantung.
+- **Admin:** memakai token dan komponen yang sama, tanpa beludru dan label gantung.
 
 ## 11. Aturan penulisan UI
 - Huruf kapital hanya di awal kalimat dan nama. Tombol berupa kata kerja: "Simpan akun", "Terbitkan", "Tandai sudah diperiksa".
@@ -282,7 +272,7 @@ Sumber: `docs/design/preview/desain.css`. Di aplikasi disalin ke `src/lib/gaya/t
 - Data yang belum ada ditulis "Belum dicantumkan". Harga ditulis `Rp 1.250.000`.
 
 ## 12. Larangan
-Hitam-emas, gradien, glassmorphism, bayangan pada kartu, warna kelangkaan, emoji sebagai ikon, animasi masuk saat digulir, teks di atas foto, dan angka atau testimoni karangan.
+Hitam-emas, gradien, glassmorphism, warna kelangkaan, emoji sebagai ikon, animasi masuk saat digulir, teks di atas foto, dan angka atau testimoni karangan.
 
 ## 13. Checklist per halaman
 - [ ] Cocok dengan preview di 390 dan 1440 px
