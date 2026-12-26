@@ -12,19 +12,25 @@
 		{
 			nama: 'caraLangsung',
 			label: 'Cara beli: transaksi langsung',
-			bantuan: 'Langkah yang dilakukan pembeli. Satu langkah per baris.'
+			bantuan:
+				'Langkah yang dilakukan pembeli. Satu langkah per baris; nomornya ditambahkan otomatis.'
 		},
 		{
 			nama: 'caraRekber',
 			label: 'Cara beli: lewat rekber',
-			bantuan: 'Sebutkan penyedia rekber dan siapa yang membayar biayanya.'
+			bantuan: 'Satu langkah per baris. Sebutkan penyedia rekber dan siapa yang membayar biayanya.'
 		},
 		{
 			nama: 'garansi',
 			label: 'Ketentuan garansi',
 			bantuan: 'Apa yang ditanggung, berapa lama, dan apa yang membatalkannya.'
 		},
-		{ nama: 'privasi', label: 'Kebijakan privasi', bantuan: 'Ditampilkan di halaman Privasi.' }
+		{
+			nama: 'privasi',
+			label: 'Kebijakan privasi: tambahan',
+			bantuan:
+				'Boleh kosong. Penjelasan utamanya sudah ada di halaman Kebijakan privasi; isian ini tampil di bawahnya.'
+		}
 	] as const;
 </script>
 

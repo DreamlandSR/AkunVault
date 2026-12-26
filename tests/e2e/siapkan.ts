@@ -29,10 +29,10 @@ if (keadaan !== 'kosong') {
 		nomorWa: '6280000000000',
 		jamBuka: '07:00',
 		jamTutup: '22:00',
-		caraLangsung: '',
-		caraRekber: '',
+		caraLangsung: '1. Langkah langsung satu\n2. Langkah langsung dua',
+		caraRekber: 'Langkah rekber satu',
 		garansi: 'Garansi contoh baris satu.\nGaransi contoh baris dua.',
-		privasi: ''
+		privasi: 'Tambahan privasi contoh.'
 	};
 	const isi = [
 		{ key: 'ringkasan:v1', value: JSON.stringify(ringkasan) },

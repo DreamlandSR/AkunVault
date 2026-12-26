@@ -50,8 +50,8 @@ test('kosong: menyebut keadaannya dan memberi satu aksi', async ({ page }) => {
 	await buka(page, 'kosong');
 	await expect(page.getByRole('heading', { name: 'Belum ada akun yang dijual' })).toBeVisible();
 	await expect(page.getByRole('navigation', { name: 'Pilih game' })).toHaveCount(0);
-	await page.getByRole('link', { name: 'Baca cara beli' }).click();
-	await expect(page.locator('#cara-beli')).toBeInViewport();
+	await page.getByRole('link', { name: 'Baca cara beli', exact: true }).click();
+	await expect(page).toHaveURL(/\/cara-beli$/);
 });
 
 test('pencarian, pilihan game, dan kartu menuju alamat yang benar', async ({ page }) => {
