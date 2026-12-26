@@ -32,9 +32,12 @@ export type Ringkasan = { versi: 1; game: GamePublik[]; akun: AkunRingkas[] };
 /** Isi halaman detail satu akun. */
 export type AkunDetail = Omit<AkunRingkas, 'sampul'> & {
 	namaGame: string;
+	/** Game ini punya daftar rank, jadi rank null berarti belum diisi. */
+	adaRank: boolean;
 	catatan: string;
 	jenisLogin: string[];
-	atribut: { label: string; nilai: string }[];
+	/** Semua atribut gamenya. Nilai null berarti belum diisi penjual. */
+	atribut: { label: string; nilai: string | null }[];
 	/** Foto pertama adalah sampulnya. */
 	foto: FotoPublik[];
 };

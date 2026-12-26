@@ -57,6 +57,7 @@
 		"@neondatabase/serverless": "^1.2.2",
 		"aws4fetch": "^1.0.20",
 		"drizzle-orm": "^0.45.4",
+		"photoswipe": "^5.4.4",
 		"valibot": "^1.6.0"
 	}
 }

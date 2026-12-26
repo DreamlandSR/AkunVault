@@ -202,7 +202,10 @@
 				maxlength="2000"
 				value={nilai?.catatan ?? ''}
 				{...tanda('catatan')}></textarea>
-			{@render keterangan('catatan', 'Boleh kosong.')}
+			{@render keterangan(
+				'catatan',
+				'Boleh kosong. Tampil di halaman akun, jadi jangan tulis catatan pribadi di sini.'
+			)}
 		</div>
 		<label class="centang">
 			<input type="checkbox" name="unggulan" value="ya" checked={nilai?.unggulan} />

@@ -103,7 +103,7 @@ Aturan:
 | Kunci | Isi |
 |---|---|
 | `ringkasan:v1` | Beranda dan katalog: akun terbit dari game aktif yang punya foto diperiksa, beserta daftar gamenya |
-| `akun:v1:<KODE>` | Detail satu akun |
+| `akun:v1:<KODE>` | Detail satu akun, termasuk atribut gamenya yang belum diisi (nilai `null`) |
 | `toko:v1` | Nomor WhatsApp, jam balas, cara beli, garansi, privasi |
 | `foto:<kunci_publik>:480`, `:960`, `:1920` | WebP yang sudah diblur |
 | `og:<kunci_publik>` | JPEG 1200 × 630 untuk pratinjau tautan; dibuat untuk setiap foto supaya sampul bisa diganti kapan saja |
@@ -116,7 +116,7 @@ Aturan:
 |---|---|
 | `GET /` | Akun unggulan, pencarian, pilihan game |
 | `GET /katalog` | Query: `q`, `game`, `min`, `maks`, `rank`, `status`, `urut`, `hal` |
-| `GET /akun/[slug]` | Detail. Dicari lewat kode; slug lama dialihkan ke slug terbaru |
+| `GET /akun/[slug]` | Detail. Dicari lewat kode; slug lama dialihkan (307) ke slug terbaru |
 | `GET /cara-beli`, `GET /privasi` | Isi dari pengaturan |
 | `GET /foto/[kunci]/[ukuran]` | Foto publik; ukuran selain daftar resmi ditolak |
 | `POST /api/hitung` | `{kode, jenis}`; hanya menambah hitungan, tanpa cookie |

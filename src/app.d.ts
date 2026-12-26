@@ -5,6 +5,10 @@ declare global {
 		interface Locals {
 			admin: AdminMasuk | null;
 		}
+		interface PageState {
+			/** Foto sedang dibuka layar penuh. */
+			galeri?: boolean;
+		}
 	}
 }
 
