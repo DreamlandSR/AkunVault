@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import EtalaseAkun from '#lib/komponen/EtalaseAkun.svelte';
 	import KartuAkun from '#lib/komponen/KartuAkun.svelte';
 	import PilihGame from '#lib/komponen/PilihGame.svelte';
 	import Pratinjau from '#lib/komponen/Pratinjau.svelte';
@@ -18,30 +19,28 @@
 	foto={utama && { data: utama.sampul, alt: `Foto akun ${utama.kode}` }}
 />
 
-<h1 class="sr">Akun game yang dijual</h1>
-{#if data.game.length}<PilihGame game={data.game} />{/if}
+<section class="pembuka">
+	<div class="alas"></div>
+	<div class="beludru">
+		<div class="teks">
+			<div class="judul">
+				<h1>Akun game yang dijual</h1>
+				<p>Lihat isinya lewat foto, lalu tanya penjualnya di WhatsApp.</p>
+			</div>
+			{#if data.game.length}<div class="pilih"><PilihGame game={data.game} /></div>{/if}
+		</div>
+		{#if utama}<div class="utama"><KartuAkun akun={utama} /></div>{/if}
+	</div>
+</section>
 
 {#if utama}
-	<KartuAkun
-		akun={utama}
-		utama
-		ukuran="(max-width: 1000px) 100vw, (max-width: 1280px) calc(100vw - 398px), 882px"
-	/>
-	{#if lain.length}
-		<section class="lain" aria-label="Akun lainnya">
-			{#each lain as a, i (a.kode)}
-				<KartuAkun
-					akun={a}
-					ukuran={i % 2
-						? '(max-width: 760px) 100vw, (max-width: 1280px) 42vw, 500px'
-						: '(max-width: 760px) 100vw, (max-width: 1280px) 58vw, 700px'}
-				/>
-			{/each}
-		</section>
-	{/if}
-	<p class="semua">
-		<a class="tombol tombol--kedua" href={resolve('/(publik)/katalog')}>Bandingkan semua akun</a>
-	</p>
+	<section class="lain">
+		<div class="judul-bagian">
+			{#if lain.length}<h2>Akun lainnya</h2>{/if}
+			<a href={resolve('/(publik)/katalog')}>Lihat semua di katalog</a>
+		</div>
+		{#if lain.length}<EtalaseAkun akun={lain} judul="h3" />{/if}
+	</section>
 {:else if data.adaTerjual}
 	<section class="kosong">
 		<h2>Semua akun sudah terjual</h2>
@@ -79,44 +78,96 @@
 </section>
 
 <style>
-	.lain {
+	.pembuka {
 		display: grid;
-		grid-template-columns: 7fr 5fr;
-		gap: 44px var(--s-6);
-		align-items: start;
-		margin: 44px 0 var(--s-5);
 	}
-	.semua {
-		margin-top: var(--s-5);
+	.beludru {
+		position: relative;
+		grid-area: 1 / 1;
+		min-width: 0;
+		padding-top: var(--s-4);
+		color: var(--warna-terang);
 	}
-	.kosong h2 {
+	.teks {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: end;
+		justify-content: space-between;
+		gap: var(--s-4) var(--s-6);
+		margin-bottom: var(--s-5);
+	}
+	.pilih {
+		min-width: 0;
+	}
+	h1 {
+		font-size: var(--ukuran-6);
+		font-weight: 600;
+	}
+	.judul p {
+		margin-top: var(--s-1);
+		color: var(--warna-terang-2);
+		font-size: 1rem;
+		text-wrap: balance;
+	}
+	/* Tanpa akun unggulan, keterangannya menumpang di tepi alas. */
+	.pembuka:not(:has(.utama)) .beludru {
+		padding-bottom: 40px;
+	}
+	.kosong {
+		margin-top: -40px;
+		box-shadow: var(--bayang-2);
+	}
+	.lain {
+		margin-top: 80px;
+	}
+	.judul-bagian {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--s-2) var(--s-5);
+		margin-bottom: var(--s-3);
+	}
+	.judul-bagian h2 {
 		font-size: var(--ukuran-4);
+	}
+	.judul-bagian a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 40px;
+		font-weight: 600;
 	}
 	.cara {
 		display: grid;
 		grid-template-columns: 4fr 8fr;
 		gap: var(--s-5) var(--s-6);
 		margin-top: var(--s-8);
-		padding-top: var(--s-6);
-		border-top: 1px solid var(--warna-garis);
 	}
 	.cara h2 {
 		font-size: var(--ukuran-5);
+		font-weight: 600;
 	}
 	.cara ol {
 		counter-reset: n;
-		display: grid;
-		gap: var(--s-4);
-		max-width: var(--lebar-baca);
 	}
 	.cara li {
 		counter-increment: n;
 		display: grid;
-		grid-template-columns: 32px 1fr;
+		grid-template-columns: 44px 1fr;
+		align-items: baseline;
+		padding: var(--s-3) 0;
+		border-bottom: 1px solid var(--warna-garis);
+		font-size: 1rem;
+	}
+	.cara li:first-child {
+		padding-top: 0;
 	}
 	.cara li::before {
-		content: counter(n) '.';
+		content: counter(n);
+		color: var(--warna-aksen);
+		font-size: var(--ukuran-5);
 		font-weight: 800;
+		line-height: 1;
 	}
 	.catatan {
 		margin-top: var(--s-4);
@@ -124,36 +175,60 @@
 		white-space: pre-line;
 		overflow-wrap: anywhere;
 	}
-	@media (min-width: 761px) {
-		.kosong {
-			padding-inline: 0;
-		}
-	}
 	@media (max-width: 1000px) {
+		/* Alas berhenti di tengah label. */
+		.pembuka:has(.utama) .alas {
+			margin-bottom: 110px;
+		}
 		.lain {
-			grid-template-columns: 1fr 1fr;
-			gap: var(--s-6) var(--s-5);
+			margin-top: var(--s-6);
 		}
 	}
 	@media (max-width: 760px) {
-		.lain {
-			display: block;
-			margin: 0;
+		.beludru {
+			display: flex;
+			flex-direction: column;
+			padding-top: 0;
 		}
-		.semua {
-			margin-top: 0;
-			padding: 0 var(--s-4);
+		.teks {
+			display: contents;
 		}
-		.semua .tombol {
-			width: 100%;
+		.judul {
+			order: 1;
+			padding: var(--s-3) 0;
+		}
+		.utama {
+			order: 2;
+		}
+		h1 {
+			font-size: var(--ukuran-5);
+			font-weight: 700;
+		}
+		.judul p {
+			margin-top: 2px;
+			font-size: var(--ukuran-1);
+		}
+		.judul-bagian a {
+			font-size: var(--ukuran-1);
 		}
 		.cara {
 			display: block;
-			margin: var(--s-7) var(--s-4) 0;
 		}
 		.cara h2 {
-			margin-bottom: var(--s-4);
-			font-size: var(--ukuran-4);
+			margin-bottom: 10px;
+			font-weight: 700;
+		}
+		.cara li {
+			grid-template-columns: 28px 1fr;
+			padding: 9px 0;
+			font-size: inherit;
+		}
+		.cara li::before {
+			font-size: 1.125rem;
+		}
+		.catatan {
+			margin-top: 10px;
+			font-size: var(--ukuran-1);
 		}
 	}
 </style>

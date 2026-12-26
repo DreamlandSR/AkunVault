@@ -12,7 +12,6 @@ export const load: PageServerLoad = async ({ url }) => {
 	// Rank dari game lain, misalnya sisa pilihan sebelumnya, tidak dipakai.
 	if (game && !game.rank.includes(saringan.rank)) saringan.rank = '';
 
-	const punyaRank = new Set(ringkasan.game.filter((g) => g.rank.length).map((g) => g.slug));
 	const { akun, ...hasil } = saringAkun(ringkasan, saringan);
 	return {
 		...hasil,
@@ -27,11 +26,12 @@ export const load: PageServerLoad = async ({ url }) => {
 			kode: a.kode,
 			slug: a.slug,
 			nama: a.nama,
+			namaGame: ringkasan.game.find((g) => g.slug === a.game)?.nama ?? a.game,
+			rank: a.rank,
 			harga: a.harga,
 			status: a.status,
 			keunggulan: a.keunggulan,
-			sampul: a.sampul,
-			rank: a.rank ?? (punyaRank.has(a.game) ? 'Belum dicantumkan' : 'Tidak ada')
+			sampul: a.sampul
 		}))
 	};
 };

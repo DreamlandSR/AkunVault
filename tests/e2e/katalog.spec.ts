@@ -6,8 +6,7 @@ pantau();
 
 const KATALOG = `${alamat('unggulan')}/katalog`;
 const diHp = () => test.info().project.name === 'hp';
-/** Tabel di desktop, daftar ringkas di HP; hanya satu yang tampil. */
-const baris = (page: Page) => page.locator('.banding tbody tr:visible, .baris:visible');
+const baris = (page: Page) => page.locator('article');
 const jumlah = (page: Page) => page.getByRole('status');
 
 async function buka(page: Page, query = '') {
@@ -109,23 +108,24 @@ test('halaman berikutnya membawa saringan', async ({ page }) => {
 	await expect(page.getByRole('link', { name: 'Berikutnya' })).toHaveCount(0);
 });
 
-test('memilih akun: panel di desktop, langsung ke detail di HP', async ({ page }) => {
+test('seluruh kotak akun membuka detailnya', async ({ page }) => {
 	await buka(page);
-	const kedua = baris(page).nth(1);
-	if (diHp()) {
-		await kedua.click();
-		await expect(page).toHaveURL(/\/akun\/nte-0014-/);
-		return;
-	}
-	const panel = page.getByRole('complementary', { name: 'Akun terpilih' });
-	await expect(panel).toContainText('ML-0015');
-	// Seluruh baris bisa diklik, bukan hanya namanya.
-	// "force" karena area klik tombolnya memang menutupi sel itu.
-	await kedua.locator('td').last().click({ force: true });
-	await expect(panel).toContainText('NTE-0014');
-	await expect(kedua.getByRole('button')).toHaveAttribute('aria-pressed', 'true');
-	await panel.getByRole('link', { name: 'Lihat isi akun' }).click();
+	await baris(page)
+		.nth(1)
+		.click({ position: { x: 20, y: 20 } });
 	await expect(page).toHaveURL(/\/akun\/nte-0014-/);
+});
+
+test('di HP dua kolom, dan akun pertama lebar bila jumlahnya ganjil', async ({ page }) => {
+	test.skip(!diHp());
+	const lebar = async (i: number) => (await baris(page).nth(i).boundingBox())!.width;
+	await page.goto(`${KATALOG}?status=terjual`);
+	await expect(baris(page)).toHaveCount(3);
+	expect(await lebar(0)).toBeGreaterThan(300);
+	expect(await lebar(1)).toBeLessThan(170);
+	await page.goto(KATALOG);
+	await expect(baris(page)).toHaveCount(24);
+	expect(await lebar(0)).toBeLessThan(170);
 });
 
 test('toko kosong', async ({ page }) => {
@@ -138,10 +138,10 @@ test.describe('tanpa JavaScript', () => {
 	test.use({ javaScriptEnabled: false });
 	test('saringan dan semua tautan tetap bisa dipakai', async ({ page }) => {
 		await page.goto(KATALOG);
-		await expect(page.locator('.baris').first()).toBeVisible();
+		await expect(page.locator('article').first()).toBeVisible();
 		await page.getByLabel('Status').selectOption('Terjual');
 		await page.getByRole('button', { name: 'Terapkan' }).click();
 		await expect(page).toHaveURL(/status=terjual/);
-		await expect(page.locator('.baris')).toHaveCount(3);
+		await expect(page.locator('article')).toHaveCount(3);
 	});
 });

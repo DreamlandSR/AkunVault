@@ -15,6 +15,7 @@
 	);
 
 	let geser: HTMLDivElement;
+	let kecil = $state<HTMLDivElement>();
 	let nomor = $state(0);
 	let galeri: ReturnType<typeof bukaGaleri> | undefined;
 	let memuat = false;
@@ -64,6 +65,12 @@
 		}
 	}
 
+	// Foto kecil yang sedang tampil selalu terlihat di deretnya.
+	$effect(() => {
+		const t = kecil?.children[nomor] as HTMLElement | undefined;
+		if (kecil && t)
+			kecil.scrollTo({ left: t.offsetLeft - (kecil.clientWidth - t.offsetWidth) / 2 });
+	});
 	$effect(() => {
 		if (!page.state.galeri) galeri?.close();
 	});
@@ -83,7 +90,7 @@
 			<img
 				src={alamatFoto(f.kunci, 960)}
 				srcset={sumberFoto(f)}
-				sizes="(max-width: 1000px) 100vw, (max-width: 1280px) calc(100vw - 408px), 872px"
+				sizes="(max-width: 1000px) 100vw, (max-width: 1280px) calc(100vw - 464px), 816px"
 				width={f.lebar}
 				height={f.tinggi}
 				alt=""
@@ -95,7 +102,7 @@
 	{/each}
 </div>
 {#if foto.length > 1}
-	<div class="kecil">
+	<div class="kecil" bind:this={kecil}>
 		{#each daftar as f, i (f.kunci)}
 			<button
 				type="button"
@@ -108,19 +115,24 @@
 		{/each}
 	</div>
 {/if}
-<p class="hitung redup">
+<p class="hitung">
 	{#if foto.length > 1}
 		<span aria-live="polite">Foto {nomor + 1} dari {foto.length}.</span>
-		Geser untuk foto lain, tekan untuk memperbesar.
-	{:else}Tekan foto untuk memperbesar.{/if}
+		<span class="petunjuk">Geser untuk foto lain, tekan untuk memperbesar.</span>
+	{:else}<span class="petunjuk">Tekan foto untuk memperbesar.</span>{/if}
 </p>
 
 <style>
 	.geser {
 		display: flex;
+		border-radius: var(--radius);
 		overflow-x: auto;
 		scroll-snap-type: x mandatory;
 		scrollbar-width: none;
+		box-shadow: 0 24px 40px -20px #000;
+	}
+	.geser img {
+		background: #0c1d16;
 	}
 	.geser a {
 		flex: 0 0 100%;
@@ -140,33 +152,73 @@
 		box-shadow: inset 0 0 0 3px var(--warna-fokus);
 	}
 	.kecil {
+		position: relative;
 		display: grid;
 		grid-template-columns: repeat(8, 1fr);
 		gap: var(--s-2);
-		margin-top: var(--s-2);
+		margin-top: var(--s-3);
 	}
 	.kecil button {
 		padding: 0;
 		border: 0;
+		border-radius: 5px;
+		overflow: hidden;
 		background: none;
 		cursor: pointer;
 	}
-	.kecil [aria-pressed='true'] {
-		outline: 3px solid var(--warna-teks);
+	.kecil img {
+		opacity: 0.72;
 	}
-	.kecil button:focus-visible {
-		outline: 3px solid var(--warna-aksen);
-		outline-offset: 2px;
+	.kecil button:hover img,
+	.kecil [aria-pressed='true'] img {
+		opacity: 1;
+	}
+	.kecil [aria-pressed='true'] {
+		box-shadow:
+			0 0 0 2px var(--warna-alas),
+			0 0 0 4px var(--warna-terang);
 	}
 	.hitung {
-		padding: var(--s-2) 0;
+		margin-top: var(--s-3);
+		color: var(--warna-terang-2);
+		font-size: var(--ukuran-1);
 	}
 	@media (max-width: 1000px) {
-		.kecil {
-			display: none;
-		}
+		/* Tali label lewat di kiri keterangan ini. */
 		.hitung {
-			padding-inline: var(--s-4);
+			padding-left: 58px;
+		}
+	}
+	@media (max-width: 760px) {
+		.geser {
+			margin-inline: calc(-1 * var(--s-4));
+			border-radius: 0;
+			box-shadow: none;
+		}
+		.kecil {
+			display: flex;
+			gap: 6px;
+			margin: 6px calc(-1 * var(--s-4)) 0;
+			padding: 4px var(--s-4);
+			overflow-x: auto;
+			scrollbar-width: none;
+		}
+		.kecil button {
+			flex: none;
+			width: 74px;
+		}
+		/* Di baris teratas, antara "Kembali ke katalog" dan "Bagikan". */
+		.hitung {
+			position: absolute;
+			inset: 0 68px auto 140px;
+			margin: 0;
+			padding: 0;
+			line-height: 40px;
+			text-align: center;
+			pointer-events: none;
+		}
+		.petunjuk {
+			display: none;
 		}
 	}
 </style>

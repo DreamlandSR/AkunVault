@@ -30,4 +30,4 @@ Galeri akun game untuk dijual. Pembeli tanpa login; satu admin. UI dan dokumen b
 
 ## Dokumen acuan
 - docs/PRD.md, docs/ARSITEKTUR.md, docs/DESAIN.md, docs/TASKS.md
-- Semua UI mengikuti docs/DESAIN.md; preview acuan di docs/design/preview/.
+- Semua UI mengikuti docs/DESAIN.md; preview acuan di docs/design/preview-v2/.

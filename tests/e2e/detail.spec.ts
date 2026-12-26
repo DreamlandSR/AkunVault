@@ -58,15 +58,15 @@ test('bilah di HP tidak menutupi akhir halaman', async ({ page }) => {
 
 test('isi akun lengkap, dan yang belum diisi disebut', async ({ page }) => {
 	await page.goto(TOKO + TERSEDIA);
-	const baris = page.locator('.atribut > div');
+	const baris = page.locator('.fakta > div');
 	await expect(baris).toHaveText([
 		/^Game\s*Neverness To Everness$/,
 		/^Skin\s*1\.142$/,
 		/^Hero\s*Belum dicantumkan$/,
 		/^Jenis login\s*Belum dicantumkan$/,
-		/^Item langka\s*Item langka contoh 27-0/,
 		/^Diperbarui\s*28 Januari 2026$/
 	]);
+	await expect(page.locator('.item > li').first()).toHaveText('Item langka contoh 27-0');
 	await page.goto(TOKO + EKSTREM);
 	await expect(baris.nth(1)).toHaveText(/^Rank\s*Legend$/);
 });
@@ -87,7 +87,7 @@ test('pesan WhatsApp mengikuti cara transaksi', async ({ page }) => {
 		const harga = (await page.locator('.bilah .harga').boundingBox())!;
 		const t = (await tanya(page).boundingBox())!;
 		expect(t.x).toBeGreaterThan(harga.x + harga.width);
-		expect(t.y).toBeLessThan(harga.y);
+		expect(t.y).toBeLessThan(harga.y + harga.height);
 	}
 });
 
@@ -100,9 +100,13 @@ for (const [jam, diLuar] of [
 		await page.goto(TOKO + TERSEDIA);
 		const teks = page.locator(diHp() ? '.jam' : '.beli');
 		await expect(teks).toContainText(
-			diHp() && diLuar ? 'balasan menyusul' : 'Dibalas pukul 07.00–22.00 WIB'
+			diHp()
+				? diLuar
+					? 'balasan menyusul'
+					: 'dibalas 07.00–22.00'
+				: 'Dibalas pukul 07.00–22.00 WIB'
 		);
-		await expect(page.getByText(/di luar jam balas/i)).toHaveCount(diLuar ? 2 : 0);
+		await expect(page.getByText(/di luar jam balas/i)).toHaveCount(diLuar ? 1 : 0);
 		await expect(tanya(page)).toHaveAttribute('href', /wa\.me/);
 	});
 }
