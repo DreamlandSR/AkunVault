@@ -74,23 +74,24 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Catatan: Diuji di staging, termasuk sentuhan dan piksel hasil terbit. Tersisa: uji di HP oleh pemilik. Route foto publik `/foto/[kunci]/[ukuran]` ikut dibuat di sini.
 
 ## T-09: Tampilan dasar dan beranda
-- Status: review
+- Status: done
 - User story: US-01
 - Kriteria penerimaan:
   - [x] Token dan komponen sesuai DESAIN.md
   - [x] Beranda sesuai preview, termasuk keadaan tanpa akun unggulan
 - Catatan: E2E dan axe dipasang di tugas ini, termasuk ke CI.
 - Hasil: beranda diisi sampai 5 akun: unggulan dulu (paling banyak 9), lalu akun terbaru yang tersedia. Akun terjual tidak tampil di beranda.
-- Sementara: `/katalog`, `/akun/[slug]`, dan `/privasi` berisi "sedang disiapkan" sampai T-10, T-11, dan T-12.
+- Sementara: `/akun/[slug]` dan `/privasi` berisi "sedang disiapkan" sampai T-11 dan T-12.
 
 ## T-10: Katalog
-- Status: todo
+- Status: review
 - User story: US-02
 - Kriteria penerimaan:
-  - [ ] Semua filter, pencarian, dan urutan tersimpan di URL
-  - [ ] Tabel banding dan daftar ringkas sesuai preview
-  - [ ] Hasil kosong menyebut filter aktif
-  - [ ] Halaman ukur sementara `src/routes/uji-cpu` dihapus
+  - [x] Semua filter, pencarian, dan urutan tersimpan di URL
+  - [x] Tabel banding dan daftar ringkas sesuai preview
+  - [x] Hasil kosong menyebut filter aktif
+  - [x] Halaman ukur sementara `src/routes/uji-cpu` dihapus
+- Hasil: CPU diukur ulang di staging; keputusannya di ARSITEKTUR bagian 9.
 
 ## T-11: Detail akun, galeri, dan WhatsApp
 - Status: todo
@@ -116,6 +117,7 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
   - [ ] Kunjungan dan klik dihitung tanpa data pengunjung
   - [ ] Peringatan muncul saat kapasitas 80%
   - [ ] Cadangan bisa dipulihkan, dibuktikan sekali
+- Dari T-10: periksa lagi apakah ada `exceededCpu` di log; lihat ARSITEKTUR bagian 9.
 
 ## T-14: Review, staging, dan rilis
 - Status: todo

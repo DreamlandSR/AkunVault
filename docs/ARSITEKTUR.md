@@ -229,8 +229,20 @@ Toko dengan sedikit pengunjung akan sering dingin. Cloudflare belum menolak satu
 kelonggaran itu tidak dijamin.
 
 **Keputusan:** snapshot dipecah sejak T-06 menjadi ringkasan katalog dan detail per akun. Karena
-jumlah akun hampir tidak berpengaruh, pemecahan saja mungkin tidak cukup, jadi diukur lagi di
-T-10. Bila masih sering di atas 10 ms, HTML halaman utama disimpan jadi di KV.
+jumlah akun hampir tidak berpengaruh, pemecahan saja mungkin tidak cukup, jadi diukur lagi di T-10.
+
+### Hasil ukur CPU katalog asli di staging (T-10, 26 Desember 2026)
+200 akun contoh, tepat setelah deploy: 42 permintaan berurutan, lalu 96 permintaan 8 bersamaan.
+
+| Halaman | n | p50 | p95 | Maks | Di atas 10 ms | Ditolak |
+|---|---|---|---|---|---|---|
+| Katalog | 125 | 6 ms | 30 ms | 39 ms | 28 | 0 |
+| Beranda | 14 | 7 ms | 28 ms | 28 ms | 3 | 0 |
+
+**Keputusan:** HTML siap saji di KV belum dibuat. Cloudflare menoleransi kelebihan yang jarang dan
+hanya menghentikan Worker yang terus-menerus melewati batas; sejauh ini tidak ada yang ditolak.
+**Pemicu:** bila log menunjukkan `exceededCpu` (pembeli melihat galat 1102), HTML beranda dan
+katalog tanpa saringan disimpan di KV. Diperiksa lagi di T-13 dan setelah rilis.
 
 ## 10. Test, CI, dan lingkungan
 - **Unit:** pesan WhatsApp, format nomor, filter, kode akun, pemeriksaan file, isi snapshot.

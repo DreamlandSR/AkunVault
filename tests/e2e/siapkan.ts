@@ -11,7 +11,7 @@ rmSync(folder, { recursive: true, force: true });
 
 if (keadaan !== 'kosong') {
 	const unggulan = keadaan === 'unggulan';
-	const ringkasan = buatRingkasanContoh(12);
+	const ringkasan = buatRingkasanContoh(unggulan ? 30 : 12);
 	ringkasan.akun.forEach((a, i) => {
 		a.unggulan = unggulan && i < 3;
 		if (i === 1) a.status = 'dipesan';
@@ -22,8 +22,8 @@ if (keadaan !== 'kosong') {
 		harga: 1_000_000_000,
 		sampul: { ...ringkasan.akun[2].sampul, lebar: 1080, tinggi: 1920 }
 	});
-	ringkasan.akun[11].harga = 125_000_000;
-	ringkasan.akun[10].harga = 9_999_999;
+	ringkasan.akun.at(-3)!.harga = 125_000_000;
+	ringkasan.akun.at(-4)!.harga = 9_999_999;
 	ringkasan.akun.reverse();
 	const toko: TokoPublik = {
 		nomorWa: '6280000000000',

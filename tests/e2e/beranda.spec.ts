@@ -1,19 +1,8 @@
-import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { alamat, KEADAAN, type Keadaan } from './keadaan.ts';
+import { pantau, periksaTampilan } from './periksa.ts';
 
-const GAMBAR = 'docs/design/preview/foto/contoh-1.svg';
-let galat: string[];
-
-test.beforeEach(async ({ page }) => {
-	galat = [];
-	page.on('console', (p) => {
-		if (p.type() === 'error') galat.push(p.text());
-	});
-	page.on('pageerror', (e) => galat.push(e.message));
-	await page.route('**/foto/**', (r) => r.fulfill({ path: GAMBAR, contentType: 'image/svg+xml' }));
-});
-test.afterEach(() => expect(galat).toEqual([]));
+pantau();
 
 const buka = (page: Page, k: Keadaan) => page.goto(alamat(k));
 const nama = (page: Page) => page.locator('article h2').allInnerTexts();
@@ -21,18 +10,7 @@ const nama = (page: Page) => page.locator('article h2').allInnerTexts();
 for (const k of Object.keys(KEADAAN) as Keadaan[]) {
 	test(`${k}: lolos axe dan tidak melebar`, async ({ page }) => {
 		await buka(page, k);
-		const { violations } = await new AxeBuilder({ page })
-			.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
-			.analyze();
-		expect(violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([]);
-		const lebih = await page.evaluate(
-			() => document.documentElement.scrollWidth - document.documentElement.clientWidth
-		);
-		expect(lebih).toBe(0);
-		const terpotong = await page
-			.locator('.harga')
-			.evaluateAll((h) => h.filter((x) => x.scrollWidth > x.clientWidth).map((x) => x.textContent));
-		expect(terpotong).toEqual([]);
+		await periksaTampilan(page);
 	});
 }
 

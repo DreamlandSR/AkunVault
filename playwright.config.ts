@@ -9,7 +9,7 @@ export default defineConfig({
 	forbidOnly: !!process.env.CI,
 	workers: 2,
 	reporter: 'list',
-	use: { locale: 'id-ID', trace: 'retain-on-failure' },
+	use: { locale: 'id-ID', trace: 'retain-on-failure', actionTimeout: 10_000 },
 	projects: [
 		{
 			name: 'hp',

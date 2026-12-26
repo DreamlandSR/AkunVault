@@ -1,9 +1,12 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import { MAKS_CARI } from '#lib/katalog/saring.ts';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
+
+	const diKatalog = $derived(page.route.id === '/(publik)/katalog');
 </script>
 
 <a class="lewati" href="#isi">Langsung ke isi</a>
@@ -15,16 +18,14 @@
 			id="cari"
 			type="search"
 			name="q"
-			maxlength="80"
+			maxlength={MAKS_CARI}
+			value={diKatalog ? (page.url.searchParams.get('q') ?? '') : ''}
 			enterkeyhint="search"
 			placeholder="Cari kode, game, atau item"
 		/>
 	</form>
 	<nav aria-label="Utama">
-		<a
-			href={resolve('/(publik)/katalog')}
-			aria-current={page.route.id === '/(publik)/katalog' ? 'page' : undefined}
-		>
+		<a href={resolve('/(publik)/katalog')} aria-current={diKatalog ? 'page' : undefined}>
 			Katalog
 		</a>
 		<a href={resolve('/(publik)#cara-beli')}>Cara beli</a>
