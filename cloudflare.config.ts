@@ -6,8 +6,10 @@ const STAGING = {
 	d1: '45f31258-754b-40ed-9cc5-139f0bb8f65b',
 	kv: 'cee5d2e88828434da07bb7bc303eee0e'
 };
-// Diganti ID asli saat produksi dibuat. Sengaja tidak sah supaya deploy produksi gagal dulu.
-const PRODUKSI = { d1: '00000000-0000-4000-8000-000000000002', kv: 'belum-dibuat' };
+const PRODUKSI = {
+	d1: '6c508cec-7790-4bc6-a49b-fd3e17104e44',
+	kv: '4ea57e7de7ca4af2936258f0958bcff7'
+};
 
 export default defineConfig((ctx) => {
 	// Produksi hanya bila mode disebut jelas; selain itu selalu staging.
