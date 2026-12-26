@@ -12,10 +12,15 @@
 	<p>{tidakAda ? 'Alamatnya salah atau halamannya sudah dihapus.' : page.error?.message}</p>
 	<!-- Memuat ulang alamat yang sama dengan GET, jadi formulir tidak terkirim dua kali. -->
 	<p>
-		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- alamat halaman ini sendiri -->
-		<a class="tombol" href={tidakAda ? resolve('/') : page.url.pathname} data-sveltekit-reload>
+		<!-- eslint-disable svelte/no-navigation-without-resolve -- alamat halaman ini sendiri -->
+		<a
+			class="tombol"
+			href={tidakAda ? resolve('/(publik)') : page.url.pathname}
+			data-sveltekit-reload
+		>
 			{tidakAda ? 'Ke beranda' : 'Coba lagi'}
 		</a>
+		<!-- eslint-enable svelte/no-navigation-without-resolve -->
 	</p>
 </div>
 

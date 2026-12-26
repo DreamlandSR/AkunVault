@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { enhance } from '$app/forms';
+	import { MAKS_UNGGULAN } from '#lib/katalog/beranda.ts';
 	import { bacaAngka, ribuan, rupiah } from '#lib/rupiah.ts';
 
 	type Game = {
@@ -207,6 +208,9 @@
 			<input type="checkbox" name="unggulan" value="ya" checked={nilai?.unggulan} />
 			Tampilkan sebagai akun unggulan di beranda
 		</label>
+		<p class="bantuan">
+			Beranda memuat paling banyak {MAKS_UNGGULAN} akun unggulan yang belum terjual.
+		</p>
 	{/if}
 
 	<div class="baris-tombol">

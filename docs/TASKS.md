@@ -65,7 +65,7 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Catatan: Diuji di staging dengan Neon Object Storage sungguhan (25 Desember 2026). Tersisa: uji di HP oleh pemilik. Menghapus foto atau akun ikut menghapus berkas asli dan versi publiknya.
 
 ## T-08: Blur, pemeriksaan, urutan, dan sampul
-- Status: review
+- Status: done
 - User story: US-11, US-12
 - Kriteria penerimaan:
   - [x] Beberapa area bisa ditutup dengan sentuhan dan mouse
@@ -74,12 +74,14 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Catatan: Diuji di staging, termasuk sentuhan dan piksel hasil terbit. Tersisa: uji di HP oleh pemilik. Route foto publik `/foto/[kunci]/[ukuran]` ikut dibuat di sini.
 
 ## T-09: Tampilan dasar dan beranda
-- Status: todo
+- Status: review
 - User story: US-01
 - Kriteria penerimaan:
-  - [ ] Token dan komponen sesuai DESAIN.md
-  - [ ] Beranda sesuai preview, termasuk keadaan tanpa akun unggulan
+  - [x] Token dan komponen sesuai DESAIN.md
+  - [x] Beranda sesuai preview, termasuk keadaan tanpa akun unggulan
 - Catatan: E2E dan axe dipasang di tugas ini, termasuk ke CI.
+- Hasil: beranda diisi sampai 5 akun: unggulan dulu (paling banyak 9), lalu akun terbaru yang tersedia. Akun terjual tidak tampil di beranda.
+- Sementara: `/katalog`, `/akun/[slug]`, dan `/privasi` berisi "sedang disiapkan" sampai T-10, T-11, dan T-12.
 
 ## T-10: Katalog
 - Status: todo

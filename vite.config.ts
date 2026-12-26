@@ -6,7 +6,8 @@ import { sveltekit } from '@sveltejs/kit/vite';
 
 // Data simulasi lokal (KV, D1) disimpan di luar proyek: simulasi Cloudflare perlu mengunci izin
 // foldernya, dan itu gagal di drive Windows (/mnt/c). Lokasinya harus sama dengan `db:lokal`.
-const DATA_LOKAL = join(homedir(), '.local/state/akunvault');
+// Uji E2E memakai folder sendiri supaya data lokal Anda tidak tersentuh.
+const DATA_LOKAL = process.env.DATA_LOKAL ?? join(homedir(), '.local/state/akunvault');
 
 export default defineConfig({
 	plugins: [

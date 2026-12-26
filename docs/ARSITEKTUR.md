@@ -234,7 +234,7 @@ T-10. Bila masih sering di atas 10 ms, HTML halaman utama disimpan jadi di KV.
 
 ## 10. Test, CI, dan lingkungan
 - **Unit:** pesan WhatsApp, format nomor, filter, kode akun, pemeriksaan file, isi snapshot.
-- **E2E:** cari → detail → WhatsApp; login → unggah → blur → terbit → terjual. Ukuran 360 px dan desktop, ditambah pemeriksaan axe.
+- **E2E:** cari → detail → WhatsApp; login → unggah → blur → terbit → terjual. Ukuran 360 px dan desktop, ditambah pemeriksaan axe. Server uji memakai hasil build dan KV simulasi sendiri per keadaan toko, tanpa Neon.
 - **Keamanan:** setiap route admin diuji tanpa sesi; snapshot diuji tidak memuat kunci foto asli.
 
 | Lingkungan | Worker | Neon | KV dan D1 |
