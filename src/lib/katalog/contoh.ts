@@ -1,4 +1,4 @@
-import { DAFTAR_STATUS, type AkunRingkas, type Ringkasan } from './tipe.ts';
+import { DAFTAR_STATUS, type AkunDetail, type AkunRingkas, type Ringkasan } from './tipe.ts';
 
 /** Data karangan untuk test dan pengukuran. Tidak pernah dipakai di produksi. */
 export function buatRingkasanContoh(jumlahAkun: number): Ringkasan {
@@ -35,5 +35,26 @@ export function buatRingkasanContoh(jumlahAkun: number): Ringkasan {
 			{ slug: 'neverness-to-everness', nama: 'Neverness To Everness', rank: [] }
 		],
 		akun
+	};
+}
+
+/** Detail untuk satu akun dari buatRingkasanContoh. */
+export function buatDetailContoh({ sampul, ...a }: AkunRingkas, jumlahFoto: number): AkunDetail {
+	const ml = a.game === 'mobile-legends';
+	return {
+		...a,
+		namaGame: ml ? 'Mobile Legends' : 'Neverness To Everness',
+		adaRank: ml,
+		catatan: 'Catatan contoh baris satu.\nCatatan contoh baris dua.',
+		jenisLogin: ml ? ['Google', 'Moonton'] : [],
+		atribut: [
+			{ label: 'Skin', nilai: '1.142' },
+			{ label: 'Hero', nilai: null }
+		],
+		foto: Array.from({ length: jumlahFoto }, (_, i) => ({
+			...sampul,
+			kunci: (i ? String(i) : '') + sampul.kunci.slice(i ? 1 : 0),
+			alt: i ? '' : sampul.alt
+		}))
 	};
 }

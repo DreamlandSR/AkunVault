@@ -101,6 +101,27 @@ describe('susunSnapshot', () => {
 		});
 	});
 
+	it('menyebut atribut yang belum diisi, dan membedakan game tanpa rank', async () => {
+		await akunTerbit('Akun Satu');
+		await simpanDaftar(db, gameId, 'atribut', [
+			{ id: (await definisiGame(db, gameId))[0].atribut[0].id, nama: 'Skin', tipe: 'angka' },
+			{ id: '', nama: 'Hero', tipe: 'angka' }
+		]);
+		const s = await baca();
+		expect(s.detail('UJI-0001')).toMatchObject({
+			rank: 'Epic',
+			adaRank: true,
+			atribut: [
+				{ label: 'Skin', nilai: '1.200' },
+				{ label: 'Hero', nilai: null }
+			]
+		});
+
+		await db.update(skema.akun).set({ rankId: null });
+		await simpanDaftar(db, gameId, 'rank', []);
+		expect((await baca()).detail('UJI-0001')).toMatchObject({ rank: null, adaRank: false });
+	});
+
 	it('tidak memuat draf, arsip, game nonaktif, atau akun tanpa foto yang diperiksa', async () => {
 		await akunTerbit('Akun Tampil');
 		const draf = await akunTerbit('Akun Draf');

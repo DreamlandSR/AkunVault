@@ -1,7 +1,7 @@
 // Mengisi KV simulasi untuk satu keadaan. Dijalankan playwright.config.ts sebelum server menyala.
 import { execFileSync } from 'node:child_process';
 import { rmSync } from 'node:fs';
-import { buatRingkasanContoh } from '../../src/lib/katalog/contoh.ts';
+import { buatDetailContoh, buatRingkasanContoh } from '../../src/lib/katalog/contoh.ts';
 import type { TokoPublik } from '../../src/lib/katalog/tipe.ts';
 
 const [keadaan] = process.argv.slice(2);
@@ -34,7 +34,14 @@ if (keadaan !== 'kosong') {
 		garansi: 'Garansi contoh baris satu.\nGaransi contoh baris dua.',
 		privasi: ''
 	};
-	const isi = [{ key: 'ringkasan:v1', value: JSON.stringify(ringkasan) }];
+	const isi = [
+		{ key: 'ringkasan:v1', value: JSON.stringify(ringkasan) },
+		...ringkasan.akun.map((a, i) => ({
+			key: `akun:v1:${a.kode}`,
+			// Akun terbaru hanya punya satu foto.
+			value: JSON.stringify(buatDetailContoh(a, i ? 4 : 1))
+		}))
+	];
 	if (unggulan) isi.push({ key: 'toko:v1', value: JSON.stringify(toko) });
 	execFileSync(
 		'npx',

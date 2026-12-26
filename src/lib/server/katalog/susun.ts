@@ -44,6 +44,7 @@ export async function susunSnapshot(db: DbUmum): Promise<Map<string, string>> {
 					slug: akun.slug,
 					nama: akun.nama,
 					game: game.slug,
+					gameId: akun.gameId,
 					namaGame: game.nama,
 					rank: gameRank.nama,
 					harga: akun.harga,
@@ -74,14 +75,18 @@ export async function susunSnapshot(db: DbUmum): Promise<Map<string, string>> {
 				.orderBy(desc(foto.sampul), asc(foto.urutan), asc(foto.id)),
 			db
 				.select({
-					akunId: akunAtribut.akunId,
+					akunId: akun.id,
 					label: gameAtribut.label,
 					tipe: gameAtribut.tipe,
 					nilai: akunAtribut.nilai
 				})
-				.from(akunAtribut)
-				.innerJoin(akun, eq(akun.id, akunAtribut.akunId))
-				.innerJoin(gameAtribut, eq(gameAtribut.id, akunAtribut.atributId))
+				.from(akun)
+				.innerJoin(gameAtribut, eq(gameAtribut.gameId, akun.gameId))
+				// Yang belum diisi tetap ikut, supaya pembeli tahu informasinya belum dicantumkan.
+				.leftJoin(
+					akunAtribut,
+					and(eq(akunAtribut.akunId, akun.id), eq(akunAtribut.atributId, gameAtribut.id))
+				)
 				.where(tampil)
 				.orderBy(asc(gameAtribut.urutan), asc(gameAtribut.label)),
 			db
@@ -120,7 +125,7 @@ export async function susunSnapshot(db: DbUmum): Promise<Map<string, string>> {
 
 	const hasil = new Map<string, string>();
 	const ringkasan: Ringkasan = { versi: 1, game: [], akun: [] };
-	for (const { id, namaGame, catatan, dibuatPada, diperbaruiPada, ...a } of daftar) {
+	for (const { id, gameId, namaGame, catatan, dibuatPada, diperbaruiPada, ...a } of daftar) {
 		const fotoPublik = (fotoAkun.get(id) ?? []).flatMap(({ kunci, alt, lebar, tinggi }) =>
 			kunci ? [{ kunci, alt, lebar, tinggi } satisfies FotoPublik] : []
 		);
@@ -134,11 +139,12 @@ export async function susunSnapshot(db: DbUmum): Promise<Map<string, string>> {
 		const detail: AkunDetail = {
 			...umum,
 			namaGame,
+			adaRank: daftarRank.some((r) => r.gameId === gameId),
 			catatan,
 			jenisLogin: (loginAkun.get(id) ?? []).map((l) => l.nama),
 			atribut: (atributAkun.get(id) ?? []).map(({ label, tipe, nilai }) => ({
 				label,
-				nilai: tipe === 'angka' ? ribuan(Number(nilai)) : nilai
+				nilai: nilai !== null && tipe === 'angka' ? ribuan(Number(nilai)) : nilai
 			})),
 			foto: fotoPublik
 		};

@@ -1,0 +1,57 @@
+/* Menyesuaikan PhotoSwipe dengan docs/DESAIN.md. */
+.tema .pswp {
+	--pswp-bg: var(--warna-teks);
+	--pswp-placeholder-bg: transparent;
+	color: #fff;
+}
+.tema .pswp :focus-visible {
+	outline-color: #fff;
+}
+.tema .pswp:focus-visible {
+	outline: none;
+}
+.tema .pswp img {
+	background: none;
+}
+.tema .pswp__top-bar {
+	height: 72px;
+	align-items: center;
+	gap: var(--s-2);
+	padding: 0 var(--s-4);
+	background: var(--warna-teks);
+}
+.tema .pswp__counter {
+	order: -1;
+	height: auto;
+	margin: 0;
+	font-size: var(--ukuran-2);
+	line-height: 1.5;
+	text-shadow: none;
+	opacity: 1;
+}
+.tema .pswp__button {
+	width: auto;
+	height: 48px;
+	margin: 0;
+	padding: 0 14px;
+	border: 2px solid #fff;
+	border-radius: var(--radius);
+	background: var(--warna-teks);
+	color: #fff;
+	font-weight: 700;
+	opacity: 1;
+}
+.tema .pswp__button--arrow {
+	top: auto;
+	bottom: 12px;
+}
+.tema .pswp__button--arrow--prev {
+	left: var(--s-4);
+}
+.tema .pswp__button--arrow--next {
+	right: var(--s-4);
+}
+.tema .pswp--zoomed-in .galeri-perbesar,
+.tema .pswp:not(.pswp--zoomed-in) .galeri-paskan {
+	display: none;
+}

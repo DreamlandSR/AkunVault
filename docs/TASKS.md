@@ -84,7 +84,7 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Sementara: `/akun/[slug]` dan `/privasi` berisi "sedang disiapkan" sampai T-11 dan T-12.
 
 ## T-10: Katalog
-- Status: review
+- Status: done
 - User story: US-02
 - Kriteria penerimaan:
   - [x] Semua filter, pencarian, dan urutan tersimpan di URL
@@ -94,12 +94,13 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Hasil: CPU diukur ulang di staging; keputusannya di ARSITEKTUR bagian 9.
 
 ## T-11: Detail akun, galeri, dan WhatsApp
-- Status: todo
+- Status: review
 - User story: US-03, US-04, US-05
 - Kriteria penerimaan:
-  - [ ] Geser, zoom, dan keyboard berfungsi
-  - [ ] Pesan WhatsApp memuat kode, nama, cara transaksi, dan tautan
-  - [ ] Akun Terjual tanpa tombol tanya
+  - [x] Geser, zoom, dan keyboard berfungsi
+  - [x] Pesan WhatsApp memuat kode, nama, cara transaksi, dan tautan
+  - [x] Akun Terjual tanpa tombol tanya
+- Hasil: snapshot detail kini memuat atribut yang belum diisi. Akun yang terbit sebelum T-11 mendapatnya setelah satu simpan di admin.
 
 ## T-12: Pratinjau tautan, Cara beli, privasi, dan sitemap
 - Status: todo

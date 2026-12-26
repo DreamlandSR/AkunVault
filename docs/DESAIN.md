@@ -266,6 +266,8 @@ Sumber: `docs/design/preview/desain.css`. Di aplikasi disalin ke `src/lib/gaya/t
 - **Label harga:** hanya untuk akun. Urutan: kode, status, nama, harga, keunggulan. Tali selalu menempel ke foto.
 - **Label utama di beranda:** di samping foto mulai 1001 px, di bawahnya bila lebih sempit. Harga mulai Rp 10.000.000 memakai ukuran lebih kecil agar tidak terpotong.
 - **Katalog:** di atas 1000 px memakai tabel banding; di bawahnya daftar ringkas.
+- **Bilah harga di HP:** status, harga, tombol, dan jam balas di bawahnya. Akun Terjual memakai tautan "Lihat akun tersedia".
+- **Foto layar penuh:** latar tinta cetak, tombol berupa kata, tanpa animasi buka. Bilah dan tombol tidak menutupi foto.
 - **Foto:** `object-fit: contain` dalam bingkai 16:9, `height: auto`, tidak pernah dipotong.
 - **Form:** label di atas isian, pesan error tepat di bawahnya dan dihubungkan dengan `aria-describedby`.
 - **Kosong:** sebutkan keadaannya dan beri satu aksi.
