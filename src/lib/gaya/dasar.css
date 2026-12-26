@@ -549,6 +549,39 @@
 	font-size: 1.3125rem;
 }
 
+/* ---------- Halaman bacaan ---------- */
+.tema .dokumen {
+	max-width: var(--lebar-baca);
+	padding: var(--s-4) 0;
+	overflow-wrap: anywhere;
+}
+.tema .dokumen h1 {
+	margin-bottom: var(--s-3);
+	font-size: var(--ukuran-5);
+}
+.tema .dokumen h2 {
+	margin: var(--s-6) 0 var(--s-2);
+	font-size: var(--ukuran-4);
+}
+.tema .dokumen > :is(p, ol, ul) + :is(p, ol, ul) {
+	margin-top: var(--s-3);
+}
+.tema .dokumen :is(ol, ul) {
+	display: grid;
+	gap: var(--s-2);
+	padding-left: var(--s-5);
+	list-style: disc;
+}
+.tema .dokumen ol {
+	list-style: decimal;
+}
+.tema .dokumen .isi {
+	white-space: pre-line;
+}
+.tema .dokumen .tombol {
+	margin-top: var(--s-3);
+}
+
 /* ---------- Keadaan kosong ---------- */
 .tema .kosong {
 	padding: var(--s-6) var(--s-4);
@@ -586,6 +619,9 @@
 	}
 	.tema main.wadah > .game {
 		margin: 0;
+	}
+	.tema .dokumen {
+		padding-inline: var(--s-4);
 	}
 }
 @media (prefers-reduced-motion: reduce) {

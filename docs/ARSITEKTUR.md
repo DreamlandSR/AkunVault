@@ -117,10 +117,10 @@ Aturan:
 | `GET /` | Akun unggulan, pencarian, pilihan game |
 | `GET /katalog` | Query: `q`, `game`, `min`, `maks`, `rank`, `status`, `urut`, `hal` |
 | `GET /akun/[slug]` | Detail. Dicari lewat kode; slug lama dialihkan (307) ke slug terbaru |
-| `GET /cara-beli`, `GET /privasi` | Isi dari pengaturan |
+| `GET /cara-beli`, `GET /privasi` | Penjelasan tetap ditambah isi dari pengaturan |
 | `GET /foto/[kunci]/[ukuran]` | Foto publik; ukuran selain daftar resmi ditolak |
 | `POST /api/hitung` | `{kode, jenis}`; hanya menambah hitungan, tanpa cookie |
-| `GET /sitemap.xml`, `GET /robots.txt` | `/admin` tidak diindeks |
+| `GET /sitemap.xml`, `GET /robots.txt` | `/admin` dan seluruh staging memakai header `noindex`, bukan larangan di `robots.txt` |
 
 ### Admin (semua kecuali login wajib sesi)
 | Route | Aksi |
@@ -185,7 +185,6 @@ Akun yang diarsipkan hilang dari situs, tetapi alamat acak fotonya tetap aktif s
 | `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Kunci bucket |
 | `RAHASIA_PASSWORD` | Kunci HMAC password |
 | `RAHASIA_IP` | Kunci HMAC pengenal login |
-| `PUBLIC_URL_SITUS` | Alamat situs |
 
 Binding Cloudflare: `KV`, `D1`. Nilai lokal di `.env` (tidak masuk Git); produksi disimpan
 sebagai secret Worker. Kehilangan `RAHASIA_PASSWORD` berarti password admin harus dibuat ulang.

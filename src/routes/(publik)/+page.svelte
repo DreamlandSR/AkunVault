@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import KartuAkun from '#lib/komponen/KartuAkun.svelte';
 	import PilihGame from '#lib/komponen/PilihGame.svelte';
+	import Pratinjau from '#lib/komponen/Pratinjau.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -10,13 +11,12 @@
 	const lain = $derived(data.akun.slice(1));
 </script>
 
-<svelte:head>
-	<title>AkunVault: akun game yang dijual</title>
-	<meta
-		name="description"
-		content="Lihat isi akun game lewat fotonya, bandingkan harganya, lalu tanya penjualnya."
-	/>
-</svelte:head>
+<Pratinjau
+	judul="Akun game yang dijual"
+	keterangan="Lihat isi akun game lewat fotonya, bandingkan harganya, lalu tanya penjualnya."
+	jalur={resolve('/(publik)')}
+	foto={utama && { data: utama.sampul, alt: `Foto akun ${utama.kode}` }}
+/>
 
 <h1 class="sr">Akun game yang dijual</h1>
 {#if data.game.length}<PilihGame game={data.game} />{/if}
@@ -54,7 +54,7 @@
 	<section class="kosong">
 		<h2>Belum ada akun yang dijual</h2>
 		<p>Akun akan tampil di sini setelah diterbitkan penjual. Sementara itu, baca cara belinya.</p>
-		<a class="tombol tombol--kedua" href="#cara-beli">Baca cara beli</a>
+		<a class="tombol tombol--kedua" href={resolve('/(publik)/cara-beli')}>Baca cara beli</a>
 	</section>
 {/if}
 
@@ -72,7 +72,8 @@
 			{data.garansi ? `Garansi: ${data.garansi}` : 'Ketentuan garansi belum diisi oleh penjual.'}
 		</p>
 		<p class="catatan redup">
-			Penerbit game dapat melarang jual beli akun, jadi baca juga risikonya sebelum membayar.
+			Penerbit game dapat melarang jual beli akun.
+			<a href={resolve('/(publik)/cara-beli')}>Baca cara beli lengkap dan risikonya</a> sebelum membayar.
 		</p>
 	</div>
 </section>

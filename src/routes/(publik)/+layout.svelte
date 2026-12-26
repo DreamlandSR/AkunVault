@@ -28,7 +28,12 @@
 		<a href={resolve('/(publik)/katalog')} aria-current={diKatalog ? 'page' : undefined}>
 			Katalog
 		</a>
-		<a href={resolve('/(publik)#cara-beli')}>Cara beli</a>
+		<a
+			href={resolve('/(publik)/cara-beli')}
+			aria-current={page.route.id === '/(publik)/cara-beli' ? 'page' : undefined}
+		>
+			Cara beli
+		</a>
 	</nav>
 </header>
 <main class="wadah" id="isi" tabindex="-1">{@render children()}</main>
@@ -39,7 +44,7 @@
 			{#if data.jamBalas}Pertanyaan dibalas lewat WhatsApp pukul {data.jamBalas}.{/if}
 		</p>
 		<nav aria-label="Kaki">
-			<a href={resolve('/(publik)#cara-beli')}>Cara beli</a>
+			<a href={resolve('/(publik)/cara-beli')}>Cara beli</a>
 			<a href={resolve('/(publik)/privasi')}>Kebijakan privasi</a>
 		</nav>
 	</div>

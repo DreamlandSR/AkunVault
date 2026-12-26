@@ -103,13 +103,14 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Hasil: snapshot detail kini memuat atribut yang belum diisi. Akun yang terbit sebelum T-11 mendapatnya setelah satu simpan di admin.
 
 ## T-12: Pratinjau tautan, Cara beli, privasi, dan sitemap
-- Status: todo
+- Status: review
 - User story: US-06, US-07
 - Kriteria penerimaan:
-  - [ ] Pratinjau tautan memakai foto yang sudah diblur
-  - [ ] Risiko ketentuan game dijelaskan
-  - [ ] `/admin` tidak diindeks
-- Catatan: Butuh isi garansi dan rekber dari pemilik.
+  - [x] Pratinjau tautan memakai foto yang sudah diblur
+  - [x] Risiko ketentuan game dijelaskan
+  - [x] `/admin` tidak diindeks
+- Catatan: isi garansi dan rekber menunggu pemilik; halamannya menyebut "belum diisi" sampai ada.
+- Saat T-13 menambah hitungan kunjungan, perbarui halaman Kebijakan privasi.
 
 ## T-13: Hitungan, kapasitas, dan cadangan
 - Status: todo
@@ -129,4 +130,4 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
   - [ ] Deploy produksi hanya setelah persetujuan
 - Catatan: Butuh domain, garansi, dan rekber.
 - Database `localhost` dan staging sudah dipisah sebelum T-12.
-- Sebelum rilis: cegah staging masuk mesin pencari.
+- Staging sudah dicegah masuk mesin pencari sejak T-12.

@@ -5,6 +5,7 @@
 	import { page } from '$app/state';
 	import { LABEL_STATUS, tulisTanggalPanjang } from '#lib/katalog/label.ts';
 	import Galeri from '#lib/komponen/Galeri.svelte';
+	import Pratinjau from '#lib/komponen/Pratinjau.svelte';
 	import { rupiah } from '#lib/rupiah.ts';
 	import { CARA_TRANSAKSI, dalamJamBalas, tautanWa, type CaraTransaksi } from '#lib/whatsapp.ts';
 	import type { PageProps } from './$types';
@@ -70,13 +71,14 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{a.nama} ({a.kode}) | AkunVault</title>
-	<meta
-		name="description"
-		content="{a.namaGame}, {rupiah(a.harga)}, {LABEL_STATUS[a.status]}. Lihat foto dan isi akunnya."
-	/>
-</svelte:head>
+<Pratinjau
+	judul="{a.nama} ({a.kode})"
+	keterangan="{a.namaGame} · {rupiah(a.harga)} · {LABEL_STATUS[
+		a.status
+	]}. Lihat foto dan isi akunnya."
+	jalur={resolve('/(publik)/akun/[slug]', { slug: a.slug })}
+	foto={{ data: a.foto[0], alt: `Foto akun ${a.kode}` }}
+/>
 
 {#snippet status()}
 	<span class="status status--{a.status}">{LABEL_STATUS[a.status]}</span>
@@ -141,6 +143,9 @@
 					{diLuarJam
 						? 'Sekarang di luar jam balas, jadi balasan menyusul.'
 						: 'Di luar jam itu, balasan menyusul.'}
+				</p>
+				<p class="baca">
+					<a href={resolve('/(publik)/cara-beli')}>Baca cara beli dan risikonya</a>
 				</p>
 			{:else}
 				<p>Penjual belum mencantumkan nomor WhatsApp.</p>
@@ -244,6 +249,9 @@
 	.beli .tombol {
 		width: 100%;
 		margin: var(--s-2) 0;
+	}
+	.baca {
+		margin-top: var(--s-2);
 	}
 	.rinci {
 		max-width: 640px;

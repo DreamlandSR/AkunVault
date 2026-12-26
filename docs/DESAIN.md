@@ -270,6 +270,7 @@ Sumber: `docs/design/preview/desain.css`. Di aplikasi disalin ke `src/lib/gaya/t
 - **Foto layar penuh:** latar tinta cetak, tombol berupa kata, tanpa animasi buka. Bilah dan tombol tidak menutupi foto.
 - **Foto:** `object-fit: contain` dalam bingkai 16:9, `height: auto`, tidak pernah dipotong.
 - **Form:** label di atas isian, pesan error tepat di bawahnya dan dihubungkan dengan `aria-describedby`.
+- **Halaman bacaan** (Cara beli, Privasi): satu kolom selebar `--lebar-baca`, kelas `.dokumen`.
 - **Kosong:** sebutkan keadaannya dan beri satu aksi.
 - **Ikon:** tidak ada. Semua aksi memakai kata.
 - **Admin:** memakai token dan komponen yang sama, lebih padat, tanpa label gantung.

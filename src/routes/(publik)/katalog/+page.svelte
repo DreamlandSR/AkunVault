@@ -4,6 +4,7 @@
 	import { LABEL_STATUS } from '#lib/katalog/label.ts';
 	import { tulisSaringan } from '#lib/katalog/saring.ts';
 	import KartuAkun from '#lib/komponen/KartuAkun.svelte';
+	import Pratinjau from '#lib/komponen/Pratinjau.svelte';
 	import SaringAkun from '#lib/komponen/SaringAkun.svelte';
 	import { ribuan, rupiah } from '#lib/rupiah.ts';
 	import type { PageProps } from './$types';
@@ -16,13 +17,13 @@
 		resolve(`/(publik)/katalog${tulisSaringan({ ...data.saringan, hal }) as `?${string}`}`);
 </script>
 
-<svelte:head>
-	<title>{data.namaGame ? `Akun ${data.namaGame}` : 'Katalog'} | AkunVault</title>
-	<meta
-		name="description"
-		content="Bandingkan harga, rank, dan status semua akun game yang dijual di AkunVault."
-	/>
-</svelte:head>
+<Pratinjau
+	judul={data.namaGame ? `Akun ${data.namaGame}` : 'Katalog'}
+	keterangan="Bandingkan harga, rank, dan status semua akun game yang dijual di AkunVault."
+	jalur={resolve(
+		data.namaGame ? `/(publik)/katalog?game=${data.saringan.game}` : '/(publik)/katalog'
+	)}
+/>
 
 <div class="judul">
 	<h1>Katalog</h1>
@@ -33,7 +34,7 @@
 	<section class="kosong">
 		<h2>Belum ada akun yang dijual</h2>
 		<p>Akun akan tampil di sini setelah diterbitkan penjual.</p>
-		<a class="tombol tombol--kedua" href={resolve('/(publik)#cara-beli')}>Baca cara beli</a>
+		<a class="tombol tombol--kedua" href={resolve('/(publik)/cara-beli')}>Baca cara beli</a>
 	</section>
 {:else}
 	<div class="saring">

@@ -4,6 +4,7 @@ import { bagianAdmin } from '#lib/server/auth/penjaga.ts';
 import { bacaSesi, COOKIE_SESI } from '#lib/server/auth/sesi.ts';
 import { catatGalat } from '#lib/server/galat.ts';
 import { ambilDb, sebarkanAman } from '#lib/server/koneksi.ts';
+import { adalahStaging } from '#lib/server/lingkungan.ts';
 
 export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.admin = null;
@@ -29,10 +30,11 @@ export const handle: Handle = async ({ event, resolve }) => {
 	respons.headers.set('x-frame-options', 'DENY');
 	respons.headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()');
 	respons.headers.set('strict-transport-security', 'max-age=31536000; includeSubDomains');
+	if (bagian !== 'bukan' || adalahStaging(event.url.hostname))
+		respons.headers.set('x-robots-tag', 'noindex');
 	if (bagian !== 'bukan') {
 		// Hanya endpoint foto yang menentukan aturannya sendiri.
 		if (!respons.headers.has('cache-control')) respons.headers.set('cache-control', 'no-store');
-		respons.headers.set('x-robots-tag', 'noindex');
 	}
 	return respons;
 };
