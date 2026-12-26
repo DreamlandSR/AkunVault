@@ -173,7 +173,7 @@
 			</dl>
 		</section>
 		<section class="lembar">
-			<h2>Item langka</h2>
+			<h2>Deskripsi</h2>
 			{#if item.length}
 				<ul class="item">
 					{#each item as k, i (i)}

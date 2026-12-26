@@ -108,7 +108,7 @@
 	jenis="login"
 	judul="Jenis login"
 	sebutan="Jenis login"
-	bantuan="Nama metodenya saja, misalnya Google. Jangan menulis email atau password."
+	bantuan="Tulis beberapa sekaligus dengan koma, misalnya Google, Facebook, Apple. Setiap nama menjadi satu pilihan. Jangan menulis email atau password."
 	butir={data.game.login}
 	hasil={hasil('login')}
 />

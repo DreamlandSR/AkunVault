@@ -91,4 +91,4 @@ perlu beberapa hari. Untuk mencoba tanpa menyentuh KV asli, isi `KV_LOKAL` denga
 
 ## Dokumen
 
-- [PRD](docs/PRD.md), [Arsitektur](docs/ARSITEKTUR.md), [Desain](docs/DESAIN.md), [Tugas](docs/TASKS.md)
+- [PRD](docs/PRD.md), [Arsitektur](docs/ARSITEKTUR.md), [Desain](docs/DESAIN.md), [Tugas](docs/TASKS.md), [Review](docs/REVIEW.md), [Rilis](docs/RILIS.md)

@@ -1,4 +1,5 @@
 import { bindings, defineConfig } from 'cf/config';
+import { DOMAIN } from './src/lib/server/lingkungan.ts';
 
 // ID ini bukan rahasia. Simulasi lokal memakai ID staging, tetapi datanya tetap di komputer.
 const STAGING = {
@@ -15,6 +16,12 @@ export default defineConfig((ctx) => {
 	return {
 		worker: {
 			name: produksi ? 'akunvault' : 'akunvault-staging',
+			// Produksi hanya lewat domainnya. www dialihkan ke alamat utama di hooks.server.ts.
+			...(produksi && {
+				domains: [DOMAIN, `www.${DOMAIN}`],
+				workersDev: false,
+				previewUrls: false
+			}),
 			compatibilityDate: '2026-12-01',
 			// Catatan per permintaan memuat alamat IP pengunjung, jadi hanya dinyalakan di staging.
 			// Isi pencarian di URL tidak pernah dicatat; galat tetap tercatat di keduanya.
@@ -26,6 +33,10 @@ export default defineConfig((ctx) => {
 			env: {
 				KV: bindings.kv({ id: id.kv }),
 				D1: bindings.d1({ id: id.d1 }),
+				BATAS_HITUNG: bindings.rateLimit({
+					namespace: produksi ? '1402' : '1401',
+					simple: { limit: 60, period: 60 }
+				}),
 				DATABASE_URL: bindings.secret(),
 				RAHASIA_PASSWORD: bindings.secret(),
 				RAHASIA_IP: bindings.secret(),

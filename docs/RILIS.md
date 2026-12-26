@@ -1,0 +1,51 @@
+# Panduan rilis dan serah terima
+
+Situs: https://akunvault.shop · Dijalankan hanya setelah pemilik menyetujui rilis.
+
+## Rilis pertama
+
+1. **Neon:** pakai cabang utama untuk produksi, dengan bucket privat sendiri.
+2. **Cloudflare:** buat KV dan D1 produksi, lalu ganti ID di `PRODUKSI` pada `cloudflare.config.ts`.
+   ```
+   npx cf kv namespaces create --help
+   npx cf d1 create --help
+   npx cf d1 migrations apply <id D1 produksi> --dir migrasi/d1
+   ```
+3. **`.env.produksi`:** semua variabel di `.env.example`, ditambah `ALAMAT_SITUS=https://akunvault.shop`
+   dan `KV_NAMESPACE_ID`. Buat `RAHASIA_PASSWORD` dan `RAHASIA_IP` baru; jangan memakai nilai staging.
+4. **Data:** `npm run db:migrasi:produksi`. Untuk membawa akun dari staging, jalankan
+   `npm run cadangan:staging`, lalu pulihkan ke produksi seperti di README.
+5. **Admin:** `npm run admin:buat:produksi`.
+6. **Pasang:** `npm run deploy:produksi -- --secrets-file <berkas>`. Berkas itu hanya berisi delapan
+   variabel di `.env.example`. Domain dan sertifikatnya dibuat otomatis.
+7. **Kirim data:** masuk ke `/admin`, buka Pantauan, lalu tekan **Kirim ulang semua data**.
+
+## Pengaturan domain di Cloudflare
+
+- **Security > Security rules > Rate limiting rules:** satu aturan (batas paket gratis) untuk semua
+  jalur, misalnya 100 permintaan per 10 detik per IP, dengan tindakan Block.
+- **Bot Preference Sync:** nonaktif, supaya `robots.txt` tetap dari situs ini.
+
+## Diperiksa setelah rilis
+
+- [ ] `https://akunvault.shop` terbuka; `http://` dan `www` berpindah ke sana
+- [ ] Alamat `workers.dev` produksi tidak bisa dibuka
+- [ ] `/admin` meminta login; login dan ubah status berhasil
+- [ ] Tidak ada `noindex` di halaman pembeli, dan sitemap memakai domain toko
+- [ ] Pratinjau tautan akun muncul di WhatsApp
+- [ ] Tombol tanya membuka nomor yang benar
+
+## Bila ada masalah
+
+- **Kode:** Cloudflare > Workers > `akunvault` > Deployments, lalu kembalikan versi sebelumnya.
+- **Data:** riwayat Neon gratis hanya 6 jam. Lebih lama dari itu, pakai cadangan mingguan.
+- **Perubahan tidak sampai ke pembeli:** tekan **Kirim ulang** di admin.
+- **Lupa password:** `npm run admin:buat:produksi`. Semua sesi lama ikut berakhir.
+
+## Perawatan pemilik
+
+| Kapan | Apa |
+|---|---|
+| Seminggu sekali | `npm run cadangan:produksi`, lalu lihat halaman Pantauan |
+| Sebulan sekali | `npm audit` dan pembaruan paket |
+| Sebelum 27 Desember 2027 | Perpanjang domain di Hostinger |

@@ -4,9 +4,12 @@ import { bagianAdmin } from '#lib/server/auth/penjaga.ts';
 import { bacaSesi, COOKIE_SESI } from '#lib/server/auth/sesi.ts';
 import { catatGalat } from '#lib/server/galat.ts';
 import { ambilDb, sebarkanAman } from '#lib/server/koneksi.ts';
-import { adalahStaging } from '#lib/server/lingkungan.ts';
+import { adalahStaging, alamatUtama } from '#lib/server/lingkungan.ts';
 
 export const handle: Handle = async ({ event, resolve }) => {
+	const alamat = alamatUtama(event.url);
+	if (alamat) return new Response(null, { status: 308, headers: { location: alamat } });
+
 	event.locals.admin = null;
 	const bagian = bagianAdmin(event.route.id);
 
