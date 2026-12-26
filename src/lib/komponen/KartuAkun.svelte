@@ -30,6 +30,7 @@
 			width={akun.sampul.lebar}
 			height={akun.sampul.tinggi}
 			alt=""
+			class={{ 'foto-terjual': akun.status === 'terjual' }}
 			loading={utama ? 'eager' : 'lazy'}
 			fetchpriority={utama ? 'high' : undefined}
 		/>

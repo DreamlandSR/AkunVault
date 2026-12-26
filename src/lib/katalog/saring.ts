@@ -1,3 +1,5 @@
+import { bacaAngka, rupiah } from '../rupiah.ts';
+import { LABEL_STATUS } from './label.ts';
 import { DAFTAR_STATUS, type AkunRingkas, type Ringkasan, type StatusAkun } from './tipe.ts';
 
 export const URUTAN = ['terbaru', 'termurah', 'termahal'] as const;
@@ -5,38 +7,62 @@ export type Urutan = (typeof URUTAN)[number];
 
 export type Saringan = {
 	q: string;
-	game: string | null;
+	/** Slug game. */
+	game: string;
 	min: number | null;
 	maks: number | null;
-	rank: string | null;
+	rank: string;
 	/** Kosong berarti bawaan: tersedia dan dipesan. */
-	status: StatusAkun[];
+	status: StatusAkun | 'semua' | '';
 	urut: Urutan;
 	hal: number;
 };
 
 export const PER_HALAMAN = 24;
-const STATUS_BAWAAN: readonly StatusAkun[] = ['tersedia', 'dipesan'];
-
-function angka(nilai: string | null): number | null {
-	if (nilai === null || !/^\d{1,12}$/.test(nilai)) return null;
-	return Number(nilai);
-}
+export const MAKS_CARI = 80;
 
 /** Membaca saringan dari URL. Nilai yang tidak dikenal diabaikan, bukan menjadi error. */
 export function bacaSaringan(params: URLSearchParams): Saringan {
+	const teks = (nama: string) => (params.get(nama) ?? '').trim().slice(0, MAKS_CARI);
+	const status = params.get('status');
 	const urut = params.get('urut');
+	const game = teks('game');
 	return {
-		q: (params.get('q') ?? '').trim().slice(0, 80),
-		game: params.get('game') || null,
-		min: angka(params.get('min')),
-		maks: angka(params.get('maks')),
+		q: teks('q'),
+		game,
+		min: bacaAngka(teks('min')),
+		maks: bacaAngka(teks('maks')),
 		// Rank hanya bermakna bila game dipilih.
-		rank: params.get('game') ? params.get('rank') || null : null,
-		status: DAFTAR_STATUS.filter((s) => params.getAll('status').includes(s)),
+		rank: game ? teks('rank') : '',
+		status: status === 'semua' ? status : (DAFTAR_STATUS.find((s) => s === status) ?? ''),
 		urut: URUTAN.find((u) => u === urut) ?? 'terbaru',
-		hal: Math.max(1, angka(params.get('hal')) ?? 1)
+		hal: Math.max(1, bacaAngka(teks('hal')) ?? 1)
 	};
+}
+
+/** Kebalikan bacaSaringan: "?game=…", atau teks kosong. Nilai bawaan tidak ditulis. */
+export function tulisSaringan(s: Partial<Saringan>): string {
+	const params = new URLSearchParams();
+	for (const nama of ['q', 'game', 'min', 'maks', 'rank', 'status', 'urut', 'hal'] as const) {
+		const nilai = s[nama];
+		if (nilai === undefined || nilai === null || nilai === '') continue;
+		if (nilai === 'terbaru' || (nama === 'hal' && nilai === 1)) continue;
+		params.set(nama, String(nilai));
+	}
+	const isi = params.toString();
+	return isi && `?${isi}`;
+}
+
+/** Saringan yang sedang dipakai, dalam kata-kata. Urutan dan halaman bukan saringan. */
+export function sebutSaringan(s: Saringan, namaGame: string | undefined): string[] {
+	return [
+		s.q && `Pencarian "${s.q}"`,
+		s.game && `Game ${namaGame ?? s.game}`,
+		s.min !== null && `Harga mulai ${rupiah(s.min)}`,
+		s.maks !== null && `Harga sampai ${rupiah(s.maks)}`,
+		s.rank && `Rank ${s.rank}`,
+		s.status && (s.status === 'semua' ? 'Semua status' : `Status ${LABEL_STATUS[s.status]}`)
+	].filter((x) => typeof x === 'string' && x !== '') as string[];
 }
 
 function cocokTeks(akun: AkunRingkas, namaGame: string, kata: string[]): boolean {
@@ -44,16 +70,20 @@ function cocokTeks(akun: AkunRingkas, namaGame: string, kata: string[]): boolean
 	return kata.every((k) => teks.includes(k));
 }
 
+function cocokStatus(status: StatusAkun, diminta: Saringan['status']): boolean {
+	if (diminta === '') return status !== 'terjual';
+	return diminta === 'semua' || status === diminta;
+}
+
 export function saringAkun(ringkasan: Ringkasan, s: Saringan) {
 	const namaGame = new Map(ringkasan.game.map((g) => [g.slug, g.nama]));
-	const status = s.status.length > 0 ? s.status : STATUS_BAWAAN;
 	const kata = s.q.toLowerCase().split(/\s+/).filter(Boolean);
 
 	const hasil = ringkasan.akun.filter(
 		(a) =>
-			status.includes(a.status) &&
-			(s.game === null || a.game === s.game) &&
-			(s.rank === null || a.rank === s.rank) &&
+			cocokStatus(a.status, s.status) &&
+			(!s.game || a.game === s.game) &&
+			(!s.rank || a.rank === s.rank) &&
 			(s.min === null || a.harga >= s.min) &&
 			(s.maks === null || a.harga <= s.maks) &&
 			(kata.length === 0 || cocokTeks(a, namaGame.get(a.game) ?? '', kata))

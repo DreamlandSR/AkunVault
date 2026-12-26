@@ -7,6 +7,7 @@ Versi: 1.0 (preview disetujui 24 Desember 2026) · Tanggal: 24 Desember 2026
 - Katalog desktop: tabel banding dengan foto dan label akun terpilih di samping. Katalog HP: daftar ringkas.
 - Preview: `docs/design/preview/index.html`. Token dan komponen: `docs/design/preview/desain.css`.
 - Di HP, halaman detail tidak menampilkan kolom pencarian agar label terlihat penuh pada 360 × 640.
+- Saringan harga di aplikasi berupa dua isian, dari dan sampai, sesuai PRD; preview memakai pilihan rentang.
 - Preview katalog memakai "Semua status" untuk memperlihatkan akun Terjual. Di aplikasi, bawaannya Tersedia dan Dipesan sesuai PRD.
 
 ## 1. Brief
