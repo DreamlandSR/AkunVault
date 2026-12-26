@@ -94,7 +94,7 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Hasil: CPU diukur ulang di staging; keputusannya di ARSITEKTUR bagian 9.
 
 ## T-11: Detail akun, galeri, dan WhatsApp
-- Status: review
+- Status: done
 - User story: US-03, US-04, US-05
 - Kriteria penerimaan:
   - [x] Geser, zoom, dan keyboard berfungsi
@@ -128,4 +128,5 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
   - [ ] UAT oleh pemilik di HP
   - [ ] Deploy produksi hanya setelah persetujuan
 - Catatan: Butuh domain, garansi, dan rekber.
-- Sebelum rilis: pisahkan Neon staging dari `dev`, dan cegah staging masuk mesin pencari.
+- Database `localhost` dan staging sudah dipisah sebelum T-12.
+- Sebelum rilis: cegah staging masuk mesin pencari.

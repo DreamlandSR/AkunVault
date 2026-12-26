@@ -54,6 +54,13 @@ Kelimanya wajib ada; tanpa itu aplikasi menolak berjalan.
 
 ### Staging
 
+`localhost` dan staging memakai cabang Neon yang berbeda: `.env` berisi cabang `lokal`,
+`.env.staging` berisi cabang `dev`. Keduanya tidak masuk repo. Cabang `lokal` dibuat dari `dev`,
+sehingga berisi salinan data dan fotonya; yang berbeda hanya `DATABASE_URL` dan `S3_ENDPOINT`.
+Kelola akun asli hanya lewat admin staging.
+
+Bila ada migrasi baru, jalankan `npm run db:migrasi:staging` sebelum `npm run deploy:staging`.
+
 `npm run deploy:staging` memasang `akunvault-staging` ke Cloudflare (perlu `npx cf auth login`).
 Rahasianya tersimpan di Cloudflare; kirim ulang hanya bila berubah, dengan `--secrets-file`.
 
