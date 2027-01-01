@@ -24,7 +24,11 @@ export const IsianPengaturan = v.pipe(
 		caraLangsung: teks,
 		caraRekber: teks,
 		garansi: teks,
-		privasi: teks
+		privasi: teks,
+		caraLangsungEn: teks,
+		caraRekberEn: teks,
+		garansiEn: teks,
+		privasiEn: teks
 	}),
 	v.forward(
 		v.partialCheck(

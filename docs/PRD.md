@@ -126,13 +126,14 @@ penyediaan jasa rekber oleh website, dan aplikasi mobile.
 - [ ] Game yang masih punya akun tidak bisa dihapus, hanya dinonaktifkan.
 
 **US-14: Pengaturan.** Sebagai admin, saya ingin memperbarui informasi toko sendiri.
-- [ ] Bisa mengubah nomor WhatsApp, jam balas, isi Cara beli, dan ketentuan garansi.
+- [ ] Bisa mengubah nomor WhatsApp, jam balas, isi Cara beli, dan ketentuan garansi, masing-masing dengan versi Inggris yang boleh kosong.
 - [ ] Nomor lokal (08…) otomatis diubah ke format internasional (628…).
 
 **US-15: Ganti bahasa.** Sebagai pembeli, saya ingin membaca situs dalam bahasa Inggris.
 - [x] Semua halaman pembeli bisa dialihkan antara Indonesia dan Inggris tanpa pindah halaman atau kehilangan saringan.
 - [x] Bahasa tetap sama sampai pesan WhatsApp dan saat tautannya dibagikan, tanpa cookie.
 - [x] Tulisan penjual (nama, deskripsi, langkah transaksi, garansi) tampil apa adanya dan diberi keterangan.
+- [x] Admin bisa mengisi versi Inggris untuk langkah transaksi, garansi, dan tambahan privasi. Bila kosong, teks Indonesianya yang tampil.
 
 ## 6. Kebutuhan non-fungsional
 - **Keamanan:** mengikuti OWASP Top 10; HTTPS, header keamanan, cookie sesi HttpOnly/Secure/SameSite, validasi di server, rahasia hanya di variabel environment.

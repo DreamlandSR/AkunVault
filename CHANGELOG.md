@@ -2,6 +2,10 @@
 
 ## Belum dirilis
 
+- Pengaturan: isian bahasa Inggris untuk langkah transaksi, garansi, dan tambahan privasi.
+
+## 1 Januari 2027
+
 - Halaman pembeli tersedia dalam bahasa Inggris di `/en`, dengan pengalih EN/ID di kepala halaman.
 
 ## 26 Desember 2026

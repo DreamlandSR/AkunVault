@@ -36,6 +36,13 @@
       "when": 1798270447621,
       "tag": "0004_ukuran_publik",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798815593416,
+      "tag": "0005_teks_inggris",
+      "breakpoints": true
     }
   ]
 }

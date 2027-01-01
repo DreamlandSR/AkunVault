@@ -233,7 +233,12 @@ export const pengaturan = pgTable(
 		caraLangsung: text('cara_langsung').notNull().default(''),
 		caraRekber: text('cara_rekber').notNull().default(''),
 		garansi: text('garansi').notNull().default(''),
-		privasi: text('privasi').notNull().default('')
+		privasi: text('privasi').notNull().default(''),
+		// Versi Inggris boleh kosong; pembeli lalu melihat teks Indonesianya.
+		caraLangsungEn: text('cara_langsung_en').notNull().default(''),
+		caraRekberEn: text('cara_rekber_en').notNull().default(''),
+		garansiEn: text('garansi_en').notNull().default(''),
+		privasiEn: text('privasi_en').notNull().default('')
 	},
 	(t) => [
 		check('pengaturan_satu_baris', sql`${t.id} = 1`),

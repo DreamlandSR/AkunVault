@@ -80,7 +80,7 @@ Kode di `lib/server` tidak bisa diimpor ke browser; SvelteKit menggagalkan build
 | `akun_atribut` | akun_id, atribut_id, nilai; PK gabungan |
 | `akun_jenis_login` | akun_id, jenis_login_id; PK gabungan |
 | `foto` | id, akun_id → akun, kunci_asli, kunci_publik (kosong bila belum diproses), urutan, sampul, area_blur, teks_alt, diperiksa_pada, lebar, tinggi, ukuran_byte |
-| `pengaturan` | satu baris: nomor_wa, jam_buka, jam_tutup, cara_langsung, cara_rekber, garansi, privasi |
+| `pengaturan` | satu baris: nomor_wa, jam_buka, jam_tutup, cara_langsung, cara_rekber, garansi, privasi, dan versi Inggris keempat teks itu (akhiran `_en`) |
 | `versi_data` | satu baris: naik otomatis lewat trigger setiap kali data yang dilihat pembeli berubah |
 
 Aturan:

@@ -1,3 +1,4 @@
+import { tulisanToko } from '#lib/katalog/toko.ts';
 import { bacaToko } from '#lib/server/katalog/baca.ts';
 import type { LayoutServerLoad } from './$types';
 
@@ -12,6 +13,6 @@ export const load: LayoutServerLoad = async ({ params }) => {
 		jamBalas: toko?.nomorWa
 			? `${jam(toko.jamBuka)}–${jam(toko.jamTutup)} WIB${inggris ? ' (GMT+7)' : ''}`
 			: null,
-		garansi: toko?.garansi ?? ''
+		garansi: tulisanToko(toko, 'garansi', params.bahasa ?? 'id')
 	};
 };

@@ -57,10 +57,10 @@
 			Please also say so if your personal data is visible in a photo, so it can be covered or removed.
 		</p>
 
-		{#if data.tambahan}
+		{#if data.tambahan.teks}
 			<h2>Further information from the seller</h2>
-			<p class="redup">{t.tulisanPenjual}</p>
-			<p class="isi" lang="id">{data.tambahan}</p>
+			{#if data.tambahan.bahasa === 'id'}<p class="redup">{t.tulisanPenjual}</p>{/if}
+			<p class="isi" lang={data.tambahan.bahasa}>{data.tambahan.teks}</p>
 		{/if}
 	</div>
 {:else}
@@ -103,9 +103,9 @@
 			Beri tahu juga bila data pribadi Anda terlihat di salah satu foto, supaya bisa ditutup atau dihapus.
 		</p>
 
-		{#if data.tambahan}
+		{#if data.tambahan.teks}
 			<h2>Keterangan tambahan dari penjual</h2>
-			<p class="isi">{data.tambahan}</p>
+			<p class="isi">{data.tambahan.teks}</p>
 		{/if}
 	</div>
 {/if}

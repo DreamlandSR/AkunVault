@@ -113,7 +113,11 @@ export async function susunSnapshot(db: DbUmum): Promise<Map<string, string>> {
 					caraLangsung: pengaturan.caraLangsung,
 					caraRekber: pengaturan.caraRekber,
 					garansi: pengaturan.garansi,
-					privasi: pengaturan.privasi
+					privasi: pengaturan.privasi,
+					caraLangsungEn: pengaturan.caraLangsungEn,
+					caraRekberEn: pengaturan.caraRekberEn,
+					garansiEn: pengaturan.garansiEn,
+					privasiEn: pengaturan.privasiEn
 				})
 				.from(pengaturan)
 		]);

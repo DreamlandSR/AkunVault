@@ -72,8 +72,8 @@
 			{#each t.beranda.langkah as l (l)}<li>{l}</li>{/each}
 		</ol>
 		<p class="catatan redup">
-			{#if data.garansi}
-				{t.beranda.garansi} <span lang="id">{data.garansi}</span>
+			{#if data.garansi.teks}
+				{t.beranda.garansi} <span lang={data.garansi.bahasa}>{data.garansi.teks}</span>
 			{:else}{t.beranda.tanpaGaransi}{/if}
 		</p>
 		<p class="catatan redup">
