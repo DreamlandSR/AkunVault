@@ -151,3 +151,14 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Catatan: Tayang di `akunvault.shop` sejak 26 Desember 2026. Tersisa UAT di HP. Langkah rilis di `docs/RILIS.md`.
 - Database `localhost` dan staging sudah dipisah sebelum T-12.
 - Staging sudah dicegah masuk mesin pencari sejak T-12.
+
+## T-17: Ganti bahasa
+- Status: review
+- User story: US-15
+- Asal: permintaan pemilik
+- Kriteria penerimaan:
+  - [x] Semua halaman pembeli tersedia dalam bahasa Inggris di `/en`; alamat lama tetap berbahasa Indonesia
+  - [x] Pengalih di kepala halaman membuka halaman yang sama beserta saringannya
+  - [x] Harga, tanggal, galeri, pesan WhatsApp, dan pratinjau tautan mengikuti bahasa
+  - [x] Mesin pencari diberi tahu pasangan bahasanya lewat `hreflang` dan sitemap
+- Catatan: tulisan penjual tidak diterjemahkan. Bila perlu, tambahkan isian Inggris di Pengaturan.

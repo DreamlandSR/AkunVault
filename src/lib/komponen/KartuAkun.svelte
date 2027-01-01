@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { pakaiBahasa } from '#lib/bahasa/pakai.ts';
 	import { alamatFoto, sumberFoto } from '#lib/foto/sumber.ts';
-	import { LABEL_STATUS } from '#lib/katalog/label.ts';
 	import type { AkunRingkas } from '#lib/katalog/tipe.ts';
 	import { rupiah } from '#lib/rupiah.ts';
 
@@ -12,8 +12,10 @@
 		>;
 	};
 	let { akun }: Props = $props();
-
-	const tujuan = $derived(resolve('/(publik)/akun/[slug]', { slug: akun.slug }));
+	const { bahasa, t, ke } = $derived(pakaiBahasa());
+	const tujuan = $derived(
+		resolve('/(publik)/[[bahasa=bahasa]]/akun/[slug]', { ...ke, slug: akun.slug })
+	);
 </script>
 
 <!-- Akun unggulan di beranda: foto besar di atas beludru, label menggantung di tepinya. -->
@@ -35,16 +37,18 @@
 		<div class="label__kertas">
 			<div class="label__atas">
 				<span>{akun.kode}</span>
-				<span class="status status--{akun.status}">{LABEL_STATUS[akun.status]}</span>
+				<span class="status status--{akun.status}">{t.status[akun.status]}</span>
 			</div>
 			<h2 class="label__nama"><a href={tujuan}>{akun.nama}</a></h2>
-			<p class={['harga', akun.harga >= 10_000_000 && 'harga--panjang']}>{rupiah(akun.harga)}</p>
+			<p class={['harga', akun.harga >= 10_000_000 && 'harga--panjang']}>
+				{rupiah(akun.harga, bahasa)}
+			</p>
 			{#if akun.keunggulan.length}
-				<ul class="label__unggul">
+				<ul class="label__unggul" lang="id">
 					{#each akun.keunggulan as k, i (i)}<li>{k}</li>{/each}
 				</ul>
 			{/if}
-			<a class="tombol" href={tujuan} aria-label="Lihat isi akun {akun.nama}">Lihat isi akun</a>
+			<a class="tombol" href={tujuan} aria-label="{t.lihatIsi} {akun.nama}">{t.lihatIsi}</a>
 		</div>
 	</div>
 </article>

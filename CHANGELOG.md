@@ -1,5 +1,9 @@
 # Catatan perubahan
 
+## Belum dirilis
+
+- Halaman pembeli tersedia dalam bahasa Inggris di `/en`, dengan pengalih EN/ID di kepala halaman.
+
 ## 26 Desember 2026
 
 Versi pertama.

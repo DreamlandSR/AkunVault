@@ -3,40 +3,48 @@
 	import { afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import { pakaiBahasa } from '#lib/bahasa/pakai.ts';
 	import { catatHitungan } from '#lib/hitungan.ts';
 	import { kelompokkanItem } from '#lib/katalog/item.ts';
-	import { LABEL_STATUS, tulisTanggalPanjang } from '#lib/katalog/label.ts';
+	import { tulisTanggalPanjang } from '#lib/katalog/label.ts';
 	import Galeri from '#lib/komponen/Galeri.svelte';
 	import Pratinjau from '#lib/komponen/Pratinjau.svelte';
-	import { rupiah } from '#lib/rupiah.ts';
+	import { rupiah, tulisAngka } from '#lib/rupiah.ts';
 	import { CARA_TRANSAKSI, dalamJamBalas, tautanWa, type CaraTransaksi } from '#lib/whatsapp.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
-	const KOSONG = 'Belum dicantumkan';
+	const { bahasa, t, ke } = $derived(pakaiBahasa());
+	const KOSONG = $derived(t.akun.belum);
 	const a = $derived(data.akun);
 	const terjual = $derived(a.status === 'terjual');
 	const panjang = $derived(a.harga >= 10_000_000);
 	const tautan = $derived(
-		new URL(resolve('/(publik)/akun/[slug]', { slug: a.slug }), page.url.href).href
+		new URL(
+			resolve('/(publik)/[[bahasa=bahasa]]/akun/[slug]', { ...ke, slug: a.slug }),
+			page.url.href
+		).href
 	);
 	const rincian = $derived([
-		['Game', a.namaGame],
-		...(a.rank || a.adaRank ? [['Rank', a.rank ?? KOSONG]] : []),
-		...a.atribut.map((x) => [x.label, x.nilai ?? KOSONG]),
-		['Jenis login', a.jenisLogin.join(', ') || KOSONG],
-		['Diperbarui', tulisTanggalPanjang(a.diperbaruiPada)]
+		[t.saring.game, a.namaGame],
+		...(a.rank || a.adaRank ? [[t.saring.rank, a.rank ?? KOSONG]] : []),
+		...a.atribut.map((x) => [
+			t.akun.atribut[x.label] ?? x.label,
+			x.nilai === null ? KOSONG : tulisAngka(x.nilai, bahasa)
+		]),
+		[t.akun.jenisLogin, a.jenisLogin.join(', ') || KOSONG],
+		[t.akun.diperbarui, tulisTanggalPanjang(a.diperbaruiPada, bahasa)]
 	]);
 	const item = $derived(kelompokkanItem(a.itemLangka));
 
 	let cara = $state<CaraTransaksi>('Langsung');
 	const wa = $derived(
 		data.kontak && !terjual
-			? tautanWa({ nomor: data.kontak.nomor, kode: a.kode, nama: a.nama, cara, tautan })
+			? tautanWa({ nomor: data.kontak.nomor, kode: a.kode, nama: a.nama, cara, tautan, bahasa })
 			: null
 	);
-	const ajakan = $derived(a.status === 'dipesan' ? 'Tanya ketersediaan' : 'Tanya akun ini');
+	const ajakan = $derived(a.status === 'dipesan' ? t.akun.tanyaDipesan : t.akun.tanya);
 
 	const kode = $derived(a.kode);
 	$effect(() => catatHitungan(kode, 'kunjungan'));
@@ -55,7 +63,7 @@
 	// Kembali ke katalog dengan saringan yang tadi dipakai.
 	let saringan = $state('');
 	afterNavigate(({ from }) => {
-		if (from?.route.id === '/(publik)/katalog') saringan = from.url.search;
+		if (from?.route.id === '/(publik)/[[bahasa=bahasa]]/katalog') saringan = from.url.search;
 	});
 
 	let kabar = $state('');
@@ -71,24 +79,24 @@
 		}
 		try {
 			await navigator.clipboard.writeText(tautan);
-			kabar = 'Tautan disalin.';
+			kabar = t.akun.disalin;
 		} catch {
-			kabar = 'Tautan gagal disalin. Salin dari kolom alamat browser.';
+			kabar = t.akun.gagalSalin;
 		}
 	}
 </script>
 
 <Pratinjau
 	judul="{a.nama} ({a.kode})"
-	keterangan="{a.namaGame} · {rupiah(a.harga)} · {LABEL_STATUS[
-		a.status
-	]}. Lihat foto dan isi akunnya."
-	jalur={resolve('/(publik)/akun/[slug]', { slug: a.slug })}
-	foto={{ data: a.foto[0], alt: `Foto akun ${a.kode}` }}
+	keterangan={t.akun.keterangan(
+		[a.namaGame, rupiah(a.harga, bahasa), t.status[a.status]].join(' · ')
+	)}
+	jalur={resolve('/(publik)/[[bahasa=bahasa]]/akun/[slug]', { ...ke, slug: a.slug })}
+	foto={{ data: a.foto[0], alt: t.foto.judul(a.kode) }}
 />
 
 {#snippet status()}
-	<span class="status status--{a.status}">{LABEL_STATUS[a.status]}</span>
+	<span class="status status--{a.status}">{t.status[a.status]}</span>
 {/snippet}
 {#snippet tombol()}
 	{#if wa}
@@ -106,9 +114,9 @@
 	{:else if terjual}
 		<a
 			class="tombol tombol--kedua"
-			href={resolve(`/(publik)/katalog?game=${a.game}&status=tersedia`)}
+			href={resolve(`/(publik)/[[bahasa=bahasa]]/katalog?game=${a.game}&status=tersedia`, ke)}
 		>
-			Lihat akun tersedia
+			{t.akun.lihatTersedia}
 		</a>
 	{/if}
 {/snippet}
@@ -117,9 +125,11 @@
 	<div class="alas"></div>
 	<div class="pajang beludru">
 		<div class="atas">
-			<a href={resolve(`/(publik)/katalog${saringan as `?${string}`}`)}>Kembali ke katalog</a>
+			<a href={resolve(`/(publik)/[[bahasa=bahasa]]/katalog${saringan as `?${string}`}`, ke)}>
+				{t.akun.kembali}
+			</a>
 			<p aria-live="polite">{kabar}</p>
-			{#if kini}<button type="button" onclick={bagikan}>Bagikan</button>{/if}
+			{#if kini}<button type="button" onclick={bagikan}>{t.akun.bagikan}</button>{/if}
 		</div>
 		{#key a.kode}<Galeri foto={a.foto} kode={a.kode} pudar={terjual} />{/key}
 	</div>
@@ -128,33 +138,36 @@
 			<div class="label__kertas">
 				<div class="label__atas"><span>{a.kode}</span>{@render status()}</div>
 				<h1 class="label__nama">{a.nama}</h1>
-				<p class={['harga', panjang && 'harga--panjang']}>{rupiah(a.harga)}</p>
+				<p class={['harga', panjang && 'harga--panjang']}>{rupiah(a.harga, bahasa)}</p>
 				{#if a.keunggulan.length}
-					<ul class="label__unggul">
+					<ul class="label__unggul" lang="id">
 						{#each a.keunggulan as k, i (i)}<li>{k}</li>{/each}
 					</ul>
 				{/if}
 				<div class="beli">
 					{#if terjual}
-						<p>Akun ini sudah terjual dan tidak bisa dipesan.</p>
+						<p>{t.akun.sudahTerjual}</p>
 						{@render tombol()}
 					{:else if data.kontak}
 						<fieldset>
-							<legend>Cara transaksi</legend>
+							<legend>{t.akun.caraTransaksi}</legend>
 							{#each CARA_TRANSAKSI as c (c)}
-								<label><input type="radio" name="cara" value={c} bind:group={cara} /> {c}</label>
+								<label>
+									<input type="radio" name="cara" value={c} bind:group={cara} />
+									{t.akun.cara[c]}
+								</label>
 							{/each}
 						</fieldset>
 						{@render tombol()}
 						<p class="redup">
-							Dibalas pukul {data.jamBalas}.
-							{diLuarJam
-								? 'Sekarang di luar jam balas, jadi balasan menyusul.'
-								: 'Di luar jam itu, balasan menyusul.'}
+							{t.akun.dibalas(data.jamBalas ?? '')}
+							{diLuarJam ? t.akun.diLuarJam : t.akun.bilaDiLuar}
 						</p>
-						<p><a href={resolve('/(publik)/cara-beli')}>Baca cara beli dan risikonya</a></p>
+						<p>
+							<a href={resolve('/(publik)/[[bahasa=bahasa]]/cara-beli', ke)}>{t.akun.bacaRisiko}</a>
+						</p>
 					{:else}
-						<p>Penjual belum mencantumkan nomor WhatsApp.</p>
+						<p>{t.akun.tanpaNomor}</p>
 					{/if}
 				</div>
 			</div>
@@ -162,7 +175,7 @@
 	</div>
 	<div class="rinci">
 		<section class="lembar">
-			<h2>Isi akun</h2>
+			<h2>{t.akun.isi}</h2>
 			<dl class="fakta">
 				{#each rincian as [label, nilai], i (i)}
 					<div>
@@ -173,9 +186,10 @@
 			</dl>
 		</section>
 		<section class="lembar">
-			<h2>Deskripsi</h2>
+			<h2>{t.akun.deskripsi}</h2>
 			{#if item.length}
-				<ul class="item">
+				{#if t.tulisanPenjual}<p class="redup">{t.tulisanPenjual}</p>{/if}
+				<ul class="item" lang="id">
 					{#each item as k, i (i)}
 						<li class={{ kelompok: k.isi.length }}>
 							{k.nama}
@@ -191,20 +205,20 @@
 		</section>
 		{#if a.catatan}
 			<section class="lembar">
-				<h2>Catatan penjual</h2>
-				<p class="catatan">{a.catatan}</p>
+				<h2>{t.akun.catatan}</h2>
+				<p class="catatan" lang="id">{a.catatan}</p>
 			</section>
 		{/if}
 	</div>
 </div>
 
 <div class="bilah">
-	<p class={['harga', panjang && 'harga--panjang']}>{rupiah(a.harga)}</p>
+	<p class={['harga', panjang && 'harga--panjang']}>{rupiah(a.harga, bahasa)}</p>
 	{@render tombol()}
 	<p class="jam redup">
-		{LABEL_STATUS[a.status]}{#if wa && data.jamBalas}, {diLuarJam
-				? 'balasan menyusul'
-				: `dibalas ${data.jamBalas.replace(' WIB', '')}`}{/if}
+		{t.status[a.status]}{#if wa && data.jamBalas}, {diLuarJam
+				? t.akun.menyusul
+				: t.akun.dibalasSingkat(data.jamBalas.replace(/ WIB.*/, ''))}{/if}
 	</p>
 </div>
 

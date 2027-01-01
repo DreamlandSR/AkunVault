@@ -70,7 +70,7 @@ test('sitemap dan robots', async ({ request }) => {
 	const peta = await request.get(`${TOKO}/sitemap.xml`);
 	expect(peta.headers()['content-type']).toContain('application/xml');
 	const isi = await peta.text();
-	expect(isi.match(/<loc>/g)).toHaveLength(34);
+	expect(isi.match(/<loc>/g)).toHaveLength(68);
 	expect(isi).toContain(`<loc>${TOKO}/akun/nte-0014-akun-contoh-nomor-28</loc>`);
 	expect(isi).not.toContain('admin');
 	expect(await (await request.get(`${alamat('kosong')}/sitemap.xml`)).text()).toContain(

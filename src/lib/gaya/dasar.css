@@ -335,6 +335,19 @@
 .tema :is(.kepala, .beludru) :focus-visible {
 	outline-color: #fff;
 }
+/* Pengalih bahasa: kotak bergaris tepi, supaya beda dari tautan halaman. */
+.tema .kepala nav .bahasa {
+	align-self: center;
+	justify-content: center;
+	min-width: 40px;
+	min-height: 32px;
+	border: 1px solid var(--warna-alas-garis);
+	border-radius: var(--radius);
+	font-size: var(--ukuran-1);
+}
+.tema .kepala nav .bahasa:hover {
+	border-color: var(--warna-terang);
+}
 /* Alas beludru selebar layar: latar baris pertama sebuah grid. */
 .tema .alas {
 	grid-row: 1;

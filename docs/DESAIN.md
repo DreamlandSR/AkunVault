@@ -262,6 +262,7 @@ Di iPhone, huruf isian tetap 16 px karena Safari memperbesar halaman bila lebih 
 - **Form:** label di atas isian, pesan error tepat di bawahnya dan dihubungkan dengan `aria-describedby`.
 - **Halaman bacaan** (Cara beli, Privasi): satu kolom selebar `--lebar-baca`, kelas `.dokumen`.
 - **Kosong:** sebutkan keadaannya dan beri satu aksi.
+- **Pengalih bahasa:** kotak bergaris tepi di ujung navigasi, berisi kode bahasa tujuan (EN atau ID). Tanpa bendera.
 - **Ikon:** tidak ada. Semua aksi memakai kata.
 - **Admin:** memakai token dan komponen yang sama, tanpa beludru dan label gantung.
 
@@ -269,7 +270,7 @@ Di iPhone, huruf isian tetap 16 px karena Safari memperbesar halaman bila lebih 
 - Huruf kapital hanya di awal kalimat dan nama. Tombol berupa kata kerja: "Simpan akun", "Terbitkan", "Tandai sudah diperiksa".
 - Nama aksi tetap sama dari tombol sampai pesan hasilnya: "Terbitkan" menghasilkan "Akun diterbitkan".
 - Pesan error menyebut masalah dan cara memperbaikinya.
-- Data yang belum ada ditulis "Belum dicantumkan". Harga ditulis `Rp 1.250.000`.
+- Data yang belum ada ditulis "Belum dicantumkan". Harga ditulis `Rp 1.250.000`, atau `Rp 1,250,000` di versi Inggris.
 
 ## 12. Larangan
 Hitam-emas, gradien, glassmorphism, warna kelangkaan, emoji sebagai ikon, animasi masuk saat digulir, teks di atas foto, dan angka atau testimoni karangan.

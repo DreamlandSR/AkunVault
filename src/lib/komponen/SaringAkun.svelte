@@ -2,10 +2,10 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { LABEL_STATUS } from '#lib/katalog/label.ts';
-	import { bacaSaringan, tulisSaringan, type Saringan } from '#lib/katalog/saring.ts';
+	import { pakaiBahasa } from '#lib/bahasa/pakai.ts';
+	import { bacaHarga, bacaSaringan, tulisSaringan, type Saringan } from '#lib/katalog/saring.ts';
 	import { DAFTAR_STATUS } from '#lib/katalog/tipe.ts';
-	import { bacaAngka, ribuan } from '#lib/rupiah.ts';
+	import { ribuan } from '#lib/rupiah.ts';
 
 	type Props = {
 		saringan: Saringan;
@@ -14,22 +14,22 @@
 		jumlahAktif: number;
 	};
 	let { saringan, game, rank, jumlahAktif }: Props = $props();
-
+	const { bahasa, t, ke } = $derived(pakaiBahasa());
 	let terbuka = $state(false);
 	let formulir: HTMLFormElement;
 
-	const HARGA = [
-		{ nama: 'min', label: 'Harga dari', contoh: 'Dari' },
-		{ nama: 'maks', label: 'Harga sampai', contoh: 'Sampai' }
-	] as const;
+	const HARGA = $derived([
+		{ nama: 'min' as const, label: t.saring.hargaDari, contoh: t.saring.dari },
+		{ nama: 'maks' as const, label: t.saring.hargaSampai, contoh: t.saring.sampai }
+	]);
 	// Isian yang tidak terbaca tetap ditampilkan beserta sebabnya, tidak hilang diam-diam.
 	const mentah = (nama: 'min' | 'maks') => {
 		const nilai = saringan[nama];
-		return nilai === null ? (page.url.searchParams.get(nama) ?? '').trim() : ribuan(nilai);
+		return nilai === null ? (page.url.searchParams.get(nama) ?? '').trim() : ribuan(nilai, bahasa);
 	};
 	const salah = (nama: 'min' | 'maks') => {
 		const isi = mentah(nama);
-		return isi !== '' && bacaAngka(isi) === null;
+		return isi !== '' && bacaHarga(isi) === null;
 	};
 	const hargaSalah = $derived(salah('min') || salah('maks'));
 
@@ -39,13 +39,16 @@
 		if ((e.target as HTMLSelectElement).name === 'game') isi.delete('rank');
 		const params = new URLSearchParams([...isi].map(([k, v]) => [k, (v as string).trim()]));
 		const salah = HARGA.map(({ nama }) => [nama, params.get(nama) ?? '']).filter(
-			([, teks]) => teks && bacaAngka(teks) === null
+			([, teks]) => teks && bacaHarga(teks) === null
 		);
 		const query = [
 			tulisSaringan(bacaSaringan(params)).slice(1),
 			new URLSearchParams(salah).toString()
 		];
-		await goto(resolve(`/(publik)/katalog?${query.filter(Boolean).join('&')}`), { reset: false });
+		await goto(
+			resolve(`/(publik)/[[bahasa=bahasa]]/katalog?${query.filter(Boolean).join('&')}`, ke),
+			{ reset: false }
+		);
 	}
 </script>
 
@@ -56,22 +59,22 @@
 	aria-controls="saringan"
 	onclick={() => (terbuka = !terbuka)}
 >
-	Saring dan urutkan{jumlahAktif ? ` (${jumlahAktif} aktif)` : ''}
-	<span aria-hidden="true">{terbuka ? 'Tutup' : 'Buka'}</span>
+	{t.saring.judul}{jumlahAktif ? t.saring.aktif(jumlahAktif) : ''}
+	<span aria-hidden="true">{terbuka ? t.saring.tutup : t.saring.buka}</span>
 </button>
 <form
 	id="saringan"
 	class={{ terbuka }}
-	aria-label="Saring dan urutkan"
-	action={resolve('/(publik)/katalog')}
+	aria-label={t.saring.judul}
+	action={resolve('/(publik)/[[bahasa=bahasa]]/katalog', ke)}
 	bind:this={formulir}
 	onchange={terapkan}
 >
 	{#if saringan.q}<input type="hidden" name="q" value={saringan.q} />{/if}
 	<div class="isian">
-		<label for="s-game">Game</label>
+		<label for="s-game">{t.saring.game}</label>
 		<select id="s-game" name="game" value={saringan.game}>
-			<option value="">Semua game</option>
+			<option value="">{t.saring.semuaGame}</option>
 			{#each game as g (g.slug)}<option value={g.slug}>{g.nama}</option>{/each}
 			{#if saringan.game && !game.some((g) => g.slug === saringan.game)}
 				<option value={saringan.game}>{saringan.game}</option>
@@ -79,7 +82,7 @@
 		</select>
 	</div>
 	<fieldset class="isian">
-		<legend>Harga (Rp)</legend>
+		<legend>{t.saring.harga}</legend>
 		<div class="rentang">
 			{#each HARGA as h (h.nama)}
 				<input
@@ -97,35 +100,39 @@
 			{/each}
 		</div>
 		{#if hargaSalah}
-			<p class="pesan-error" id="galat-harga">Tulis angka saja, misalnya 500000.</p>
+			<p class="pesan-error" id="galat-harga">{t.saring.hargaSalah}</p>
 		{/if}
 	</fieldset>
 	<div class="isian">
-		<label for="s-rank">Rank</label>
+		<label for="s-rank">{t.saring.rank}</label>
 		<select id="s-rank" name="rank" value={saringan.rank} disabled={!rank.length}>
 			<option value="">
-				{rank.length ? 'Semua rank' : saringan.game ? 'Tidak ada rank' : 'Pilih game dulu'}
+				{rank.length
+					? t.saring.semuaRank
+					: saringan.game
+						? t.saring.tanpaRank
+						: t.saring.pilihGameDulu}
 			</option>
 			{#each rank as r (r)}<option value={r}>{r}</option>{/each}
 		</select>
 	</div>
 	<div class="isian">
-		<label for="s-status">Status</label>
+		<label for="s-status">{t.saring.status}</label>
 		<select id="s-status" name="status" value={saringan.status}>
-			<option value="">Belum terjual</option>
-			{#each DAFTAR_STATUS as s (s)}<option value={s}>{LABEL_STATUS[s]}</option>{/each}
-			<option value="semua">Semua status</option>
+			<option value="">{t.saring.belumTerjual}</option>
+			{#each DAFTAR_STATUS as s (s)}<option value={s}>{t.status[s]}</option>{/each}
+			<option value="semua">{t.saring.semuaStatus}</option>
 		</select>
 	</div>
 	<div class="isian">
-		<label for="s-urut">Urutkan</label>
+		<label for="s-urut">{t.saring.urutkan}</label>
 		<select id="s-urut" name="urut" value={saringan.urut}>
-			<option value="terbaru">Terbaru</option>
-			<option value="termurah">Harga terendah</option>
-			<option value="termahal">Harga tertinggi</option>
+			<option value="terbaru">{t.saring.terbaru}</option>
+			<option value="termurah">{t.saring.termurah}</option>
+			<option value="termahal">{t.saring.termahal}</option>
 		</select>
 	</div>
-	<noscript><button class="tombol">Terapkan</button></noscript>
+	<noscript><button class="tombol">{t.saring.terapkan}</button></noscript>
 </form>
 
 <style>

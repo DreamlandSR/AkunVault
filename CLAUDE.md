@@ -19,6 +19,7 @@ Galeri akun game untuk dijual. Pembeli tanpa login; satu admin. UI dan dokumen b
 - Beberapa kueri sekaligus: pakai `atomik()`; driver HTTP Neon tidak mendukung `db.transaction`.
 - Jangan memakai gaya inline; CSP memblokirnya.
 - Nama domain memakai bahasa Indonesia (akun, foto, status), mengikuti ARSITEKTUR.md.
+- Teks halaman pembeli ada dalam dua bahasa: tulis di `src/lib/bahasa/kamus.ts` (Indonesia dan Inggris), bukan langsung di komponen. Tautan antarhalaman pembeli memakai `resolve(…, ke)` dari `pakaiBahasa()`. Admin hanya berbahasa Indonesia.
 - Mobile-first, rapi mulai 360 px, WCAG 2.2 AA.
 
 ## Larangan khusus proyek

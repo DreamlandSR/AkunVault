@@ -118,6 +118,7 @@ Aturan:
 | `GET /katalog` | Query: `q`, `game`, `min`, `maks`, `rank`, `status`, `urut`, `hal` |
 | `GET /akun/[slug]` | Detail. Dicari lewat kode; slug lama dialihkan (307) ke slug terbaru |
 | `GET /cara-beli`, `GET /privasi` | Penjelasan tetap ditambah isi dari pengaturan |
+| `/en`, `/en/katalog`, dan seterusnya | Halaman pembeli yang sama dalam bahasa Inggris. Parameter `[[bahasa=bahasa]]` (`src/params.ts`); teksnya di `src/lib/bahasa/kamus.ts` |
 | `GET /foto/[kunci]/[ukuran]` | Foto publik; ukuran selain daftar resmi ditolak |
 | `POST /api/hitung` | `{kode, jenis}`; hanya menambah hitungan; hanya dari situs sendiri dan untuk akun yang terbit; admin yang sedang masuk tidak dihitung |
 | `GET /sitemap.xml`, `GET /robots.txt` | `/admin` dan seluruh staging memakai header `noindex`, bukan larangan di `robots.txt` |

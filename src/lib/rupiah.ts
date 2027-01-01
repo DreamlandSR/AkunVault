@@ -1,8 +1,18 @@
-const format = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
+import type { Bahasa } from './bahasa/bahasa.ts';
 
-/** 1500000 menjadi "Rp 1.500.000", dengan spasi yang tidak terpotong baris. */
-export const rupiah = (nilai: number) => `Rp\u00a0${format.format(nilai)}`;
-export const ribuan = (nilai: number) => format.format(nilai);
+const format = {
+	id: new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }),
+	en: new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
+};
+
+/** 1500000 menjadi "Rp 1.500.000" (Inggris: "Rp 1,500,000"), dengan spasi yang tidak terpotong baris. */
+export const rupiah = (nilai: number, bahasa: Bahasa = 'id') =>
+	`Rp\u00a0${format[bahasa].format(nilai)}`;
+export const ribuan = (nilai: number, bahasa: Bahasa = 'id') => format[bahasa].format(nilai);
+
+/** Angka di snapshot sudah ditulis cara Indonesia. "1.142" dalam bahasa Inggris berarti satu koma. */
+export const tulisAngka = (teks: string, bahasa: Bahasa) =>
+	bahasa === 'en' && /^\d{1,3}(\.\d{3})+$/.test(teks) ? teks.replaceAll('.', ',') : teks;
 
 /**
  * Membaca "1500000", "1.500.000", atau "Rp 1.500.000". Null bila meragukan, misalnya "1,5jt"
