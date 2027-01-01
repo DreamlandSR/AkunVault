@@ -13,7 +13,7 @@
 <Pratinjau
 	judul={t.caraBeli}
 	keterangan={bahasa === 'en'
-		? 'Steps for buying an account directly or through escrow, warranty terms, and the risks to know before you pay.'
+		? 'Steps for buying an account directly or through a middleman, warranty terms, and the risks to know before you pay.'
 		: 'Langkah membeli akun secara langsung atau lewat rekber, ketentuan garansi, dan risiko yang perlu diketahui sebelum membayar.'}
 	jalur={resolve('/(publik)/[[bahasa=bahasa]]/cara-beli', ke)}
 />
@@ -52,15 +52,15 @@
 			'The seller has not added the steps for direct payment yet. Ask on WhatsApp before you pay.'
 		)}
 
-		<h2>Through escrow (rekber)</h2>
+		<h2>Through a middleman (rekber)</h2>
 		<p>
-			Escrow, called "rekber" in Indonesia, is a third party that holds the money until you have
-			received the account. You and the seller agree on the provider; AkunVault does not offer
-			escrow itself.
+			A middleman, called "rekber" in Indonesia, is a third party that holds the money until you
+			have received the account. You and the seller agree on who it is; AkunVault does not act as
+			the middleman.
 		</p>
 		{@render langkah(
 			data.rekber,
-			'The seller has not added the steps for escrow yet. Ask on WhatsApp before you pay.'
+			'The seller has not added the steps for paying through a middleman yet. Ask on WhatsApp before you pay.'
 		)}
 
 		<h2>Warranty</h2>

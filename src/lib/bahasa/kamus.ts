@@ -194,7 +194,7 @@ const en: typeof id = {
 		semua: 'See all in the catalog',
 		langkah: [
 			'Choose an account and look at all its photos.',
-			'Choose how to pay: directly to the seller, or through an escrow service you both agree on.',
+			'Choose how to pay: directly to the seller, or through a middleman you both agree on.',
 			'Press "Ask the seller". WhatsApp opens with the account code and name filled in.'
 		],
 		garansi: 'Warranty:',
@@ -270,7 +270,7 @@ const en: typeof id = {
 		tanya: 'Ask the seller',
 		tanyaDipesan: 'Ask if available',
 		caraTransaksi: 'How to pay',
-		cara: { Langsung: 'Direct', Rekber: 'Escrow' },
+		cara: { Langsung: 'Direct', Rekber: 'Middleman' },
 		dibalas: (jam) => `Replies ${jam}.`,
 		diLuarJam: 'It is outside these hours now, so the reply will come later.',
 		bilaDiLuar: 'Outside these hours, the reply will come later.',

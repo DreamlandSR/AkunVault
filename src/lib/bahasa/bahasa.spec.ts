@@ -62,7 +62,7 @@ describe('isi versi Inggris', () => {
 			})
 		);
 		expect(url.searchParams.get('text')).toBe(
-			'Hi, I would like to ask about account ML-0012 (Sultan). Payment: Escrow. https://contoh.test/en/akun/ml-0012'
+			'Hi, I would like to ask about account ML-0012 (Sultan). Payment: Middleman. https://contoh.test/en/akun/ml-0012'
 		);
 	});
 });
