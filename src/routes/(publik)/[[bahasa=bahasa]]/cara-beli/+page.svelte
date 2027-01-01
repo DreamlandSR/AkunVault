@@ -8,6 +8,14 @@
 	let { data }: PageProps = $props();
 
 	const { bahasa, t, ke } = $derived(pakaiBahasa());
+	/** Ada tulisan penjual yang hanya tersedia dalam bahasa Indonesia. */
+	const belumInggris = $derived(
+		[
+			[data.langsung.isi.length, data.langsung.bahasa],
+			[data.rekber.isi.length, data.rekber.bahasa],
+			[data.garansi.teks.length, data.garansi.bahasa]
+		].some(([panjang, b]) => panjang && b === 'id')
+	);
 </script>
 
 <Pratinjau
@@ -18,9 +26,9 @@
 	jalur={resolve('/(publik)/[[bahasa=bahasa]]/cara-beli', ke)}
 />
 
-{#snippet langkah(isi: string[], kosong: string)}
+{#snippet langkah({ isi, bahasa }: PageProps['data']['langsung'], kosong: string)}
 	{#if isi.length}
-		<ol lang="id">
+		<ol lang={bahasa}>
 			{#each isi as l, i (i)}<li>{l}</li>{/each}
 		</ol>
 	{:else}
@@ -39,10 +47,8 @@
 			</a>, look at all its photos, then press "{t.akun.tanya}". WhatsApp opens with the account
 			code and name filled in. No payment is made on this site.
 		</p>
-		{#if data.langsung.length || data.rekber.length || data.garansi}
-			<p class="redup">
-				The numbered steps and the warranty were written by the seller and are not translated.
-			</p>
+		{#if belumInggris}
+			<p class="redup">Some parts written by the seller are only available in Indonesian.</p>
 		{/if}
 
 		<h2>Direct payment</h2>
@@ -64,8 +70,8 @@
 		)}
 
 		<h2>Warranty</h2>
-		{#if data.garansi}
-			<p class="isi" lang="id">{data.garansi}</p>
+		{#if data.garansi.teks}
+			<p class="isi" lang={data.garansi.bahasa}>{data.garansi.teks}</p>
 		{:else}
 			<p class="redup">
 				The seller has not added warranty terms yet. Agree on them through WhatsApp before you pay.
@@ -124,8 +130,8 @@
 		)}
 
 		<h2>Garansi</h2>
-		{#if data.garansi}
-			<p class="isi">{data.garansi}</p>
+		{#if data.garansi.teks}
+			<p class="isi">{data.garansi.teks}</p>
 		{:else}
 			<p class="redup">
 				Ketentuan garansi belum diisi oleh penjual. Sepakati lewat WhatsApp sebelum membayar.

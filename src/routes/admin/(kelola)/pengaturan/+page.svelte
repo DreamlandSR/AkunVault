@@ -32,12 +32,43 @@
 				'Boleh kosong. Penjelasan utamanya sudah ada di halaman Kebijakan privasi; isian ini tampil di bawahnya.'
 		}
 	] as const;
+	const TEKS_EN = [
+		{ nama: 'caraLangsungEn', label: 'Cara beli: transaksi langsung (Inggris)' },
+		{ nama: 'caraRekberEn', label: 'Cara beli: lewat rekber (Inggris)' },
+		{ nama: 'garansiEn', label: 'Ketentuan garansi (Inggris)' },
+		{ nama: 'privasiEn', label: 'Kebijakan privasi: tambahan (Inggris)' }
+	] as const;
 </script>
 
 <svelte:head><title>Pengaturan | Admin AkunVault</title></svelte:head>
 
 <h1 class="judul-admin">Pengaturan</h1>
 <p class="redup">Isi di halaman ini ditujukan untuk pembeli.</p>
+
+{#snippet tulisan(
+	nama: (typeof TEKS | typeof TEKS_EN)[number]['nama'],
+	label: string,
+	lang: 'id' | 'en',
+	bantuan = ''
+)}
+	<div class={['isian', galat?.[nama] && 'isian--error']}>
+		<label for={nama}>{label}</label>
+		<textarea
+			id={nama}
+			name={nama}
+			rows="6"
+			maxlength={data.maksTeks}
+			{lang}
+			aria-invalid={galat?.[nama] ? 'true' : undefined}
+			aria-describedby={galat?.[nama] || bantuan ? `ket-${nama}` : undefined}
+			value={isi[nama]}></textarea>
+		{#if galat?.[nama] || bantuan}
+			<p id="ket-{nama}" class={galat?.[nama] ? 'pesan-error' : 'bantuan'}>
+				{galat?.[nama] ?? bantuan}
+			</p>
+		{/if}
+	</div>
+{/snippet}
 
 <form
 	class="formulir"
@@ -87,22 +118,16 @@
 		</div>
 	</fieldset>
 
-	{#each TEKS as t (t.nama)}
-		<div class={['isian', galat?.[t.nama] && 'isian--error']}>
-			<label for={t.nama}>{t.label}</label>
-			<textarea
-				id={t.nama}
-				name={t.nama}
-				rows="6"
-				maxlength={data.maksTeks}
-				aria-invalid={galat?.[t.nama] ? 'true' : undefined}
-				aria-describedby="ket-{t.nama}"
-				value={isi[t.nama]}></textarea>
-			<p id="ket-{t.nama}" class={galat?.[t.nama] ? 'pesan-error' : 'bantuan'}>
-				{galat?.[t.nama] ?? t.bantuan}
-			</p>
-		</div>
-	{/each}
+	{#each TEKS as t (t.nama)}{@render tulisan(t.nama, t.label, 'id', t.bantuan)}{/each}
+
+	<section aria-labelledby="judul-inggris">
+		<h2 id="judul-inggris">Versi bahasa Inggris</h2>
+		<p class="bantuan">
+			Boleh kosong: pembeli lalu melihat teks Indonesianya. Bila teks Indonesia di atas diubah, ubah
+			juga di sini.
+		</p>
+		{#each TEKS_EN as t (t.nama)}{@render tulisan(t.nama, t.label, 'en')}{/each}
+	</section>
 
 	<div class="baris-tombol">
 		<button class="tombol">Simpan pengaturan</button>
@@ -117,6 +142,12 @@
 	.formulir {
 		margin-top: var(--s-5);
 		gap: var(--s-5);
+	}
+	section {
+		display: grid;
+		gap: var(--s-5);
+		padding-top: var(--s-5);
+		border-top: 1px solid var(--warna-garis);
 	}
 	fieldset {
 		border: 0;

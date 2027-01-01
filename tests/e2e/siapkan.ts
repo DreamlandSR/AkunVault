@@ -42,7 +42,11 @@ if (keadaan !== 'kosong') {
 		caraLangsung: '1. Langkah langsung satu\n2. Langkah langsung dua',
 		caraRekber: 'Langkah rekber satu',
 		garansi: 'Garansi contoh baris satu.\nGaransi contoh baris dua.',
-		privasi: 'Tambahan privasi contoh.'
+		privasi: 'Tambahan privasi contoh.',
+		// Rekber dan privasi sengaja tanpa versi Inggris.
+		caraLangsungEn: '1. Direct step one\n2. Direct step two',
+		caraRekberEn: '',
+		garansiEn: 'Sample warranty.'
 	};
 	const isi = [
 		{ key: 'ringkasan:v1', value: JSON.stringify(ringkasan) },

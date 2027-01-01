@@ -37,7 +37,11 @@ export const actions: Actions = {
 			caraLangsung: teks('caraLangsung'),
 			caraRekber: teks('caraRekber'),
 			garansi: teks('garansi'),
-			privasi: teks('privasi')
+			privasi: teks('privasi'),
+			caraLangsungEn: teks('caraLangsungEn'),
+			caraRekberEn: teks('caraRekberEn'),
+			garansiEn: teks('garansiEn'),
+			privasiEn: teks('privasiEn')
 		};
 		const isian = v.safeParse(IsianPengaturan, mentah);
 		if (!isian.success) {

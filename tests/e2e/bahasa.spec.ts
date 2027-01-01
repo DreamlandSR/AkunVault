@@ -104,3 +104,21 @@ test('mesin pencari menemukan pasangan bahasanya', async ({ request }) => {
 		`<loc>${TOKO}/en${AKUN}</loc>`
 	);
 });
+
+test('tulisan penjual memakai versi Inggris bila ada, selain itu Indonesia', async ({ page }) => {
+	await page.goto(`${TOKO}/en/cara-beli`);
+	const langkah = page.locator('.dokumen ol');
+	await expect(langkah.nth(0).locator('li')).toHaveText(['Direct step one', 'Direct step two']);
+	await expect(langkah.nth(0)).toHaveAttribute('lang', 'en');
+	await expect(langkah.nth(1)).toHaveText('Langkah rekber satu');
+	await expect(langkah.nth(1)).toHaveAttribute('lang', 'id');
+	await expect(page.getByText('Sample warranty.')).toBeVisible();
+	await expect(page.getByText('only available in Indonesian')).toBeVisible();
+	await page.goto(`${TOKO}/en`);
+	await expect(page.locator('#cara-beli')).toContainText('Warranty: Sample warranty.');
+	await page.goto(`${TOKO}/en/privasi`);
+	await expect(page.getByText('Tambahan privasi contoh.')).toHaveAttribute('lang', 'id');
+	await page.goto(`${TOKO}/cara-beli`);
+	await expect(page.getByText('Garansi contoh baris satu.')).toBeVisible();
+	await expect(page.getByText('Sample warranty.')).toHaveCount(0);
+});

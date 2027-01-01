@@ -206,7 +206,11 @@ describe('pengaturan', () => {
 		caraLangsung: ' Satu\r\nDua ',
 		caraRekber: '',
 		garansi: '',
-		privasi: ''
+		privasi: '',
+		caraLangsungEn: ' One\r\nTwo ',
+		caraRekberEn: '',
+		garansiEn: '',
+		privasiEn: ''
 	};
 
 	it('menyimpan nomor 08… sebagai 628…', async () => {
@@ -215,7 +219,8 @@ describe('pengaturan', () => {
 		expect(await bacaPengaturan(db)).toMatchObject({
 			nomorWa: '6281200000000',
 			jamTutup: '21:00',
-			caraLangsung: 'Satu\nDua'
+			caraLangsung: 'Satu\nDua',
+			caraLangsungEn: 'One\nTwo'
 		});
 	});
 
@@ -228,5 +233,6 @@ describe('pengaturan', () => {
 		expect(galat({ jamBuka: '25:00' })).toHaveProperty('jamBuka');
 		expect(galat({ jamTutup: '07:00' })).toHaveProperty('jamTutup');
 		expect(galat({ garansi: 'x'.repeat(5001) })).toHaveProperty('garansi');
+		expect(galat({ garansiEn: 'x'.repeat(5001) })).toHaveProperty('garansiEn');
 	});
 });

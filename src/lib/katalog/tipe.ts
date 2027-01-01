@@ -50,4 +50,9 @@ export type TokoPublik = {
 	caraRekber: string;
 	garansi: string;
 	privasi: string;
+	/** Kosong, atau tidak ada di data yang disebarkan sebelum isian Inggris dibuat. */
+	caraLangsungEn?: string;
+	caraRekberEn?: string;
+	garansiEn?: string;
+	privasiEn?: string;
 };

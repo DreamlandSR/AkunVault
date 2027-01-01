@@ -153,7 +153,7 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
 - Staging sudah dicegah masuk mesin pencari sejak T-12.
 
 ## T-17: Ganti bahasa
-- Status: review
+- Status: done
 - User story: US-15
 - Asal: permintaan pemilik
 - Kriteria penerimaan:
@@ -161,4 +161,13 @@ Acuan: PRD 1.0, ARSITEKTUR 1.0, DESAIN 1.0. Tugas dikerjakan berurutan, satu per
   - [x] Pengalih di kepala halaman membuka halaman yang sama beserta saringannya
   - [x] Harga, tanggal, galeri, pesan WhatsApp, dan pratinjau tautan mengikuti bahasa
   - [x] Mesin pencari diberi tahu pasangan bahasanya lewat `hreflang` dan sitemap
-- Catatan: tulisan penjual tidak diterjemahkan. Bila perlu, tambahkan isian Inggris di Pengaturan.
+- Catatan: tayang di `akunvault.shop` sejak 1 Januari 2027. Tulisan penjual tidak diterjemahkan.
+
+## T-18: Isian bahasa Inggris di Pengaturan
+- Status: review
+- User story: US-14, US-15
+- Asal: permintaan pemilik
+- Kriteria penerimaan:
+  - [x] Langkah langsung, langkah rekber, garansi, dan tambahan privasi punya isian Inggris yang boleh kosong
+  - [x] Versi Inggris situs memakainya; yang kosong menampilkan teks Indonesia dengan keterangan
+- Catatan: butuh migrasi `0005_teks_inggris` sebelum dipasang.
