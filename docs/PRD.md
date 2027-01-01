@@ -129,13 +129,18 @@ penyediaan jasa rekber oleh website, dan aplikasi mobile.
 - [ ] Bisa mengubah nomor WhatsApp, jam balas, isi Cara beli, dan ketentuan garansi.
 - [ ] Nomor lokal (08…) otomatis diubah ke format internasional (628…).
 
+**US-15: Ganti bahasa.** Sebagai pembeli, saya ingin membaca situs dalam bahasa Inggris.
+- [x] Semua halaman pembeli bisa dialihkan antara Indonesia dan Inggris tanpa pindah halaman atau kehilangan saringan.
+- [x] Bahasa tetap sama sampai pesan WhatsApp dan saat tautannya dibagikan, tanpa cookie.
+- [x] Tulisan penjual (nama, deskripsi, langkah transaksi, garansi) tampil apa adanya dan diberi keterangan.
+
 ## 6. Kebutuhan non-fungsional
 - **Keamanan:** mengikuti OWASP Top 10; HTTPS, header keamanan, cookie sesi HttpOnly/Secure/SameSite, validasi di server, rahasia hanya di variabel environment.
 - **Data pribadi (UU PDP):** pembeli tidak mengisi formulir apa pun. Statistik berupa hitungan tanpa cookie pelacak dan tanpa menyimpan alamat IP. Pembatasan login memakai pengenal yang di-hash dan kedaluwarsa otomatis.
 - **Data terlarang:** password, email, dan OTP akun game tidak punya kolom di sistem. "Jenis login" hanya menyimpan nama metodenya, mis. "Google" atau "Moonton".
 - **Aksesibilitas:** WCAG 2.2 AA, termasuk teks alternatif foto, fokus terlihat, dan area sentuh memadai.
 - **Performa:** LCP ≤ 2,5 detik, INP ≤ 200 ms, CLS ≤ 0,1 di HP; foto di luar layar dimuat belakangan.
-- **Tampilan:** bahasa Indonesia, mobile-first, rapi mulai lebar 360 px. Warna mengikuti kebiasaan toko online: latar terang, netral, satu aksen untuk aksi utama. Detailnya ditentukan di `docs/DESAIN.md`.
+- **Tampilan:** bahasa Indonesia (halaman pembeli juga tersedia dalam bahasa Inggris), mobile-first, rapi mulai lebar 360 px. Warna mengikuti kebiasaan toko online: latar terang, netral, satu aksen untuk aksi utama. Detailnya ditentukan di `docs/DESAIN.md`.
 - **Browser:** dua versi terakhir Chrome, Safari, Edge, Firefox, dan Samsung Internet.
 - **Kejujuran:** tidak ada testimoni, jumlah pembeli, diskon, stok, atau hitung mundur karangan.
 - **Biaya:** Rp0 per bulan di luar domain, selama di bawah batas paket gratis. Tidak boleh bergantung pada layanan yang mewajibkan kartu debit/kredit.

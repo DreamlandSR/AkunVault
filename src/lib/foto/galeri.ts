@@ -2,6 +2,7 @@
 import PhotoSwipe from 'photoswipe';
 import 'photoswipe/style.css';
 import './galeri.css';
+import type { KAMUS } from '../bahasa/kamus.ts';
 import type { FotoPublik } from '../katalog/tipe.ts';
 import { alamatFoto, sumberFoto } from './sumber.ts';
 import { ukuranVersi } from './tutup.ts';
@@ -10,6 +11,7 @@ type Pilihan = {
 	foto: (FotoPublik & { alt: string })[];
 	mulai: number;
 	judul: string;
+	teks: (typeof KAMUS)['id']['foto'];
 	saatPindah: (nomor: number) => void;
 	saatTerbuka: () => void;
 	saatTutup: () => void;
@@ -55,17 +57,16 @@ export function bukaGaleri(p: Pilihan): PhotoSwipe {
 		// Selalu terasa membesar, termasuk di layar lebar.
 		secondaryZoomLevel: (z) => Math.max(Math.min(1, z.fit * 3), z.fit * 2),
 		returnFocus: false,
-		indexIndicatorSep: ' dari ',
-		errorMsg: 'Foto gagal dimuat. Periksa internet, lalu coba lagi.',
+		indexIndicatorSep: p.teks.pemisah,
+		errorMsg: p.teks.gagal,
 		// Aksi memakai kata, bukan ikon (DESAIN bagian 10). Judul kosong: kata itulah namanya.
-		closeSVG: 'Tutup',
+		closeSVG: p.teks.tutup,
 		closeTitle: '',
-		zoomSVG:
-			'<span class="galeri-perbesar">Perbesar</span><span class="galeri-paskan">Paskan layar</span>',
+		zoomSVG: `<span class="galeri-perbesar">${p.teks.besarkan}</span><span class="galeri-paskan">${p.teks.paskan}</span>`,
 		zoomTitle: '',
-		arrowPrevSVG: 'Sebelumnya',
+		arrowPrevSVG: p.teks.sebelumnya,
 		arrowPrevTitle: '',
-		arrowNextSVG: 'Berikutnya',
+		arrowNextSVG: p.teks.berikutnya,
 		arrowNextTitle: ''
 	});
 	galeri.on('change', () => p.saatPindah(galeri.currIndex));

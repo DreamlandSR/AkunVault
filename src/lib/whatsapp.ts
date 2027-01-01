@@ -1,3 +1,6 @@
+import type { Bahasa } from './bahasa/bahasa.ts';
+import { KAMUS } from './bahasa/kamus.ts';
+
 export const CARA_TRANSAKSI = ['Langsung', 'Rekber'] as const;
 export type CaraTransaksi = (typeof CARA_TRANSAKSI)[number];
 
@@ -9,11 +12,13 @@ type Pertanyaan = {
 	cara: CaraTransaksi;
 	/** Alamat lengkap halaman akun. */
 	tautan: string;
+	bahasa?: Bahasa;
 };
 
 /** Membuka WhatsApp dengan pertanyaan yang sudah terisi. */
-export function tautanWa({ nomor, kode, nama, cara, tautan }: Pertanyaan): string {
-	const pesan = `Halo, saya mau tanya akun ${kode} (${nama}). Cara transaksi: ${cara}. ${tautan}`;
+export function tautanWa({ nomor, kode, nama, cara, tautan, bahasa = 'id' }: Pertanyaan): string {
+	const { akun } = KAMUS[bahasa];
+	const pesan = `${akun.pesan(kode, nama, akun.cara[cara])} ${tautan}`;
 	return `https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}`;
 }
 

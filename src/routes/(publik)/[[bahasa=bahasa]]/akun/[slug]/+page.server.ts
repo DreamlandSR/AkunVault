@@ -10,6 +10,9 @@ export const load: PageServerLoad = async ({ params }) => {
 	if (!akun) error(404, 'Akun tidak ditemukan.');
 	// Nama akun berubah atau tautannya terpotong. Sementara (307), karena nama bisa dikembalikan.
 	if (akun.slug !== params.slug)
-		redirect(307, resolve('/(publik)/akun/[slug]', { slug: akun.slug }));
+		redirect(
+			307,
+			resolve('/(publik)/[[bahasa=bahasa]]/akun/[slug]', { ...params, slug: akun.slug })
+		);
 	return { akun };
 };

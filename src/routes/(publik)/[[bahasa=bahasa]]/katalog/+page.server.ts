@@ -1,3 +1,4 @@
+import { bahasaDari } from '#lib/bahasa/bahasa.ts';
 import { bacaSaringan, saringAkun, sebutSaringan } from '#lib/katalog/saring.ts';
 import type { Ringkasan } from '#lib/katalog/tipe.ts';
 import { bacaRingkasan } from '#lib/server/katalog/baca.ts';
@@ -16,7 +17,7 @@ export const load: PageServerLoad = async ({ url }) => {
 	return {
 		...hasil,
 		saringan: { ...saringan, hal: hasil.hal },
-		aktif: sebutSaringan(saringan, game?.nama),
+		aktif: sebutSaringan(saringan, game?.nama, bahasaDari(url.pathname)),
 		game: ringkasan.game.map(({ slug, nama }) => ({ slug, nama })),
 		namaGame: game?.nama ?? null,
 		rank: game?.rank ?? [],

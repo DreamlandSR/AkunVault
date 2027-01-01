@@ -1,5 +1,6 @@
 import { bacaAngka, rupiah } from '../rupiah.ts';
-import { LABEL_STATUS } from './label.ts';
+import type { Bahasa } from '../bahasa/bahasa.ts';
+import { KAMUS } from '../bahasa/kamus.ts';
 import { DAFTAR_STATUS, type AkunRingkas, type Ringkasan, type StatusAkun } from './tipe.ts';
 
 export const URUTAN = ['terbaru', 'termurah', 'termahal'] as const;
@@ -21,6 +22,10 @@ export type Saringan = {
 export const PER_HALAMAN = 24;
 export const MAKS_CARI = 80;
 
+/** Harga di saringan boleh memakai pemisah Indonesia (1.500.000) atau Inggris (1,500,000). */
+export const bacaHarga = (isian: string) =>
+	bacaAngka(/^\D*\d{1,3}(,\d{3})+$/.test(isian.trim()) ? isian.replaceAll(',', '.') : isian);
+
 /** Membaca saringan dari URL. Nilai yang tidak dikenal diabaikan, bukan menjadi error. */
 export function bacaSaringan(params: URLSearchParams): Saringan {
 	const teks = (nama: string) => (params.get(nama) ?? '').trim().slice(0, MAKS_CARI);
@@ -30,8 +35,8 @@ export function bacaSaringan(params: URLSearchParams): Saringan {
 	return {
 		q: teks('q'),
 		game,
-		min: bacaAngka(teks('min')),
-		maks: bacaAngka(teks('maks')),
+		min: bacaHarga(teks('min')),
+		maks: bacaHarga(teks('maks')),
 		// Rank hanya bermakna bila game dipilih.
 		rank: game ? teks('rank') : '',
 		status: status === 'semua' ? status : (DAFTAR_STATUS.find((s) => s === status) ?? ''),
@@ -54,14 +59,19 @@ export function tulisSaringan(s: Partial<Saringan>): string {
 }
 
 /** Saringan yang sedang dipakai, dalam kata-kata. Urutan dan halaman bukan saringan. */
-export function sebutSaringan(s: Saringan, namaGame: string | undefined): string[] {
+export function sebutSaringan(
+	s: Saringan,
+	namaGame: string | undefined,
+	bahasa: Bahasa = 'id'
+): string[] {
+	const { sebut, saring, status } = KAMUS[bahasa];
 	return [
-		s.q && `Pencarian "${s.q}"`,
-		s.game && `Game ${namaGame ?? s.game}`,
-		s.min !== null && `Harga mulai ${rupiah(s.min)}`,
-		s.maks !== null && `Harga sampai ${rupiah(s.maks)}`,
-		s.rank && `Rank ${s.rank}`,
-		s.status && (s.status === 'semua' ? 'Semua status' : `Status ${LABEL_STATUS[s.status]}`)
+		s.q && sebut.cari(s.q),
+		s.game && sebut.game(namaGame ?? s.game),
+		s.min !== null && sebut.min(rupiah(s.min, bahasa)),
+		s.maks !== null && sebut.maks(rupiah(s.maks, bahasa)),
+		s.rank && sebut.rank(s.rank),
+		s.status && (s.status === 'semua' ? saring.semuaStatus : sebut.status(status[s.status]))
 	].filter((x) => typeof x === 'string' && x !== '') as string[];
 }
 

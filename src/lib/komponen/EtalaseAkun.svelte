@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { pakaiBahasa } from '#lib/bahasa/pakai.ts';
 	import { alamatFoto, sumberFoto } from '#lib/foto/sumber.ts';
-	import { LABEL_STATUS } from '#lib/katalog/label.ts';
 	import type { AkunRingkas } from '#lib/katalog/tipe.ts';
 	import { rupiah } from '#lib/rupiah.ts';
 
@@ -14,6 +14,7 @@
 		judul: 'h2' | 'h3';
 	};
 	let { akun, judul }: Props = $props();
+	const { bahasa, t, ke } = $derived(pakaiBahasa());
 
 	/** Jumlah ganjil: di HP akun pertama tampil lebar, supaya tidak ada ruang kosong. */
 	const selebar = (i: number) => i === 0 && akun.length % 2 === 1;
@@ -39,20 +40,22 @@
 				<div class="isi">
 					<p class="meta">
 						<span>{a.kode}</span>
-						<span class="status status--{a.status}">{LABEL_STATUS[a.status]}</span>
+						<span class="status status--{a.status}">{t.status[a.status]}</span>
 					</p>
 					<svelte:element this={judul} class="nama">
-						<a href={resolve('/(publik)/akun/[slug]', { slug: a.slug })}>{a.nama}</a>
+						<a href={resolve('/(publik)/[[bahasa=bahasa]]/akun/[slug]', { ...ke, slug: a.slug })}>
+							{a.nama}
+						</a>
 					</svelte:element>
 					<ul class="info">
 						<li>{a.namaGame}</li>
 						{#if a.rank}<li>Rank {a.rank}</li>{/if}
-						{#each a.keunggulan.slice(0, 2) as k, n (n)}<li>{k}</li>{/each}
+						{#each a.keunggulan.slice(0, 2) as k, n (n)}<li lang="id">{k}</li>{/each}
 					</ul>
 				</div>
 				<div class="bayar">
-					<p class="harga">{rupiah(a.harga)}</p>
-					<span class="tombol tombol--kedua" aria-hidden="true">Lihat isi akun</span>
+					<p class="harga">{rupiah(a.harga, bahasa)}</p>
+					<span class="tombol tombol--kedua" aria-hidden="true">{t.lihatIsi}</span>
 				</div>
 			</article>
 		</li>

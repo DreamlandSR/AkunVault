@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { pakaiBahasa } from '#lib/bahasa/pakai.ts';
 	import { tulisSaringan } from '#lib/katalog/saring.ts';
 	import EtalaseAkun from '#lib/komponen/EtalaseAkun.svelte';
 	import Pratinjau from '#lib/komponen/Pratinjau.svelte';
@@ -9,31 +10,41 @@
 
 	let { data }: PageProps = $props();
 
+	const { bahasa, t, ke } = $derived(pakaiBahasa());
+
 	const halaman = (hal: number) =>
-		resolve(`/(publik)/katalog${tulisSaringan({ ...data.saringan, hal }) as `?${string}`}`);
+		resolve(
+			`/(publik)/[[bahasa=bahasa]]/katalog${tulisSaringan({ ...data.saringan, hal }) as `?${string}`}`,
+			ke
+		);
 </script>
 
 <Pratinjau
-	judul={data.namaGame ? `Akun ${data.namaGame}` : 'Katalog'}
-	keterangan="Bandingkan harga, rank, dan status semua akun game yang dijual di AkunVault."
+	judul={data.namaGame ? t.daftar.judulGame(data.namaGame) : t.katalog}
+	keterangan={t.daftar.keterangan}
 	jalur={resolve(
-		data.namaGame ? `/(publik)/katalog?game=${data.saringan.game}` : '/(publik)/katalog'
+		data.namaGame
+			? `/(publik)/[[bahasa=bahasa]]/katalog?game=${data.saringan.game}`
+			: '/(publik)/[[bahasa=bahasa]]/katalog',
+		ke
 	)}
 />
 
 <div class="atas">
 	<div class="alas"></div>
 	<div class="judul">
-		<h1>Katalog</h1>
-		<p role="status">{ribuan(data.total)} akun</p>
+		<h1>{t.katalog}</h1>
+		<p role="status">{t.daftar.jumlah(data.total, ribuan(data.total, bahasa))}</p>
 	</div>
 </div>
 
 {#if data.toko === 'kosong'}
 	<section class="kosong tepi">
-		<h2>Belum ada akun yang dijual</h2>
-		<p>Akun akan tampil di sini setelah diterbitkan penjual.</p>
-		<a class="tombol tombol--kedua" href={resolve('/(publik)/cara-beli')}>Baca cara beli</a>
+		<h2>{t.kosong.belumAda}</h2>
+		<p>{t.kosong.isiBelumAda}</p>
+		<a class="tombol tombol--kedua" href={resolve('/(publik)/[[bahasa=bahasa]]/cara-beli', ke)}>
+			{t.kosong.bacaCara}
+		</a>
 	</section>
 {:else}
 	<div class="saring tepi">
@@ -46,7 +57,7 @@
 		{#if data.aktif.length && data.akun.length}
 			<p class="aktif">
 				<span class="redup">{data.aktif.join(', ')}.</span>
-				<a href={resolve('/(publik)/katalog')}>Hapus semua saringan</a>
+				<a href={resolve('/(publik)/[[bahasa=bahasa]]/katalog', ke)}>{t.daftar.hapusSaringan}</a>
 			</p>
 		{/if}
 	</div>
@@ -54,31 +65,36 @@
 	{#if data.akun.length}
 		<EtalaseAkun akun={data.akun} judul="h2" />
 		{#if data.jumlahHalaman > 1}
-			<nav class="halaman" aria-label="Halaman katalog">
+			<nav class="halaman" aria-label={t.daftar.halamanKatalog}>
 				{#if data.hal > 1}<a class="tombol tombol--kedua" href={halaman(data.hal - 1)}>
-						Sebelumnya
+						{t.daftar.sebelumnya}
 					</a>{/if}
-				<p>Halaman {data.hal} dari {data.jumlahHalaman}</p>
+				<p>{t.daftar.halaman(data.hal, data.jumlahHalaman)}</p>
 				{#if data.hal < data.jumlahHalaman}<a
 						class="tombol tombol--kedua"
 						href={halaman(data.hal + 1)}
 					>
-						Berikutnya
+						{t.daftar.berikutnya}
 					</a>{/if}
 			</nav>
 		{/if}
 	{:else if data.aktif.length}
 		<section class="kosong">
-			<h2>Tidak ada akun yang cocok</h2>
-			<p>Saringan yang dipakai: {data.aktif.join(', ')}.</p>
-			<a class="tombol tombol--kedua" href={resolve('/(publik)/katalog')}>Hapus semua saringan</a>
+			<h2>{t.daftar.tidakCocok}</h2>
+			<p>{t.daftar.dipakai} {data.aktif.join(', ')}.</p>
+			<a class="tombol tombol--kedua" href={resolve('/(publik)/[[bahasa=bahasa]]/katalog', ke)}>
+				{t.daftar.hapusSaringan}
+			</a>
 		</section>
 	{:else}
 		<section class="kosong">
-			<h2>Semua akun sudah terjual</h2>
-			<p>Belum ada akun baru. Akun yang sudah terjual masih bisa dilihat isinya.</p>
-			<a class="tombol tombol--kedua" href={resolve('/(publik)/katalog?status=terjual')}>
-				Lihat akun yang terjual
+			<h2>{t.kosong.terjual}</h2>
+			<p>{t.kosong.isiTerjual}</p>
+			<a
+				class="tombol tombol--kedua"
+				href={resolve('/(publik)/[[bahasa=bahasa]]/katalog?status=terjual', ke)}
+			>
+				{t.kosong.lihatTerjual}
 			</a>
 		</section>
 	{/if}

@@ -2,6 +2,10 @@
 
 ## Belum dirilis
 
+- Halaman pembeli tersedia dalam bahasa Inggris di `/en`, dengan pengalih EN/ID di kepala halaman.
+
+## 26 Desember 2026
+
 Versi pertama.
 
 - Beranda, katalog dengan saringan, dan halaman akun dengan galeri foto layar penuh.

@@ -3,16 +3,15 @@
 	import { pushState } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import { pakaiBahasa } from '#lib/bahasa/pakai.ts';
 	import { alamatFoto, sumberFoto } from '#lib/foto/sumber.ts';
 	import type { FotoPublik } from '#lib/katalog/tipe.ts';
 	import type { bukaGaleri } from '#lib/foto/galeri.ts';
 
 	type Props = { foto: FotoPublik[]; kode: string; pudar: boolean };
 	let { foto, kode, pudar }: Props = $props();
-
-	const daftar = $derived(
-		foto.map((f, i) => ({ ...f, alt: f.alt || `Foto ${i + 1} dari akun ${kode}` }))
-	);
+	const { t } = $derived(pakaiBahasa());
+	const daftar = $derived(foto.map((f, i) => ({ ...f, alt: f.alt || t.foto.alt(i + 1, kode) })));
 
 	let geser: HTMLDivElement;
 	let kecil = $state<HTMLDivElement>();
@@ -43,7 +42,8 @@
 			galeri = modul.bukaGaleri({
 				foto: daftar,
 				mulai: i,
-				judul: `Foto akun ${kode}`,
+				judul: t.foto.judul(kode),
+				teks: t.foto,
 				saatPindah: tampilkan,
 				saatTerbuka: () => {
 					if (!page.state.galeri) galeri?.close();
@@ -80,11 +80,11 @@
 	});
 </script>
 
-<div class="geser" role="group" aria-label="Foto akun" bind:this={geser} onscroll={saatGeser}>
+<div class="geser" role="group" aria-label={t.foto.daftar} bind:this={geser} onscroll={saatGeser}>
 	{#each daftar as f, i (f.kunci)}
 		<a
 			href={resolve('/foto/[kunci]/[ukuran]', { kunci: f.kunci, ukuran: '1920' })}
-			aria-label="Perbesar foto {i + 1}: {f.alt}"
+			aria-label={t.foto.perbesar(i + 1, f.alt)}
 			onclick={(e) => perbesar(e, i)}
 		>
 			<img
@@ -106,7 +106,7 @@
 		{#each daftar as f, i (f.kunci)}
 			<button
 				type="button"
-				aria-label="Tampilkan foto {i + 1}"
+				aria-label={t.foto.tampilkan(i + 1)}
 				aria-pressed={i === nomor}
 				onclick={() => tampilkan(i)}
 			>
@@ -117,9 +117,9 @@
 {/if}
 <p class="hitung">
 	{#if foto.length > 1}
-		<span aria-live="polite">Foto {nomor + 1} dari {foto.length}.</span>
-		<span class="petunjuk">Geser untuk foto lain, tekan untuk memperbesar.</span>
-	{:else}<span class="petunjuk">Tekan foto untuk memperbesar.</span>{/if}
+		<span aria-live="polite">{t.foto.hitung(nomor + 1, foto.length)}</span>
+		<span class="petunjuk">{t.foto.petunjuk}</span>
+	{:else}<span class="petunjuk">{t.foto.petunjukSatu}</span>{/if}
 </p>
 
 <style>

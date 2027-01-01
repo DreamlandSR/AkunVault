@@ -1,13 +1,17 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { pakaiBahasa } from '#lib/bahasa/pakai.ts';
 
 	let { game }: { game: { slug: string; nama: string }[] } = $props();
+	const { t, ke } = $derived(pakaiBahasa());
 </script>
 
-<nav aria-label="Pilih game">
-	<a href={resolve('/(publik)')} aria-current="page">Semua</a>
+<nav aria-label={t.beranda.pilihGame}>
+	<a href={resolve('/(publik)/[[bahasa=bahasa]]', ke)} aria-current="page">{t.beranda.semuaGame}</a>
 	{#each game as g (g.slug)}
-		<a href={resolve(`/(publik)/katalog?game=${encodeURIComponent(g.slug)}`)}>{g.nama}</a>
+		<a href={resolve(`/(publik)/[[bahasa=bahasa]]/katalog?game=${encodeURIComponent(g.slug)}`, ke)}>
+			{g.nama}
+		</a>
 	{/each}
 </nav>
 

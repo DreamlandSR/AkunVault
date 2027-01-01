@@ -57,9 +57,9 @@ test('kosong: menyebut keadaannya dan memberi satu aksi', async ({ page }) => {
 test('pencarian, pilihan game, dan kartu menuju alamat yang benar', async ({ page }) => {
 	const kembali = async () => {
 		await page.goBack();
-		// Katalog juga berisi daftar akun, jadi alamatnya dipastikan dulu.
+		// Alamat berganti sebelum isinya, dan katalog juga berisi daftar akun: tunggu judul beranda.
 		await expect(page).toHaveURL(`${alamat('unggulan')}/`);
-		await expect(page.locator('article').first()).toBeVisible();
+		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Akun game yang dijual');
 	};
 	await buka(page, 'unggulan');
 	await page.getByRole('link', { name: 'Mobile Legends' }).click();

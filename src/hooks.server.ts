@@ -1,5 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
+import { bahasaDari } from '#lib/bahasa/bahasa.ts';
+import { KAMUS } from '#lib/bahasa/kamus.ts';
 import { bagianAdmin } from '#lib/server/auth/penjaga.ts';
 import { bacaSesi, COOKIE_SESI } from '#lib/server/auth/sesi.ts';
 import { catatGalat } from '#lib/server/galat.ts';
@@ -25,7 +27,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 		if (bagian === 'login' && event.locals.admin) redirect(303, '/admin');
 	}
 
-	const respons = await resolve(event);
+	const respons = await resolve(event, {
+		transformPageChunk: ({ html }) => html.replace('%bahasa%', bahasaDari(event.url.pathname))
+	});
 	// Satu tempat untuk semua aksi admin, supaya tidak ada perubahan yang lupa disebarkan.
 	if (bagian === 'terkunci' && event.request.method !== 'GET') await sebarkanAman();
 	respons.headers.set('x-content-type-options', 'nosniff');
@@ -46,5 +50,5 @@ export const handleError: HandleServerError = (galat) => {
 	if (galat.kind !== 'unknown') return;
 	const { error, event } = galat;
 	catatGalat(error, `Galat di ${event.request.method} ${event.route.id}`);
-	return { message: 'Server sedang terganggu. Tunggu sebentar, lalu coba lagi.' };
+	return { message: KAMUS[bahasaDari(event.url.pathname)].galat.server };
 };

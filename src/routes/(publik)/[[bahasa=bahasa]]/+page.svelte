@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { pakaiBahasa } from '#lib/bahasa/pakai.ts';
 	import EtalaseAkun from '#lib/komponen/EtalaseAkun.svelte';
 	import KartuAkun from '#lib/komponen/KartuAkun.svelte';
 	import PilihGame from '#lib/komponen/PilihGame.svelte';
@@ -8,15 +9,17 @@
 
 	let { data }: PageProps = $props();
 
+	const { t, ke } = $derived(pakaiBahasa());
+
 	const utama = $derived(data.akun.at(0));
 	const lain = $derived(data.akun.slice(1));
 </script>
 
 <Pratinjau
-	judul="Akun game yang dijual"
-	keterangan="Lihat isi akun game lewat fotonya, bandingkan harganya, lalu tanya penjualnya."
-	jalur={resolve('/(publik)')}
-	foto={utama && { data: utama.sampul, alt: `Foto akun ${utama.kode}` }}
+	judul={t.beranda.judul}
+	keterangan={t.beranda.keterangan}
+	jalur={resolve('/(publik)/[[bahasa=bahasa]]', ke)}
+	foto={utama && { data: utama.sampul, alt: t.foto.judul(utama.kode) }}
 />
 
 <section class="pembuka">
@@ -24,8 +27,8 @@
 	<div class="beludru">
 		<div class="teks">
 			<div class="judul">
-				<h1>Akun game yang dijual</h1>
-				<p>Lihat isinya lewat foto, lalu tanya penjualnya di WhatsApp.</p>
+				<h1>{t.beranda.judul}</h1>
+				<p>{t.beranda.pembuka}</p>
 			</div>
 			{#if data.game.length}<div class="pilih"><PilihGame game={data.game} /></div>{/if}
 		</div>
@@ -36,43 +39,47 @@
 {#if utama}
 	<section class="lain">
 		<div class="judul-bagian">
-			{#if lain.length}<h2>Akun lainnya</h2>{/if}
-			<a href={resolve('/(publik)/katalog')}>Lihat semua di katalog</a>
+			{#if lain.length}<h2>{t.beranda.lain}</h2>{/if}
+			<a href={resolve('/(publik)/[[bahasa=bahasa]]/katalog', ke)}>{t.beranda.semua}</a>
 		</div>
 		{#if lain.length}<EtalaseAkun akun={lain} judul="h3" />{/if}
 	</section>
 {:else if data.adaTerjual}
 	<section class="kosong">
-		<h2>Semua akun sudah terjual</h2>
-		<p>Belum ada akun baru. Akun yang sudah terjual masih bisa dilihat isinya.</p>
-		<a class="tombol tombol--kedua" href={resolve('/(publik)/katalog?status=terjual')}>
-			Lihat akun yang terjual
+		<h2>{t.kosong.terjual}</h2>
+		<p>{t.kosong.isiTerjual}</p>
+		<a
+			class="tombol tombol--kedua"
+			href={resolve('/(publik)/[[bahasa=bahasa]]/katalog?status=terjual', ke)}
+		>
+			{t.kosong.lihatTerjual}
 		</a>
 	</section>
 {:else}
 	<section class="kosong">
-		<h2>Belum ada akun yang dijual</h2>
-		<p>Akun akan tampil di sini setelah diterbitkan penjual. Sementara itu, baca cara belinya.</p>
-		<a class="tombol tombol--kedua" href={resolve('/(publik)/cara-beli')}>Baca cara beli</a>
+		<h2>{t.kosong.belumAda}</h2>
+		<p>{t.kosong.isiBelumAda} {t.kosong.sementara}</p>
+		<a class="tombol tombol--kedua" href={resolve('/(publik)/[[bahasa=bahasa]]/cara-beli', ke)}>
+			{t.kosong.bacaCara}
+		</a>
 	</section>
 {/if}
 
 <section class="cara" id="cara-beli" aria-labelledby="judul-cara">
-	<h2 id="judul-cara">Cara beli</h2>
+	<h2 id="judul-cara">{t.caraBeli}</h2>
 	<div>
 		<ol>
-			<li>Pilih akun dan lihat semua fotonya.</li>
-			<li>
-				Pilih cara transaksi: langsung dengan penjual, atau lewat rekber yang disepakati bersama.
-			</li>
-			<li>Tekan "Tanya akun ini". WhatsApp terbuka dengan kode dan nama akun yang sudah terisi.</li>
+			{#each t.beranda.langkah as l (l)}<li>{l}</li>{/each}
 		</ol>
 		<p class="catatan redup">
-			{data.garansi ? `Garansi: ${data.garansi}` : 'Ketentuan garansi belum diisi oleh penjual.'}
+			{#if data.garansi}
+				{t.beranda.garansi} <span lang="id">{data.garansi}</span>
+			{:else}{t.beranda.tanpaGaransi}{/if}
 		</p>
 		<p class="catatan redup">
-			Penerbit game dapat melarang jual beli akun.
-			<a href={resolve('/(publik)/cara-beli')}>Baca cara beli lengkap dan risikonya</a> sebelum membayar.
+			{t.beranda.larangan}
+			<a href={resolve('/(publik)/[[bahasa=bahasa]]/cara-beli', ke)}>{t.beranda.bacaRisiko}</a>
+			{t.beranda.sebelumBayar}
 		</p>
 	</div>
 </section>
