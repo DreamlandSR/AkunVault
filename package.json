@@ -65,5 +65,8 @@
 		"drizzle-orm": "^0.45.4",
 		"photoswipe": "^5.4.4",
 		"valibot": "^1.6.0"
+	},
+	"overrides": {
+		"ws": "^8.23.4"
 	}
 }
